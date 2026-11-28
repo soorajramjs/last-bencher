@@ -24,6 +24,7 @@ export default function PenFightGame({ me, them, meName, themName, twist, cpu, b
   const boxRef = useRef<HTMLDivElement>(null);
   const [hud, setHud] = useState({ score: [0, 0] as [number, number], round: 1, heat: 0, msg: '', turn: 'A', flicks: 0 });
   const onEndRef = useRef(onEnd); onEndRef.current = onEnd;
+  const [full, setFull] = useState(false);
 
   useEffect(() => {
     const cv = cvRef.current!, ctx = cv.getContext('2d')!;
@@ -56,7 +57,9 @@ export default function PenFightGame({ me, them, meName, themName, twist, cpu, b
     }
     function updateCamera(dt: number) {
       const zf = zFit();
-      if (!g.drag) {
+      if (g.establish > 0) g.establish -= dt;
+      if ((g.establish > 0 || g.full) && !g.drag) { Object.assign(camT, { x: W / 2, y: H / 2, z: zf }); }
+      else if (!g.drag) {
         const pens = g.world.bodies.filter((b: any) => b.alive && (b.id === 'A' || b.id === 'B'));
         const moving = g.world.bodies.filter((b: any) => !b.fixed && b.alive && Math.hypot(b.vx, b.vy) > 1);
         let f: any;
@@ -66,8 +69,8 @@ export default function PenFightGame({ me, them, meName, themName, twist, cpu, b
         } else if (pens.length) {
           const mine = pens.find((b: any) => b.id === g.turn) || pens[0], other = pens.find((b: any) => b !== mine);
           const pts = [[mine.x, mine.y]]; if (other) pts.push([other.x, other.y]);
-          f = frame(pts, 12, zf * 1.6, zf * 2.6);
-          if (other && f.z <= zf * 1.6 + 1e-6) { f.x = mine.x + (other.x - mine.x) * 0.3; f.y = mine.y + (other.y - mine.y) * 0.3; }
+          f = frame(pts, 12, zf * 1.4, zf * 2.4);
+          if (other && f.z <= zf * 1.4 + 1e-6) { f.x = mine.x + (other.x - mine.x) * 0.3; f.y = mine.y + (other.y - mine.y) * 0.3; }
         } else f = { x: W / 2, y: H / 2, z: zf };
         f.z *= userZoom; Object.assign(camT, f);
       }
@@ -89,7 +92,7 @@ export default function PenFightGame({ me, them, meName, themName, twist, cpu, b
       g.turn = g.round % 2 === 1 ? 'A' : 'B'; g.flicks = 0; g.phase = 'aim'; g.drag = g.ghost = g.cpuAim = null;
       g.heat = Math.max(0, g.heat - 25); g.label = T.label;
       g.banner = { text: `Round ${g.round}`, sub: T.label, t: 2.2 };
-      const mine = body(g.turn); Object.assign(cam, { x: mine.x, y: mine.y - 10, z: zFit() * 1.8 * userZoom });
+      Object.assign(cam, { x: W / 2, y: H / 2, z: zFit() }); g.establish = 1.6; // show the whole desk first, then glide in
       push(g.turn === 'A' ? 'Your turn: drag back from your pen, let go to flick.' : `${themName} is lining up…`);
       if (g.turn === 'B') cpuTurn();
     }
@@ -235,7 +238,8 @@ export default function PenFightGame({ me, them, meName, themName, twist, cpu, b
     cv.addEventListener('pointerdown', down); cv.addEventListener('pointermove', move); cv.addEventListener('pointerup', up);
     cv.addEventListener('pointercancel', cancel); cv.addEventListener('wheel', wheel, { passive: false });
     window.addEventListener('resize', fit);
-    (window as any).__lbZoom = (f: number) => { userZoom = Math.max(0.6, Math.min(1.8, userZoom * f)); };
+    (window as any).__lbZoom = (f: number) => { g.full = false; userZoom = Math.max(0.6, Math.min(1.8, userZoom * f)); };
+    (window as any).__lbFull = () => { g.full = !g.full; return g.full; };
 
     fit(); newRound(); raf = requestAnimationFrame(loop);
     return () => {
@@ -260,6 +264,7 @@ export default function PenFightGame({ me, them, meName, themName, twist, cpu, b
           onClick={() => updateSave((d) => { d.settings.assist = !d.settings.assist; })}>Assist {save.settings.assist ? 'on' : 'off'}</button>
         <button className="btn" style={{ fontSize: 14, padding: '0 8px' }} onClick={() => (window as any).__lbZoom?.(1.15)}>+</button>
         <button className="btn" style={{ fontSize: 14, padding: '0 8px' }} onClick={() => (window as any).__lbZoom?.(1 / 1.15)}>−</button>
+        <button className="btn" title="Whole desk" style={{ fontSize: 13, padding: '0 8px', background: full ? 'var(--hy)' : '#fff' }} onClick={() => setFull(!!(window as any).__lbFull?.())}>Desk</button>
       </div>
       <div ref={boxRef} style={{ padding: '0 8px' }}>
         <canvas ref={cvRef} style={{ display: 'block', touchAction: 'none', borderRadius: 12, border: '2px solid var(--ink)' }} />
