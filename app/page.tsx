@@ -45,6 +45,19 @@ export default function Home() {
         </div>
         <div className="scrawl red" style={{ fontSize: 19, marginTop: 4, lineHeight: 1 }}>Better pen + better tuning + next rival = climb the Blacklist.</div>
       </div>
+
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginTop: 18 }}>
+        <Link href="/showcase" className="hbox" style={{ padding: '10px 12px', transform: 'rotate(1deg)', background: '#fff' }}>
+          <div className="h" style={{ fontSize: 20, lineHeight: 1.05 }}><span className="hl p">Pen Showcase</span></div>
+          <div className="small" style={{ lineHeight: 1.2, marginTop: 4 }}>Window-shop all 66 pens. Swipe for speed, range, spin and stability.</div>
+          <div className="scrawl red" style={{ fontSize: 17, marginTop: 4 }}>no buying, just staring →</div>
+        </Link>
+        <Link href="/science" className="hbox" style={{ padding: '10px 12px', transform: 'rotate(-1deg)', background: '#fff' }}>
+          <div className="h" style={{ fontSize: 20, lineHeight: 1.05 }}><span className="hl g">The Science</span></div>
+          <div className="small" style={{ lineHeight: 1.2, marginTop: 4 }}>The physics practical record: friction, rolling, spin, the fan. With references.</div>
+          <div className="scrawl red" style={{ fontSize: 17, marginTop: 4 }}>8 experiments →</div>
+        </Link>
+      </div>
     </Shell>
   );
 }
