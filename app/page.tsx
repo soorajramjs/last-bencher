@@ -12,7 +12,10 @@ export default function Home() {
   return (
     <Shell>
       <div className="row" style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
-        <div className="h" style={{ fontSize: 46, lineHeight: 0.9 }}>Last<br /><span className="red">Bencher</span></div>
+        <div>
+          <div className="h" style={{ fontSize: 46, lineHeight: 0.9 }}>Last<br /><span className="red">Bencher</span></div>
+          <div className="scrawl" style={{ fontSize: 20, marginTop: 2 }}>By Sooraj Ram</div>
+        </div>
         <div className="small" style={{ textAlign: 'right', lineHeight: 1.2, marginTop: 6 }}>
           Date <b className="scrawl" style={{ fontSize: 20 }}>{new Date().toLocaleDateString('en-IN', { day: '2-digit', month: '2-digit' })}</b><br />
           Stars <b className="scrawl red" style={{ fontSize: 20 }}>{stars}</b> / 90
