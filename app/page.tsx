@@ -1,4 +1,5 @@
 'use client';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import dynamic from 'next/dynamic';
@@ -17,16 +18,20 @@ export default function Home() {
   const nx = nextLevel(s.beaten);
   const rep = reputation(s.beaten.length);
   const parts = s.parts.tape + s.parts.band + s.parts.coins + s.parts.clip;
+  // first run: the live desk fills the whole screen (no empty gap on tall desktop windows)
+  const [vh, setVh] = useState(0);
+  useEffect(() => { const f = () => setVh(window.innerHeight); f(); window.addEventListener('resize', f); return () => window.removeEventListener('resize', f); }, []);
+  const heroH = firstRun ? Math.max(560, vh || 560) : 540;
 
   // cheapest pen you don't own in a shop you've reached
   const reach = PLACES.filter((p) => s.beaten.length >= p.unlockAfter && (p.travel === 0 || s.places.includes(p.id))).map((p) => p.id);
   const nextPen = PENS.filter((p) => reach.includes(p.place as any) && !s.owned[p.id] && p.price > 0).sort((a, b) => a.price - b.price)[0];
 
   return (
-    <div style={{ minHeight: '100dvh', paddingBottom: 90 }}>
+    <div style={{ minHeight: '100dvh', paddingBottom: firstRun ? 0 : 90 }}>
       {/* ---------- the live desk ---------- */}
       <div style={{ position: 'relative', cursor: firstRun ? 'pointer' : undefined }} onClick={() => firstRun && router.push('/start')}>
-        <LiveDesk height={540} />
+        <LiveDesk height={heroH} />
         <div style={{ position: 'absolute', left: 0, right: 0, top: 0, padding: '22px 20px 26px', background: 'linear-gradient(#fcf9f0 72%, rgba(252,249,240,0))' }}>
           <div className="row" style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <div>

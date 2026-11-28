@@ -99,7 +99,7 @@ export const REPUTATION = [
   { at: 3, title: 'Bench Champ', gossip: "6B's last bench hasn't lost all week." },
   { at: 7, title: 'Class Legend', gossip: 'Even the Monitor talks about the last bencher now.' },
   { at: 13, title: 'Senior Slayer', gossip: 'Class 9 is nervous. Nobody says it out loud.' },
-  { at: 22, title: 'School Legend', gossip: 'The Principal has heard your name. Twice.' },
+  { at: 22, title: 'School Legend', gossip: 'Even the teachers have heard your name. Twice.' },
 ];
 export function reputation(beaten: number) {
   let i = 0; REPUTATION.forEach((r, k) => { if (beaten >= r.at) i = k; });

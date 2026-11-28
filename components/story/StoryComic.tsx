@@ -389,7 +389,7 @@ export default function StoryComic({ marker }: { marker: string }) {
               const y = 464 + i * 13.4;
               if (r === 'gap') return <T key={i} x={240} y={y} size={13} weight={700}>⋮</T>;
               const isNext = nx && r.n === nx.n, done = beaten.has(r.n), top = r.n === 30;
-              const full = `#${31 - r.n} ${top ? 'THE PRINCIPAL' : r.name}`;
+              const full = `#${31 - r.n} ${top ? 'THE LEGEND' : r.name}`;
               const label = full.length > 21 ? full.slice(0, 20) + '…' : full;   // the panel is ~146px wide
               return (
                 <g key={i}>
@@ -445,7 +445,7 @@ export default function StoryComic({ marker }: { marker: string }) {
             </div>
           </>
         ) : (
-          <div className={css.next}>All 30 names crossed out. <b>The Principal</b> has been seen in the canteen queue, like a normal person.</div>
+          <div className={css.next}>All 30 names crossed out. <b>You</b> are the Last Bench Legend now. Class 6 whispers your name.</div>
         )}
         <div className={css.rows}>
           <Link href="/xo" className={css.r}><b className={css.tag} style={{ background: HP }}>X · O</b><span>Get <b>★</b>: a draw on Hard = <b>+★40</b>, a win on Medium = <b>+★25</b>.</span></Link>

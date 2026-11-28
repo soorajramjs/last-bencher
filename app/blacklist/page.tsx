@@ -12,7 +12,7 @@ export default function Blacklist() {
   return (
     <Shell back="/" title="Index">
       <div className="h red" style={{ fontSize: 38, lineHeight: 1, transform: 'rotate(-2deg)' }}>THE BLACKLIST</div>
-      <div className="small pencil">30 names, written on the last page. Beat them all, then the Principal.</div>
+      <div className="small pencil">30 names, written on the last page. Beat them all, up to the Last Bench Legend.</div>
 
       {nx && (
         <div className="row" style={{ marginTop: 12, alignItems: 'flex-start', gap: 12 }}>

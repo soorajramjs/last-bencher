@@ -109,7 +109,7 @@ export const PENS: PenDef[] = [
   p('boss-captain', "Captain's Dart", 'Sports Captain', 'boss', 0, { ...GEL, mass: 5, mu: 0.27 }, L('#d23a2f', '#151515', 0.3), { boss: true }),
   p('boss-topper', "Topper's Nib", 'The Topper', 'boss', 0, { ...FOUNT, mass: 16, com: 0, mu: 0.33 }, L('#ffffff', '#1d3a9a', 0.42, '#e8c36a', { band: '#e8c36a' }), { boss: true }),
   p('boss-headboy', "Head Boy's Pen", 'Head Boy', 'boss', 0, { ...EBON, mass: 22 }, L('#151515', '#c0c0c0', 0.42, '#e8c36a', { band: '#c0c0c0' }), { boss: true }),
-  p('boss-principal', "Principal's Pen", "The Principal's gold-nib ebonite", 'boss', 0, { ...EBON, mass: 34, radius: 0.85, length: 14.8 }, L('#1a1a1a', '#1a1a1a', 0.44, '#ffd23a', { band: '#ffd23a' }), { boss: true }),
+  p('boss-principal', "The Legend's Pen", "A gold-nib ebonite handed down three batches", 'boss', 0, { ...EBON, mass: 34, radius: 0.85, length: 14.8 }, L('#1a1a1a', '#1a1a1a', 0.44, '#ffd23a', { band: '#ffd23a' }), { boss: true }),
   p('golden-topper', 'Golden Topper', 'Earned with 90 stars', 'boss', 0, { ...FOUNT, mass: 18, mu: 0.34, com: 0.02 }, L('#e8c36a', '#e8c36a', 0.42, '#ffd23a'), { boss: true, rare: true }),
 ];
 

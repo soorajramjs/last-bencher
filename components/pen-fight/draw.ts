@@ -141,7 +141,7 @@ export function drawGraffiti(v: View, W: number, H: number, marker = '"Permanent
   carve('THE BLACKLIST', 3.5, 19, 3.6, -0.07, red, null, 0.7);
   const names: [string, boolean][] = [['#30 Chintu', true], ['#29 Pinky', true], ['#28 The Twins', false], ['#18 The Topper', false], ['#6 Class Monitor', false]];
   names.forEach(([n, done], i) => { const y = 23.5 + i * 3.3; carve(n, 5, y, 2.2, -0.05, ink, '"Gochi Hand", cursive', 0.6); if (done) strike(4.6, y, n.length * 1.05); });
-  carve('#1 THE PRINCIPAL', 4.5, 41, 2.6, -0.05, red, null, 0.7);
+  carve('#1 THE LEGEND', 4.5, 41, 2.6, -0.05, red, null, 0.7);
   ctx.save(); ctx.globalAlpha = 0.55; ctx.strokeStyle = ink; ctx.lineWidth = S(0.35);
   ctx.beginPath(); ctx.moveTo(X(40.5 * fx), Y(78 * fy)); ctx.lineTo(X(41.5 * fx), Y(20 * fy)); ctx.moveTo(X(46.5 * fx), Y(78 * fy)); ctx.lineTo(X(47.5 * fx), Y(20 * fy)); ctx.stroke();
   for (let i = 0; i < 5; i++) { const y = (74 - i * 11.5) * fy; ctx.beginPath(); ctx.moveTo(X((40.6 + i * 0.2) * fx), Y(y)); ctx.lineTo(X((46.6 + i * 0.2) * fx), Y(y)); ctx.stroke(); }

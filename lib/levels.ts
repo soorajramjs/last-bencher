@@ -26,15 +26,15 @@ export const LEVELS: Level[] = [
   { n: 19, cls: 9, name: 'Exchange student', style: 'Precise', pen: 'vector', cpu: 'hard', twist: 'c9', need: 1850, reward: 110, taunt: 'Is this a sport here?' },
   { n: 20, cls: 9, name: 'Section rival', style: 'Bully', pen: 'frontier', cpu: 'hard', twist: 'c9', need: 2030, reward: 115, taunt: '9B owns this corridor.' },
   { n: 21, cls: 9, name: 'Tuition gang', style: 'Trickster', pen: 'wality', cpu: 'hard', twist: 'c9', need: 2220, reward: 120, taunt: 'Sir taught us this move.' },
-  { n: 22, cls: 9, name: 'Lab assistant', style: 'Sneaky', pen: 'airmail', cpu: 'topper', twist: 'c9', need: 2420, reward: 125, taunt: 'Careful near the geometry box.' },
+  { n: 22, cls: 9, name: 'Lab partner', style: 'Sneaky', pen: 'airmail', cpu: 'topper', twist: 'c9', need: 2420, reward: 125, taunt: 'Careful near the geometry box.' },
   { n: 23, cls: 9, name: 'Senior', style: 'Precise', pen: 'jotter', cpu: 'topper', twist: 'c9', need: 2630, reward: 130, taunt: 'I won this desk in 2019.' },
   { n: 24, cls: 9, name: 'Head Boy', style: 'Boss', pen: 'boss-headboy', cpu: 'topper', twist: 'c9', need: 2850, reward: 400, taunt: 'Badge says I win.', boss: 'boss-headboy' },
   { n: 25, cls: 10, name: 'School champion', style: 'Wild', pen: 'prizepen', cpu: 'topper', twist: 'c10', need: 3080, reward: 140, taunt: 'Three trophies. Count them.' },
   { n: 26, cls: 10, name: 'Board-exam ghost', style: 'Precise', pen: 'gama', cpu: 'topper', twist: 'c10', need: 3320, reward: 150, taunt: 'One round. No second chance.' },
   { n: 27, cls: 10, name: 'Farewell DJ', style: 'Trickster', pen: 'kanwrite', cpu: 'topper', twist: 'c10', need: 3570, reward: 160, taunt: 'Last song, last flick.' },
-  { n: 28, cls: 10, name: 'Librarian', style: 'Sneaky', pen: 'guider', cpu: 'topper', twist: 'c10', need: 3830, reward: 170, taunt: 'Shhh. Soft flicks only.' },
-  { n: 29, cls: 10, name: 'Vice Principal', style: 'Bully', pen: 'ranga', cpu: 'topper', twist: 'c10', need: 4100, reward: 180, taunt: 'Detention is a state of mind.' },
-  { n: 30, cls: 10, name: 'The Principal', style: 'Boss', pen: 'boss-principal', cpu: 'topper', twist: 'c10', need: 4400, reward: 600, taunt: 'My office. Now.', boss: 'boss-principal' },
+  { n: 28, cls: 10, name: 'Library monitor', style: 'Sneaky', pen: 'guider', cpu: 'topper', twist: 'c10', need: 3830, reward: 170, taunt: 'Shhh. Soft flicks only.' },
+  { n: 29, cls: 10, name: 'School Captain', style: 'Bully', pen: 'ranga', cpu: 'topper', twist: 'c10', need: 4100, reward: 180, taunt: 'Captain three years running. Do the maths.' },
+  { n: 30, cls: 10, name: 'The Last Bench Legend', style: 'Boss', pen: 'boss-principal', cpu: 'topper', twist: 'c10', need: 4400, reward: 600, taunt: "Nobody's beaten me since Class 6.", boss: 'boss-principal' },
 ];
 
 export const level = (n: number) => LEVELS.find((l) => l.n === n)!;
