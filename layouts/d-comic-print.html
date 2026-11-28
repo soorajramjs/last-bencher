@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Bencher · D · Comic Print</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--k:#141414;--cy:#00a3d9;--mg:#e5197e;--ye:#ffd21f;--rd:#e8372b;--gr:#2fb35a;--paper:#f7ecd0;--desk:#e9a659;--desk2:#cf8740}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#2a2a2a;font-family:Kalam,cursive;color:var(--k);padding:28px 16px 60px}
+  .page-head{max-width:1100px;margin:0 auto 22px;color:#f4ead2}
+  .page-head h1{font-family:Bangers;font-size:44px;letter-spacing:1px;color:var(--ye)} .page-head p{font-size:18px;line-height:1.3}
+  .page-head a{color:var(--ye)}
+  .frames{display:flex;gap:34px;justify-content:center;flex-wrap:wrap;max-width:1400px;margin:0 auto}
+  .frame-label{font-family:Bangers;font-size:24px;letter-spacing:1px;text-align:center;margin-top:10px;color:#f4ead2}
+  .phone{width:390px;height:844px;border-radius:46px;overflow:hidden;position:relative;box-shadow:0 0 0 10px #0d0d0d,0 24px 50px rgba(0,0,0,.5);background:var(--paper)}
+  /* newsprint paper + halftone */
+  .news{position:absolute;inset:0;background:
+     radial-gradient(circle,rgba(120,90,40,.10) 1px,transparent 1.5px) 0 0/5px 5px,var(--paper)}
+  .ht-c{background:radial-gradient(circle,var(--cy) 2.2px,transparent 2.6px) 0 0/8px 8px,#bfe9f7}
+  .ht-m{background:radial-gradient(circle,var(--mg) 2.2px,transparent 2.6px) 0 0/8px 8px,#ffd0e6}
+  .ht-y{background:radial-gradient(circle,#f0a800 2.2px,transparent 2.6px) 0 0/8px 8px,var(--ye)}
+  .panel{position:absolute;border:4px solid var(--k);overflow:hidden}
+  .sfx{font-family:Bangers;letter-spacing:1px;color:var(--ye);-webkit-text-stroke:2.5px var(--k);paint-order:stroke fill;text-shadow:3px 3px 0 var(--k)}
+  .balloon{position:absolute;background:#fff;border:3px solid var(--k);border-radius:50%/44%;padding:10px 16px;font-size:16px;line-height:1.15;text-align:center;font-weight:700}
+  .caption{position:absolute;background:var(--ye);border:3px solid var(--k);padding:3px 8px;font-size:14px;font-weight:700;line-height:1.1}
+  .btn{display:inline-block;font-family:Bangers;font-size:24px;letter-spacing:1px;padding:4px 16px;border:3px solid var(--k);box-shadow:4px 4px 0 var(--k);background:#fff}
+  .btn.r{background:var(--rd);color:#fff} .btn.c{background:var(--cy);color:#fff} .btn.y{background:var(--ye)}
+  .bot{position:absolute;left:0;right:0;bottom:0;height:78px;background:var(--k);display:flex;justify-content:space-around;align-items:center;font-family:Bangers;font-size:18px;letter-spacing:1px;color:#f4ead2}
+  .bot .on{color:var(--ye)}
+</style>
+</head>
+<body>
+<div class="page-head">
+  <h1>D · Comic Print</h1>
+  <p>Old Indian children's comic-book print: newsprint paper, halftone dots, flat cyan / magenta / yellow, thick inks, speech balloons and
+  "THWACK!" sound effects. Commentary comes from the characters as balloons. The desk is now long, and pens are about a quarter of its width,
+  so a match lasts several flicks. <a href="index.html">← all directions</a></p>
+</div>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <pattern id="dotsK" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#141414" opacity=".35"/></pattern>
+    <pattern id="dotsW" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.6" fill="#b06a25" opacity=".55"/></pattern>
+    <symbol id="k045" viewBox="0 0 224 30">
+      <path d="M3 15 L18 10.5 L18 19.5 Z" fill="#cfd3d8" stroke="#141414" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="18" y="8" width="136" height="14" rx="3" fill="#fff" stroke="#141414" stroke-width="3"/>
+      <rect x="22" y="17" width="128" height="3" fill="url(#dotsK)"/>
+      <rect x="150" y="5.5" width="68" height="19" rx="6" fill="#00a3d9" stroke="#141414" stroke-width="3"/>
+      <rect x="160" y="1.5" width="46" height="6" rx="3" fill="#00a3d9" stroke="#141414" stroke-width="3"/>
+    </symbol>
+    <symbol id="knat" viewBox="0 0 224 30">
+      <path d="M3 15 L24 6 L24 24 Z" fill="#f6cf92" stroke="#141414" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M3 15 L10 12 L10 18 Z" fill="#141414"/>
+      <rect x="24" y="6" width="192" height="18" fill="#e8372b" stroke="#141414" stroke-width="3"/>
+      <rect x="24" y="11" width="192" height="3" fill="#141414"/><rect x="24" y="17" width="192" height="3" fill="#141414"/>
+      <rect x="212" y="6" width="8" height="18" fill="#141414"/>
+    </symbol>
+    <!-- simple comic kid head -->
+    <symbol id="kid" viewBox="0 0 60 60">
+      <circle cx="30" cy="32" r="22" fill="#c98a5a" stroke="#141414" stroke-width="3"/>
+      <path d="M8 28 Q10 6 30 8 Q52 6 52 28 Q44 16 30 18 Q18 16 8 28Z" fill="#141414"/>
+      <circle cx="22" cy="32" r="3" fill="#141414"/><circle cx="38" cy="32" r="3" fill="#141414"/>
+      <path d="M22 43 Q30 49 38 43" fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="hand" viewBox="0 0 80 90">
+      <!-- palm -->
+      <rect x="14" y="40" width="50" height="44" rx="14" fill="#c98a5a" stroke="#141414" stroke-width="3"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="frames">
+
+<!-- 1 HOME: comic cover -->
+<div><div class="phone">
+  <div class="news"></div>
+  <div style="position:absolute;left:14px;right:14px;top:46px;height:116px;background:var(--rd);border:4px solid var(--k)">
+    <div class="sfx" style="position:absolute;left:12px;top:4px;font-size:58px;line-height:1;color:#fff">LAST BENCHER</div>
+    <div style="position:absolute;left:14px;bottom:6px;font-weight:700;color:#fff;font-size:15px">No. 41 · Class 6 · Sec B</div>
+    <div style="position:absolute;right:-4px;bottom:-4px;background:var(--ye);border:4px solid var(--k);padding:2px 10px;font-family:Bangers;font-size:26px">₹240</div>
+  </div>
+  <!-- hero panel -->
+  <div class="panel ht-c" style="left:14px;right:14px;top:176px;height:300px;transform:rotate(-1deg)">
+    <svg width="100%" height="100%" viewBox="0 0 354 292">
+      <path d="M177 146 L-20 40 M177 146 L380 30 M177 146 L380 250 M177 146 L-20 280 M177 146 L177 -20 M177 146 L60 320 M177 146 L300 320" stroke="#fff" stroke-width="14" opacity=".55"/>
+      <g transform="translate(118 168) rotate(-22) translate(-100 -14)"><use href="#k045" width="200" height="28"/></g>
+      <g transform="translate(250 112) rotate(30) translate(-96 -13)"><use href="#knat" width="192" height="26"/></g>
+      <path d="M196 130 l14 -18 m8 26 l22 -6 m-20 24 l18 12" stroke="#141414" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <div class="sfx" style="position:absolute;left:14px;top:8px;font-size:52px;transform:rotate(-6deg)">PEN FIGHT!</div>
+    <div class="caption" style="right:10px;bottom:56px">Class 6 · Level 3 of 30 · ★★☆</div>
+    <div style="position:absolute;left:12px;bottom:10px;display:flex;gap:12px"><span class="btn r">CAREER</span><span class="btn y">FREE PLAY</span></div>
+  </div>
+  <!-- three small panels -->
+  <div class="panel ht-m" style="left:14px;width:174px;top:492px;height:126px">
+    <div class="sfx" style="position:absolute;left:8px;top:4px;font-size:28px;color:#fff">ODD OR EVEN</div>
+    <div style="position:absolute;left:10px;bottom:8px;font-family:Bangers;font-size:48px;line-height:1">4 <span style="font-size:22px;color:var(--mg)">vs</span> 6</div>
+    <div class="caption" style="right:6px;bottom:8px;font-size:12px">Best 87</div>
+  </div>
+  <div class="panel ht-y" style="left:198px;right:14px;top:492px;height:126px">
+    <div class="sfx" style="position:absolute;left:8px;top:4px;font-size:28px;color:#fff">X · O</div>
+    <svg style="position:absolute;right:10px;bottom:8px" width="78" height="78" viewBox="0 0 78 78"><rect x="2" y="2" width="74" height="74" fill="#fff" stroke="#141414" stroke-width="3"/><path d="M27 6 V72 M51 6 V72 M6 27 H72 M6 51 H72" stroke="#141414" stroke-width="3"/><path d="M9 9 l12 12 m0 -12 l-12 12" stroke="#e8372b" stroke-width="4"/><circle cx="39" cy="39" r="7" fill="none" stroke="#00a3d9" stroke-width="4"/></svg>
+  </div>
+  <div class="panel" style="left:14px;right:14px;top:630px;height:118px;background:#fff">
+    <svg width="100%" height="100%" viewBox="0 0 354 110" preserveAspectRatio="none"><rect width="354" height="110" fill="url(#dotsK)" opacity=".4"/></svg>
+    <div class="sfx" style="position:absolute;left:10px;top:4px;font-size:30px">BACKBENCHER STRIKE</div>
+    <div style="position:absolute;left:12px;top:44px;font-size:15px;font-weight:700;width:190px;line-height:1.1">Paper toss. Throw only when Ma'am faces the board!</div>
+    <svg style="position:absolute;right:10px;bottom:6px" width="130" height="70" viewBox="0 0 130 70"><path d="M10 60 Q60 -10 112 34" fill="none" stroke="#141414" stroke-width="3" stroke-dasharray="5 6"/><circle cx="10" cy="58" r="9" fill="#fff" stroke="#141414" stroke-width="3"/><path d="M100 30 h26 l-4 34 h-18 z" fill="#2fb35a" stroke="#141414" stroke-width="3"/></svg>
+  </div>
+  <nav class="bot"><span class="on">BENCH</span><span>PENCIL BOX</span><span>TRAVEL</span><span>PEN HOSPITAL</span></nav>
+</div><div class="frame-label">Home: the comic cover</div></div>
+
+<!-- 2 PEN FIGHT MATCH: long desk -->
+<div><div class="phone">
+  <div class="news"></div>
+  <div style="position:absolute;left:12px;right:12px;top:44px;height:64px;display:flex;gap:8px">
+    <div class="panel" style="position:relative;flex:1;background:#fff;display:flex;align-items:center;gap:6px;padding:0 6px">
+      <svg width="40" height="40"><use href="#kid" width="40" height="40"/></svg><div style="font-weight:700;line-height:1;font-size:14px"><span style="font-family:Bangers;font-size:20px">YOU</span><br>045 · 6 g</div></div>
+    <div class="panel" style="position:relative;width:92px;background:var(--ye);text-align:center;font-family:Bangers;font-size:30px;line-height:1.1;padding-top:4px">1 – 0<div style="font-size:13px;font-family:Kalam;font-weight:700">best of 3</div></div>
+    <div class="panel" style="position:relative;flex:1;background:#fff;display:flex;align-items:center;gap:6px;padding:0 6px;justify-content:flex-end;text-align:right">
+      <div style="font-weight:700;line-height:1;font-size:14px"><span style="font-family:Bangers;font-size:20px">TWINS</span><br>621 · 4 g</div><svg width="40" height="40"><use href="#kid" width="40" height="40"/></svg></div>
+  </div>
+  <svg style="position:absolute;left:0;top:118px" width="390" height="650" viewBox="0 0 390 650">
+    <!-- long desk: 330 x 600, pens ~ 90px (a real 14cm pen on a ~55cm x 100cm bench) -->
+    <rect x="34" y="20" width="330" height="610" fill="#141414"/>
+    <rect x="26" y="12" width="330" height="610" fill="var(--desk)" stroke="#141414" stroke-width="4"/>
+    <rect x="26" y="12" width="330" height="610" fill="url(#dotsW)" opacity=".5"/>
+    <path d="M40 90 q120 -10 300 6 M40 250 q140 12 300 -4 M40 420 q100 -8 300 8 M40 560 q160 10 300 -6" stroke="var(--desk2)" stroke-width="3" fill="none"/>
+    <!-- carved bits -->
+    <text x="250" y="590" font-family="Bangers" font-size="22" fill="#b06a25" transform="rotate(-8 250 590)">R + S</text>
+    <path d="M60 300 l26 -16 m-20 20 l26 -16" stroke="#b06a25" stroke-width="2"/>
+    <!-- eraser -->
+    <g transform="translate(175 260) rotate(-12)"><rect x="0" y="0" width="40" height="24" rx="4" fill="#fff" stroke="#141414" stroke-width="3"/><rect x="0" y="8" width="40" height="9" fill="#00a3d9" stroke="#141414" stroke-width="2.5"/></g>
+    <!-- opponent pen, far end -->
+    <g transform="translate(262 140) rotate(56) translate(-46 -6)"><use href="#knat" width="92" height="12"/></g>
+    <!-- you, near end -->
+    <g transform="translate(140 470) rotate(-30) translate(-46 -6)"><use href="#k045" width="94" height="13"/></g>
+    <!-- aim + drag -->
+    <path d="M140 470 Q190 320 256 160" fill="none" stroke="#141414" stroke-width="3.5" stroke-dasharray="1 10" stroke-linecap="round"/>
+    <path d="M246 166 L258 156 L262 170" fill="none" stroke="#141414" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M140 470 L104 550" stroke="#e5197e" stroke-width="3" stroke-dasharray="7 5"/>
+    <circle cx="100" cy="556" r="17" fill="var(--ye)" stroke="#141414" stroke-width="3"/>
+    <!-- power meter -->
+    <g transform="translate(338 330)"><rect x="0" y="0" width="22" height="160" fill="#fff" stroke="#141414" stroke-width="3"/><rect x="3" y="60" width="16" height="97" fill="url(#dotsK)"/><rect x="3" y="60" width="16" height="97" fill="#e5197e" opacity=".8"/></g>
+  </svg>
+  <div class="sfx" style="position:absolute;left:220px;top:200px;font-size:30px;transform:rotate(10deg)">EDGE!</div>
+  <div class="balloon" style="left:20px;right:110px;bottom:92px">Natraj is hanging at the edge. One clean flick, boss!</div>
+  <div style="position:absolute;right:14px;bottom:86px;width:84px;height:84px;background:var(--rd);border:4px solid var(--k);clip-path:polygon(50% 0,61% 30%,95% 20%,72% 48%,100% 70%,64% 68%,58% 100%,42% 72%,8% 88%,28% 58%,0 34%,36% 32%);display:flex;align-items:center;justify-content:center">
+    <span class="sfx" style="font-size:16px;color:#fff;text-align:center;line-height:.9">CLICK<br>BOOST</span></div>
+  <div style="position:absolute;left:0;right:0;bottom:44px;text-align:center;font-weight:700">Drag back from your pen · let go to flick</div>
+</div><div class="frame-label">Pen Fight: a long desk</div></div>
+
+<!-- 3 ODD OR EVEN -->
+<div><div class="phone">
+  <div class="news"></div>
+  <!-- scoreboard -->
+  <div class="panel" style="left:12px;right:12px;top:44px;height:118px;background:var(--k);color:#fff">
+    <div style="display:flex;justify-content:space-between;padding:6px 12px 0;font-family:Bangers;letter-spacing:1px">
+      <span style="font-size:18px;color:var(--ye)">SUPER OVER · CHASING 23</span><span style="font-size:18px">BALL 4 / 6</span></div>
+    <div style="display:flex;align-items:baseline;gap:10px;padding:0 12px">
+      <span style="font-family:Bangers;font-size:66px;line-height:1">18</span><span style="font-family:Bangers;font-size:24px;color:#bbb">/ 0</span>
+      <span style="margin-left:auto;font-size:15px">Need <b style="color:var(--ye);font-size:22px">5</b> off 2</span></div>
+    <div style="display:flex;gap:6px;padding:0 12px">
+      <span class="ob">4</span><span class="ob">6</span><span class="ob">3</span><span class="ob">5</span><span class="ob e"></span><span class="ob e"></span></div>
+  </div>
+  <style>.ob{width:28px;height:22px;background:#fff;color:#141414;font-family:Bangers;font-size:18px;text-align:center;line-height:22px}.ob.e{background:#444}</style>
+  <!-- two hands -->
+  <div class="panel ht-m" style="left:12px;right:12px;top:176px;height:296px">
+    <svg width="100%" height="100%" viewBox="0 0 358 288">
+      <path d="M179 144 L-20 0 M179 144 L380 0 M179 144 L380 288 M179 144 L-20 288" stroke="#fff" stroke-width="20" opacity=".5"/>
+      <!-- computer hand (top) showing 2 -->
+      <g transform="translate(70 20)">
+        <rect x="0" y="56" width="70" height="60" rx="18" fill="#c98a5a" stroke="#141414" stroke-width="3.5"/>
+        <rect x="8" y="6" width="15" height="58" rx="7" fill="#c98a5a" stroke="#141414" stroke-width="3.5"/>
+        <rect x="26" y="0" width="15" height="62" rx="7" fill="#c98a5a" stroke="#141414" stroke-width="3.5"/>
+        <path d="M46 64 q10 -4 18 2" stroke="#141414" stroke-width="3" fill="none"/>
+        <text x="-6" y="140" font-family="Bangers" font-size="20">COMPUTER: 2</text>
+      </g>
+      <!-- your hand (bottom) showing 5 -->
+      <g transform="translate(214 120)">
+        <rect x="0" y="64" width="80" height="66" rx="20" fill="#e0a374" stroke="#141414" stroke-width="3.5"/>
+        <rect x="4" y="12" width="14" height="60" rx="7" fill="#e0a374" stroke="#141414" stroke-width="3.5"/>
+        <rect x="20" y="2" width="14" height="66" rx="7" fill="#e0a374" stroke="#141414" stroke-width="3.5"/>
+        <rect x="36" y="0" width="14" height="68" rx="7" fill="#e0a374" stroke="#141414" stroke-width="3.5"/>
+        <rect x="52" y="8" width="14" height="62" rx="7" fill="#e0a374" stroke="#141414" stroke-width="3.5"/>
+        <rect x="70" y="56" width="26" height="14" rx="7" fill="#e0a374" stroke="#141414" stroke-width="3.5" transform="rotate(-30 70 56)"/>
+        <text x="4" y="156" font-family="Bangers" font-size="20">YOU: 5</text>
+      </g>
+    </svg>
+    <div class="sfx" style="position:absolute;left:200px;top:40px;font-size:48px;transform:rotate(-8deg)">+5!</div>
+  </div>
+  <!-- number picker -->
+  <div style="position:absolute;left:12px;right:12px;top:488px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+    <span class="btn" style="text-align:center;font-size:34px">1</span><span class="btn" style="text-align:center;font-size:34px">2</span><span class="btn" style="text-align:center;font-size:34px">3</span>
+    <span class="btn" style="text-align:center;font-size:34px">4</span><span class="btn c" style="text-align:center;font-size:34px">5</span><span class="btn" style="text-align:center;font-size:34px">6</span>
+  </div>
+  <div style="position:absolute;left:12px;right:12px;top:632px;height:14px;border:3px solid var(--k);background:#fff"><div style="width:62%;height:100%;background:var(--rd)"></div></div>
+  <div style="position:absolute;left:12px;top:650px;font-size:13px;font-weight:700">shot clock</div>
+  <div class="balloon" style="left:40px;right:40px;top:678px">"He's picking 5 again and again… the computer has noticed!"</div>
+</div><div class="frame-label">Odd or Even (hand cricket)</div></div>
+
+<!-- 4 TIC TAC TOE -->
+<div><div class="phone">
+  <div class="news"></div>
+  <div style="position:absolute;left:12px;right:12px;top:46px;display:flex;justify-content:space-between;align-items:center">
+    <span class="sfx" style="font-size:40px">X · O</span>
+    <div style="display:flex;gap:6px"><span class="btn" style="font-size:16px;padding:2px 8px">EASY</span><span class="btn" style="font-size:16px;padding:2px 8px">MEDIUM</span><span class="btn r" style="font-size:16px;padding:2px 8px">HARD</span></div>
+  </div>
+  <div class="panel" style="left:12px;right:12px;top:110px;height:60px;background:#fff;display:flex;justify-content:space-around;align-items:center;font-family:Bangers;font-size:24px;letter-spacing:1px">
+    <span>YOU <b style="color:var(--rd)">3</b></span><span>DRAW <b>5</b></span><span>CPU <b style="color:var(--cy)">0</b></span></div>
+  <div class="panel ht-y" style="left:12px;right:12px;top:186px;height:380px">
+    <svg width="100%" height="100%" viewBox="0 0 358 372">
+      <rect x="28" y="20" width="302" height="302" fill="#fff" stroke="#141414" stroke-width="4"/>
+      <path d="M128 30 V312 M230 30 V312 M38 120 H320 M38 222 H320" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+      <path d="M52 44 l54 54 m0 -54 l-54 54" stroke="#e8372b" stroke-width="10" stroke-linecap="round"/>
+      <path d="M154 146 l54 54 m0 -54 l-54 54" stroke="#e8372b" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="281" cy="71" r="30" fill="none" stroke="#00a3d9" stroke-width="10"/>
+      <circle cx="79" cy="273" r="30" fill="none" stroke="#00a3d9" stroke-width="10"/>
+      <rect x="236" y="228" width="88" height="88" fill="#ffd21f" opacity=".6"/>
+      <text x="252" y="290" font-family="Bangers" font-size="34" fill="#141414" opacity=".5">TAP</text>
+    </svg>
+    <div class="caption" style="left:14px;bottom:10px">Your turn · X</div>
+  </div>
+  <div class="balloon" style="left:24px;right:24px;top:590px">"Hard mode never loses. Can you force a draw again?"</div>
+  <div style="position:absolute;left:12px;right:12px;top:700px;display:flex;gap:10px">
+    <span class="btn c" style="flex:1;text-align:center;font-size:18px">CLASSIC</span><span class="btn" style="flex:1;text-align:center;font-size:18px">VANISHING · LOCKED</span><span class="btn" style="flex:1;text-align:center;font-size:18px">BIG BOARD · LOCKED</span></div>
+</div><div class="frame-label">Tic Tac Toe</div></div>
+
+<!-- 5 PAPER TOSS -->
+<div><div class="phone">
+  <div class="news"></div>
+  <div class="panel" style="left:0;right:0;top:0;height:844px;border:none;background:#bfe0c5">
+    <svg width="390" height="844" viewBox="0 0 390 844">
+      <!-- wall + board -->
+      <rect x="0" y="0" width="390" height="300" fill="#f2d98f"/>
+      <rect x="0" y="0" width="390" height="300" fill="url(#dotsK)" opacity=".15"/>
+      <rect x="60" y="70" width="270" height="120" fill="#2c4a3a" stroke="#141414" stroke-width="4"/>
+      <text x="80" y="110" font-family="Kalam" font-size="18" fill="#e9efe6">Ch. 4 — Photosynthesis</text>
+      <text x="80" y="140" font-family="Kalam" font-size="15" fill="#e9efe6" opacity=".8">6CO₂ + 6H₂O → ...</text>
+      <!-- teacher, back turned -->
+      <g transform="translate(250 120)">
+        <path d="M-26 180 L-20 60 Q0 40 20 60 L26 180 Z" fill="#e5197e" stroke="#141414" stroke-width="3.5"/>
+        <circle cx="0" cy="40" r="22" fill="#141414"/>
+        <circle cx="0" cy="18" r="10" fill="#141414"/>
+        <path d="M18 70 L40 10" stroke="#c98a5a" stroke-width="9" stroke-linecap="round"/>
+      </g>
+      <!-- fan -->
+      <g transform="translate(100 34)"><circle r="8" fill="#141414"/><path d="M0 0 L-70 -10 L-70 8 Z M0 0 L60 18 L54 30 Z" fill="#9aa" stroke="#141414" stroke-width="2.5"/></g>
+      <!-- floor -->
+      <rect x="0" y="300" width="390" height="544" fill="#d7c4a0"/>
+      <rect x="0" y="300" width="390" height="544" fill="url(#dotsW)" opacity=".35"/>
+      <!-- rows of benches (perspective) -->
+      <path d="M40 340 H350 L360 380 H30 Z" fill="#9a5d2c" stroke="#141414" stroke-width="3"/>
+      <path d="M20 460 H370 L384 512 H6 Z" fill="#a8693a" stroke="#141414" stroke-width="3"/>
+      <!-- kids -->
+      <g transform="translate(90 300) scale(.8)"><use href="#kid" width="60" height="60"/></g>
+      <g transform="translate(230 296) scale(.8)"><use href="#kid" width="60" height="60"/></g>
+      <g transform="translate(150 400)"><use href="#kid" width="70" height="70"/><text x="64" y="20" font-family="Bangers" font-size="22" fill="#141414">Zzz</text></g>
+      <!-- targets -->
+      <circle cx="185" cy="430" r="44" fill="none" stroke="#e8372b" stroke-width="4" stroke-dasharray="8 6"/>
+      <text x="230" y="470" font-family="Bangers" font-size="20" fill="#e8372b">+50</text>
+      <path d="M318 400 h40 l-6 52 h-28 z" fill="#2fb35a" stroke="#141414" stroke-width="3.5"/>
+      <text x="322" y="392" font-family="Bangers" font-size="16">BIN +10</text>
+      <!-- throw arc + paper ball -->
+      <path d="M195 760 Q200 520 186 440" fill="none" stroke="#141414" stroke-width="3.5" stroke-dasharray="2 10" stroke-linecap="round"/>
+      <circle cx="195" cy="764" r="22" fill="#fff" stroke="#141414" stroke-width="3.5"/>
+      <path d="M182 756 l12 6 l-4 -12 l14 4 m-20 12 l18 -2" stroke="#141414" stroke-width="2" fill="none"/>
+    </svg>
+  </div>
+  <div style="position:absolute;left:12px;right:12px;top:308px;display:flex;justify-content:space-between">
+    <span class="caption" style="position:relative">Fan speed 3 → wind left</span>
+    <span class="caption" style="position:relative;background:#fff">Throws 6 / 10 · Score 140</span></div>
+  <div style="position:absolute;left:14px;top:46px;display:flex;gap:4px"><span class="btn r" style="font-size:16px;padding:0 8px">♥</span><span class="btn r" style="font-size:16px;padding:0 8px">♥</span><span class="btn" style="font-size:16px;padding:0 8px">♡</span></div>
+  <div class="sfx" style="position:absolute;right:20px;top:250px;font-size:24px;transform:rotate(6deg)">SHE'S WRITING… GO!</div>
+  <div style="position:absolute;left:0;right:0;bottom:30px;text-align:center;font-weight:700">Swipe up to throw</div>
+</div><div class="frame-label">Paper Toss: Backbencher Strike</div></div>
+
+</div>
+<!-- single-screen view --><script>(function(){var m=location.hash.match(/^#s(\d+)$/);if(!m)return;var n=+m[1];var h=document.querySelector('.page-head');if(h)h.style.display='none';document.querySelectorAll('.frames > div').forEach(function(d,i){if(i!==n-1)d.style.display='none'});document.body.style.padding='4px 0 0';document.body.style.background='transparent';})();</script>
+</body>
+</html>

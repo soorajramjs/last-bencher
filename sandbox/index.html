@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Last Bencher · Physics Sandbox</title>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Gochi+Hand&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1d3a9a;--ink2:#4560c0;--red:#d23a2f;--paper:#fcf9f0;--line:#bfd1ec;--hy:#fff04d;--hp:#ff8cc3;--hg:#9df27a}
+  *{box-sizing:border-box}
+  body{margin:0;background:#d9d2c0;font-family:Kalam,cursive;color:var(--ink);min-height:100vh}
+  .wrap{display:flex;gap:18px;padding:12px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+  .stage{position:relative;background:var(--paper);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:8px 8px 6px}
+  canvas{display:block;touch-action:none;cursor:crosshair;border-radius:12px}
+  .hud{display:flex;justify-content:space-between;align-items:center;font-size:15px;margin:0 4px 6px;gap:8px}
+  .hud b{font-family:"Gochi Hand";font-size:20px}
+  .heat{display:inline-block;width:90px;height:14px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:#fff;vertical-align:middle}
+  .heat i{display:block;height:100%;width:0;background:repeating-linear-gradient(-45deg,#ff6a2b 0 5px,#ff9a5c 5px 9px);transition:width .4s}
+  .msg{min-height:24px;font-size:16px;text-align:center;margin-top:4px}
+  .camrow{position:absolute;right:16px;top:44px;display:flex;flex-direction:column;gap:6px;z-index:2}
+  .camrow button{width:36px;height:36px;border-radius:50%;font-size:18px;padding:0;background:rgba(255,255,255,.92)}
+  .panel{width:340px;background:#fff;border:2.4px solid var(--ink);border-radius:255px 16px 225px 14px/14px 225px 16px 255px;padding:14px 18px}
+  .panel h2{font-family:"Gochi Hand";font-size:24px;margin:6px 0 2px}
+  .panel h3{font-family:"Gochi Hand";font-size:19px;margin:10px 0 0}
+  .row{display:flex;align-items:center;gap:8px;font-size:14px;margin:3px 0}
+  .row label{width:112px;flex:none}
+  .row input[type=range]{flex:1;accent-color:var(--ink)}
+  .row output{width:58px;text-align:right;font-weight:700}
+  select,button{font-family:Kalam,cursive;font-size:15px;color:var(--ink);border:2px solid var(--ink);border-radius:10px;background:#fff;padding:2px 8px;cursor:pointer}
+  button.f{background:var(--ink);color:#fff}
+  .tabs{display:flex;gap:6px;margin-top:6px}
+  .tabs button.on{background:var(--hy)}
+  .stats{font-size:14px;line-height:1.35;background:#fffbe0;border:2px dashed var(--ink2);border-radius:10px;padding:6px 10px;margin-top:8px}
+  .note{font-size:13px;color:#6b6b6b;line-height:1.25}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage">
+    <div class="hud">
+      <span>Round <b id="round">1</b></span>
+      <span><b id="score">0 – 0</b></span>
+      <span>Flicks <b id="flicks">0</b></span>
+      <span>Heat <span class="heat"><i id="heat"></i></span></span>
+    </div>
+    <canvas id="cv"></canvas>
+    <div class="camrow"><button id="zin" title="Zoom in">+</button><button id="zout" title="Zoom out">−</button><button id="zfull" title="Whole desk" style="font-size:13px">▢</button></div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Physics sandbox</h2>
+    <div class="note">Real units: cm, grams, seconds. Pen weights and sizes come from published specs (see PEN_DATA.md).
+      The camera follows the action; scroll or use + / − to zoom, ▢ for the whole desk.</div>
+
+    <h3>Mode</h3>
+    <div class="row"><label>Opponent</label><select id="mode"><option value="cpu">Computer</option><option value="hot">Hot-seat (you flick both)</option></select></div>
+    <div class="row"><label>CPU level</label><select id="level"><option>easy</option><option selected>medium</option><option>hard</option><option>topper</option></select></div>
+    <div class="row"><label>Desk twist</label><select id="twist">
+      <option value="plain">Plain desk</option>
+      <option value="c6">Class 6: eraser + sharpener</option>
+      <option value="c7">Class 7: ink spill + compass dents</option>
+      <option value="c8">Class 8: ceiling fan</option>
+      <option value="c9">Class 9: ruler wall + geometry box</option>
+      <option value="c10">Class 10: farewell-day clutter</option>
+      <option value="random" selected>Random twist each round</option>
+    </select></div>
+    <div class="row"><label>Show path</label><input type="checkbox" id="ghost" checked> <span class="note">(predicted path while aiming)</span></div>
+
+    <h3>Pens</h3>
+    <div class="tabs"><button id="tabA" class="on">Your pen</button><button id="tabB">Opponent</button></div>
+    <div class="row" style="margin-top:6px"><label>Preset</label><select id="preset"></select></div>
+    <div class="row"><label>Weight (g)</label><input type="range" id="mass" min="2" max="40" step="0.5"><output id="o_mass"></output></div>
+    <div class="row"><label>Length (cm)</label><input type="range" id="length" min="7" max="19" step="0.5"><output id="o_length"></output></div>
+    <div class="row"><label>Thickness (cm)</label><input type="range" id="radius" min="0.3" max="0.9" step="0.05"><output id="o_radius"></output></div>
+    <div class="row"><label>Grip (friction)</label><input type="range" id="mu" min="0.12" max="0.7" step="0.01"><output id="o_mu"></output></div>
+    <div class="row"><label>Balance point</label><input type="range" id="com" min="-0.25" max="0.25" step="0.01"><output id="o_com"></output></div>
+    <div class="row"><label>Bounce</label><input type="range" id="e" min="0.1" max="0.85" step="0.05"><output id="o_e"></output></div>
+    <div class="row"><label>Barrel</label><select id="barrel"><option>round</option><option>hex</option><option>tri</option></select>
+      <label style="width:auto">Clip</label><select id="clip"><option value="none">none</option><option value="cap">at cap</option></select></div>
+
+    <h3>Desk &amp; finger</h3>
+    <div class="row"><label>Desk width</label><input type="range" id="W" min="40" max="80" step="1"><output id="o_W"></output></div>
+    <div class="row"><label>Desk length</label><input type="range" id="H" min="70" max="160" step="1"><output id="o_H"></output></div>
+    <div class="row"><label>Desk slipperiness</label><input type="range" id="muScale" min="0.5" max="1.6" step="0.05"><output id="o_muScale"></output></div>
+    <div class="row"><label>Finger speed max</label><input type="range" id="fingerMax" min="100" max="350" step="5"><output id="o_fingerMax"></output></div>
+    <div class="row"><label>Finger mass (g)</label><input type="range" id="fingerMass" min="4" max="30" step="1"><output id="o_fingerMass"></output></div>
+    <div style="display:flex;gap:8px;margin-top:10px"><button class="f" id="reset">New round</button><button id="resetAll">Reset all</button></div>
+
+    <div class="stats" id="stats">Flick a pen to see the numbers.</div>
+  </div>
+</div>
+
+<script src="physics.js"></script>
+<script>
+(function(){
+const P = window.LBPhysics;
+
+// Pen presets. Sources and confidence for each value: ../PEN_DATA.md
+// mu 0.30 = measured kinetic friction of PVC on wood (arXiv 1902.03573); rubber, steel and lacquer values are estimates.
+const PRESETS = {
+  'Blue 045 (6.5 g)':          {mass:6.5, length:14.3, radius:0.45, mu:0.30, barrel:'round', com:0.05, clip:'cap',  e:0.55, look:{body:'#ffffff', cap:'#2f5fe0', capFrac:0.32, tip:'#c9ccd2'}},
+  'Natraj pencil (4.5 g)':     {mass:4.5, length:17.5, radius:0.36, mu:0.35, barrel:'hex',   com:0.02, clip:'none', e:0.5,  look:{body:'#d8283a', cap:'#151515', capFrac:0.03, tip:'#f1cf9f', stripes:'#151515'}},
+  'Grip King (8 g)':           {mass:8,   length:14.8, radius:0.5,  mu:0.45, barrel:'round', com:0.02, clip:'cap',  e:0.4,  look:{body:'#2b4fb8', cap:'#1d2f7a', capFrac:0.3, tip:'#c9ccd2', grip:'#333'}},
+  'Use-and-throw (5.8 g)':     {mass:5.8, length:14.7, radius:0.42, mu:0.30, barrel:'hex',   com:0.03, clip:'none', e:0.6,  look:{body:'#e6f0ff', cap:'#2f5fe0', capFrac:0.22, tip:'#c9ccd2'}},
+  'Parker-style Vector (10 g)':{mass:10,  length:14,   radius:0.4,  mu:0.28, barrel:'round', com:0.05, clip:'cap',  e:0.55, look:{body:'#1d2f7a', cap:'#c9ccd2', capFrac:0.35, tip:'#9aa0a8'}},
+  'Steel click pen (15 g)':    {mass:15,  length:12.9, radius:0.48, mu:0.25, barrel:'round', com:0.05, clip:'cap',  e:0.7,  look:{body:'#b9bfc7', cap:'#e2e5e9', capFrac:0.28, tip:'#9aa0a8'}},
+  'Ebonite fountain (21 g)':   {mass:21,  length:14,   radius:0.7,  mu:0.30, barrel:'round', com:0.08, clip:'cap',  e:0.45, look:{body:'#2e2a28', cap:'#2e2a28', capFrac:0.42, tip:'#e8c36a', band:'#e8c36a'}},
+  'Heavy ebonite (24 g)':      {mass:24,  length:14.5, radius:0.75, mu:0.30, barrel:'round', com:0.08, clip:'cap',  e:0.45, look:{body:'#3a2418', cap:'#3a2418', capFrac:0.42, tip:'#e8c36a', band:'#e8c36a'}},
+  'Whiteboard marker (10 g)':  {mass:10,  length:13.5, radius:0.8,  mu:0.30, barrel:'round', com:0.03, clip:'none', e:0.45, look:{body:'#ffffff', cap:'#2f5fe0', capFrac:0.3, tip:'#2f5fe0'}},
+  'Pencil stub (2 g)':         {mass:2,   length:7.5,  radius:0.36, mu:0.35, barrel:'hex',   com:0,    clip:'none', e:0.5,  look:{body:'#ffd23a', cap:'#ff8cc3', capFrac:0.12, tip:'#f1cf9f'}}
+};
+const DEFAULTS = {W:60, H:120, muScale:1, fingerMax:220, fingerMass:12};
+
+// ---------- desk twists (later rounds / classes) ----------
+const OB = {
+  eraser:    {name:'eraser',    mass:12,  length:3.4, radius:1.1, mu:0.7, barrel:'flat', com:0, clip:'none', e:0.3, kind:'eraser'},
+  sharpener: {name:'sharpener', mass:25,  length:1.6, radius:1.2, mu:0.5, barrel:'flat', com:0, clip:'none', e:0.5, kind:'sharpener'},
+  ruler:     {name:'ruler',     mass:999, length:26,  radius:0.5, mu:0.5, barrel:'flat', com:0, clip:'none', e:0.5, fixed:true, kind:'ruler'},
+  book:      {name:'book',      mass:999, length:12,  radius:4.5, mu:0.5, barrel:'flat', com:0, clip:'none', e:0.35, fixed:true, kind:'book'}
+};
+function twistSetup(key, W, H){
+  const T = { bodies:[], zones:[], wind:{x:0,y:0}, label:'Plain desk' };
+  const ob = (k, x, y, a) => T.bodies.push({ def: Object.assign({ id: k + T.bodies.length }, OB[k]), x, y, a });
+  if (key === 'c6'){ T.label = 'Class 6 desk: eraser + sharpener (both can be pushed)';
+    ob('eraser', W*0.32, H*0.46, 0.4); ob('sharpener', W*0.68, H*0.58, 0); }
+  if (key === 'c7'){ T.label = 'Class 7 desk: ink spill (slippery) + compass dents (sticky)';
+    T.zones.push({type:'slip', shape:'circle', x:W*0.62, y:H*0.42, r:7}, {type:'slip', shape:'circle', x:W*0.7, y:H*0.47, r:4.5});
+    T.zones.push({type:'sticky', shape:'circle', x:W*0.3, y:H*0.6, r:5}); }
+  if (key === 'c8'){ const dir = Math.random() < 0.5 ? 1 : -1; T.wind = {x: 260*dir, y: 0};
+    T.label = `Class 8 desk: ceiling fan blowing ${dir > 0 ? 'right →' : '← left'} (moving pens drift)`;
+    ob('eraser', W*0.5, H*0.5, 0.2); }
+  if (key === 'c9'){ T.label = 'Class 9 desk: ruler wall + open geometry box (fall in = out)';
+    ob('ruler', W*0.42, H*0.5, 0.12); T.zones.push({type:'hole', shape:'rect', x:W*0.62, y:H*0.3, w:9, h:16}); }
+  if (key === 'c10'){ const dir = Math.random() < 0.5 ? 1 : -1; T.wind = {x: 160*dir, y: 0};
+    T.label = 'Class 10 desk: farewell clutter: books, ink spill, fan, eraser';
+    ob('book', W*0.25, H*0.4, 0.3); ob('book', W*0.76, H*0.62, -0.25);
+    T.zones.push({type:'slip', shape:'circle', x:W*0.55, y:H*0.33, r:6}); ob('eraser', W*0.45, H*0.62, 1); }
+  return T;
+}
+
+let defs = { A: Object.assign({id:'A', name:'Blue 045 (6.5 g)'}, JSON.parse(JSON.stringify(PRESETS['Blue 045 (6.5 g)']))),
+             B: Object.assign({id:'B', name:'Natraj pencil (4.5 g)'}, JSON.parse(JSON.stringify(PRESETS['Natraj pencil (4.5 g)']))) };
+let cfg = Object.assign({}, DEFAULTS);
+let editing = 'A';
+let world, twist, turn = 'A', score = {A:0, B:0}, round = 1, flicks = 0, heat = 0, phase = 'aim', lastFlick = null;
+let drag = null, ghost = null, cpuAim = null, banner = null, tNow = 0;
+
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+
+// ---------- camera ----------
+let CW = 400, CH = 700, dpr = 1;
+const cam = { x: 30, y: 60, z: 6 }, camT = { x: 30, y: 60, z: 6 };
+let camMode = 'auto', userZoom = 1;
+function fit(){
+  dpr = window.devicePixelRatio || 1;
+  CW = Math.max(300, Math.min(window.innerWidth - 40, 470));
+  CH = Math.max(460, Math.min(window.innerHeight - 110, 860));
+  cv.width = Math.round(CW * dpr); cv.height = Math.round(CH * dpr);
+  cv.style.width = CW + 'px'; cv.style.height = CH + 'px';
+}
+function zFit(){ return Math.min(CW / (cfg.W + 8), CH / (cfg.H + 8)); }
+const X = x => ((x - cam.x) * cam.z + CW / 2) * dpr, Y = y => ((y - cam.y) * cam.z + CH / 2) * dpr, Sc = v => v * cam.z * dpr;
+function toWorld(e){ const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left - CW/2) / cam.z + cam.x, y: (e.clientY - r.top - CH/2) / cam.z + cam.y }; }
+
+function frame(points, margin, zMin, zMax){
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  points.forEach(p => { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); });
+  const bw = x1 - x0 + margin*2, bh = y1 - y0 + margin*2;
+  let z = Math.min(CW / bw, CH / bh);
+  z = Math.max(zMin, Math.min(zMax, z));
+  return { x: (x0 + x1)/2, y: (y0 + y1)/2, z };
+}
+function updateCamera(dt){
+  const zf = zFit();
+  if (camMode === 'full'){ Object.assign(camT, { x: cfg.W/2, y: cfg.H/2, z: zf }); }
+  else if (!drag){
+    const pens = world.bodies.filter(b => !b.fixed && b.alive && (b.id === 'A' || b.id === 'B'));
+    const movingPens = world.bodies.filter(b => !b.fixed && b.alive && Math.hypot(b.vx, b.vy) > 1);
+    let f;
+    if (phase === 'moving' && movingPens.length){
+      const pts = []; movingPens.forEach(b => { pts.push([b.x, b.y], [b.x + b.vx*0.35, b.y + b.vy*0.35]); });
+      f = frame(pts, 14, zf * 1.25, zf * 2.6);
+    } else if (pens.length){
+      const me = pens.find(b => b.id === turn) || pens[0], other = pens.find(b => b !== me);
+      const pts = [[me.x, me.y]]; if (other) pts.push([other.x, other.y]);
+      f = frame(pts, 12, zf * 1.6, zf * 2.6);
+      // if both don't fit at a good zoom, keep my pen in view and lean toward the opponent
+      if (other && f.z <= zf * 1.6 + 1e-6){ f.x = me.x + (other.x - me.x) * 0.3; f.y = me.y + (other.y - me.y) * 0.3; }
+    } else f = { x: cfg.W/2, y: cfg.H/2, z: zf };
+    f.z *= userZoom; Object.assign(camT, f);
+  }
+  // keep the desk on screen
+  const hw = CW / 2 / camT.z, hh = CH / 2 / camT.z, pad = 6;
+  camT.x = cfg.W + 2*pad < 2*hw ? cfg.W/2 : Math.max(hw - pad, Math.min(cfg.W + pad - hw, camT.x));
+  camT.y = cfg.H + 2*pad < 2*hh ? cfg.H/2 : Math.max(hh - pad, Math.min(cfg.H + pad - hh, camT.y));
+  const k = 1 - Math.exp(-dt * 4.5);
+  cam.x += (camT.x - cam.x) * k; cam.y += (camT.y - cam.y) * k;
+  cam.z = Math.exp(Math.log(cam.z) + (Math.log(camT.z) - Math.log(cam.z)) * k);
+}
+
+// ---------- world setup ----------
+function newRound(){
+  const key = $('twist').value === 'random' ? ['plain','c6','c7','c8','c9','c10'][(round - 1) % 6] : $('twist').value;
+  twist = twistSetup(key, cfg.W, cfg.H);
+  world = P.makeWorld(Object.assign({}, cfg, { zones: twist.zones, wind: twist.wind }));
+  const A = P.makeBody(defs.A, cfg.W*0.4, cfg.H*0.84, -Math.PI/2 + 0.35);
+  const B = P.makeBody(defs.B, cfg.W*0.6, cfg.H*0.16,  Math.PI/2 + 0.3);
+  world.bodies.push(A, B);
+  twist.bodies.forEach(o => world.bodies.push(P.makeBody(o.def, o.x, o.y, o.a)));
+  turn = (round % 2 === 1) ? 'A' : 'B'; flicks = 0; phase = 'aim'; drag = ghost = cpuAim = null;
+  heat = Math.max(0, heat - 25);
+  banner = { text: `Round ${round}`, sub: twist.label, t: 2.2 };
+  updateHud();
+  const me = body(turn); Object.assign(cam, { x: me.x, y: me.y - 10, z: zFit() * 1.8 * userZoom });
+  if (turn === 'A') say('Your turn. Drag back from your pen (yellow glow), let go to flick.');
+  else maybeCpu();
+}
+function body(id){ return world.bodies.find(b => b.id === id); }
+
+// ---------- drawing ----------
+function roundRect(x, y, w, h, r){ r = Math.max(0, Math.min(r, Math.abs(w)/2, Math.abs(h)/2)); ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+
+function drawFloor(){
+  ctx.fillStyle = '#e9dfc6'; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.strokeStyle = 'rgba(120,100,60,.18)'; ctx.lineWidth = Sc(0.15);
+  const t = 30, x0 = Math.floor((cam.x - CW/2/cam.z) / t) * t, y0 = Math.floor((cam.y - CH/2/cam.z) / t) * t;
+  for (let x = x0; x < cam.x + CW/2/cam.z + t; x += t){ ctx.beginPath(); ctx.moveTo(X(x), 0); ctx.lineTo(X(x), cv.height); ctx.stroke(); }
+  for (let y = y0; y < cam.y + CH/2/cam.z + t; y += t){ ctx.beginPath(); ctx.moveTo(0, Y(y)); ctx.lineTo(cv.width, Y(y)); ctx.stroke(); }
+}
+function drawDesk(){
+  ctx.fillStyle = 'rgba(60,40,20,.18)'; ctx.fillRect(X(1), Y(1.6), Sc(cfg.W), Sc(cfg.H));
+  ctx.fillStyle = '#fff6e2'; ctx.fillRect(X(0), Y(0), Sc(cfg.W), Sc(cfg.H));
+  ctx.strokeStyle = 'rgba(29,58,154,.13)'; ctx.lineWidth = Sc(0.12);
+  for (let y = 4; y < cfg.H; y += 7){ ctx.beginPath(); ctx.moveTo(X(0), Y(y)); for (let x = 0; x <= cfg.W; x += 5) ctx.lineTo(X(x), Y(y + Math.sin((x + y) * 0.21) * 0.8)); ctx.stroke(); }
+  ctx.strokeStyle = 'rgba(255,140,195,.45)'; ctx.lineWidth = Sc(1.6); ctx.strokeRect(X(0.8), Y(0.8), Sc(cfg.W - 1.6), Sc(cfg.H - 1.6));
+  ctx.strokeStyle = '#1d3a9a'; ctx.lineWidth = Sc(0.3); ctx.strokeRect(X(0), Y(0), Sc(cfg.W), Sc(cfg.H));
+  ctx.save(); ctx.translate(X(cfg.W*0.12), Y(cfg.H*0.95)); ctx.rotate(-0.1); ctx.fillStyle = 'rgba(29,58,154,.3)';
+  ctx.font = `${Sc(3)}px "Gochi Hand"`; ctx.fillText('R + S', 0, 0); ctx.restore();
+  ctx.save(); ctx.translate(X(cfg.W*0.7), Y(cfg.H*0.07)); ctx.rotate(0.06); ctx.fillStyle = 'rgba(29,58,154,.25)';
+  ctx.font = `${Sc(2.2)}px "Gochi Hand"`; ctx.fillText('6B rocks', 0, 0); ctx.restore();
+}
+function blob(x, y, r, seed){
+  ctx.beginPath();
+  for (let i = 0; i <= 24; i++){ const a = i / 24 * Math.PI * 2, rr = r * (0.86 + 0.14 * Math.sin(a * 3 + seed) + 0.06 * Math.sin(a * 7 + seed * 2)); const px = x + Math.cos(a) * rr, py = y + Math.sin(a) * rr; i ? ctx.lineTo(X(px), Y(py)) : ctx.moveTo(X(px), Y(py)); }
+  ctx.closePath();
+}
+function drawZones(){
+  world.zones.forEach((z, i) => {
+    if (z.type === 'slip'){ ctx.fillStyle = 'rgba(31,69,181,.28)'; blob(z.x, z.y, z.r, i + 1); ctx.fill(); ctx.strokeStyle = 'rgba(31,69,181,.5)'; ctx.lineWidth = Sc(.12); ctx.stroke(); }
+    if (z.type === 'sticky'){ ctx.fillStyle = 'rgba(120,80,40,.12)'; blob(z.x, z.y, z.r, 5); ctx.fill();
+      ctx.fillStyle = 'rgba(29,58,154,.6)'; for (let k = 0; k < 9; k++){ const a = k * 2.4, rr = z.r * 0.75 * ((k * 37 % 10) / 10); ctx.beginPath(); ctx.arc(X(z.x + Math.cos(a) * rr), Y(z.y + Math.sin(a) * rr), Sc(.25), 0, 7); ctx.fill(); } }
+    if (z.type === 'hole'){ ctx.fillStyle = '#5b6b7a'; roundRect(X(z.x - 0.8), Y(z.y - 0.8), Sc(z.w + 1.6), Sc(z.h + 1.6), Sc(.6)); ctx.fill();
+      ctx.fillStyle = '#1e2730'; ctx.fillRect(X(z.x), Y(z.y), Sc(z.w), Sc(z.h));
+      ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.font = `${Sc(1.5)}px "Gochi Hand"`; ctx.fillText('geometry box', X(z.x + 0.6), Y(z.y + z.h/2)); }
+  });
+  if (world.wind.x || world.wind.y){
+    const d = Math.sign(world.wind.x) || 1; ctx.strokeStyle = 'rgba(29,58,154,.22)'; ctx.lineWidth = Sc(.15);
+    for (let k = 0; k < 6; k++){ const y = cfg.H * (0.15 + k * 0.14), off = ((tNow * 8 * d) % 20 + 20) % 20, x = off + (k % 2) * 10;
+      for (let xx = x; xx < cfg.W; xx += 20){ ctx.beginPath(); ctx.moveTo(X(xx), Y(y)); ctx.lineTo(X(xx + 5*d), Y(y)); ctx.lineTo(X(xx + 4*d), Y(y - .8)); ctx.stroke(); } }
+  }
+}
+function drawBody(b, active){
+  const d = b.def, look = d.look || {}, L = b.L, r = b.r;
+  const ux = Math.cos(b.a), uy = Math.sin(b.a), cx = b.x - ux * b.c, cy = b.y - uy * b.c;
+  ctx.save(); ctx.translate(X(cx), Y(cy)); ctx.rotate(b.a);
+  const s = b.fall ? Math.max(0.05, 1 - b.fall) : 1; ctx.scale(s, s); ctx.globalAlpha = b.fall ? Math.max(0, 1 - b.fall) : 1;
+  const l = Sc(L), rr = Sc(r);
+  const ink = '#1d3a9a';
+  if (d.kind === 'eraser' || d.kind === 'sharpener' || d.kind === 'book'){
+    const w = l + 2*rr, h = 2*rr;
+    ctx.fillStyle = 'rgba(0,0,0,.18)'; roundRect(-w/2 + Sc(.25), -h/2 + Sc(.35), w, h, Sc(.5)); ctx.fill();
+    ctx.fillStyle = d.kind === 'eraser' ? '#fff' : d.kind === 'sharpener' ? '#c9ccd2' : '#e8573f'; roundRect(-w/2, -h/2, w, h, Sc(.5)); ctx.fill();
+    if (d.kind === 'eraser'){ ctx.fillStyle = '#9ec0ff'; ctx.fillRect(-w/2, -h*0.18, w, h*0.36); }
+    if (d.kind === 'book'){ ctx.fillStyle = '#fff6e2'; ctx.fillRect(-w/2 + Sc(.8), -h/2 + Sc(.8), w - Sc(1.6), Sc(1)); ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.font = `${Sc(1.6)}px "Gochi Hand"`; ctx.fillText('Science', -w/2 + Sc(1.5), Sc(.8)); }
+    if (d.kind === 'sharpener'){ ctx.fillStyle = '#7a8088'; ctx.beginPath(); ctx.arc(0, 0, rr*0.45, 0, 7); ctx.fill(); }
+    ctx.strokeStyle = ink; ctx.lineWidth = Sc(.13); roundRect(-w/2, -h/2, w, h, Sc(.5)); ctx.stroke();
+    ctx.restore(); return;
+  }
+  if (d.kind === 'ruler'){
+    ctx.fillStyle = 'rgba(0,0,0,.15)'; roundRect(-l/2 - rr + Sc(.2), -rr*1.6 + Sc(.3), l + 2*rr, rr*3.2, Sc(.2)); ctx.fill();
+    ctx.fillStyle = 'rgba(255,240,77,.92)'; roundRect(-l/2 - rr, -rr*1.6, l + 2*rr, rr*3.2, Sc(.2)); ctx.fill();
+    ctx.strokeStyle = ink; ctx.lineWidth = Sc(.1); ctx.stroke();
+    for (let i = 0; i <= L; i++){ ctx.beginPath(); ctx.moveTo(-l/2 + Sc(i), -rr*1.6); ctx.lineTo(-l/2 + Sc(i), -rr*1.6 + (i % 5 ? rr*0.8 : rr*1.4)); ctx.stroke(); }
+    ctx.restore(); return;
+  }
+  if (active){ const pulse = 0.45 + 0.2 * Math.sin(tNow * 5); ctx.fillStyle = `rgba(255,240,77,${pulse})`; roundRect(-l/2 - Sc(1.2), -rr - Sc(1.2), l + Sc(2.4), 2*rr + Sc(2.4), Sc(1.4)); ctx.fill(); }
+  ctx.fillStyle = 'rgba(0,0,0,.18)'; roundRect(-l/2 + Sc(.25), -rr + Sc(.35), l, 2*rr, rr); ctx.fill();
+  const tipLen = Sc(Math.min(1.6, L * 0.1)), capLen = l * (look.capFrac || 0.3);
+  ctx.fillStyle = look.body || '#fff'; roundRect(-l/2 + tipLen*0.6, -rr, l - tipLen*0.6, 2*rr, rr*0.6); ctx.fill();
+  if (look.grip){ ctx.fillStyle = look.grip; ctx.fillRect(-l/2 + tipLen*0.6, -rr, l*0.3, 2*rr); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = Sc(.08); for (let i = 1; i < 7; i++){ const x = -l/2 + tipLen*0.6 + l*0.3*i/7; ctx.beginPath(); ctx.moveTo(x, -rr); ctx.lineTo(x, rr); ctx.stroke(); } }
+  if (look.stripes){ ctx.fillStyle = look.stripes; ctx.fillRect(-l/2 + tipLen, -rr*0.35, l - tipLen, rr*0.22); ctx.fillRect(-l/2 + tipLen, rr*0.2, l - tipLen, rr*0.22); }
+  ctx.fillStyle = look.cap || '#2f5fe0'; roundRect(l/2 - capLen, -rr*1.08, capLen, rr*2.16, rr*0.6); ctx.fill();
+  if (look.band){ ctx.fillStyle = look.band; ctx.fillRect(l/2 - capLen, -rr*1.08, Sc(.35), rr*2.16); }
+  ctx.fillStyle = look.tip || '#ccc'; ctx.beginPath(); ctx.moveTo(-l/2, 0); ctx.lineTo(-l/2 + tipLen, -rr*0.85); ctx.lineTo(-l/2 + tipLen, rr*0.85); ctx.closePath(); ctx.fill();
+  if (d.barrel === 'round'){ const hy = Math.sin(b.roll) * rr * 0.55; ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = Sc(.1); ctx.beginPath(); ctx.moveTo(-l/2 + tipLen, hy); ctx.lineTo(l/2 - Sc(.3), hy); ctx.stroke(); }
+  else { ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = Sc(.06); [-0.5, 0.5].forEach(k => { ctx.beginPath(); ctx.moveTo(-l/2 + tipLen, rr*k); ctx.lineTo(l/2, rr*k); ctx.stroke(); }); }
+  if (d.clip === 'cap'){ ctx.strokeStyle = ink; ctx.lineWidth = Sc(.16); ctx.beginPath(); ctx.moveTo(l/2 - capLen*0.85, -rr*1.25); ctx.lineTo(l/2 - Sc(.4), -rr*1.25); ctx.stroke(); }
+  ctx.strokeStyle = ink; ctx.lineWidth = Sc(.12); roundRect(-l/2 + tipLen*0.6, -rr, l - tipLen*0.6, 2*rr, rr*0.6); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-l/2, 0); ctx.lineTo(-l/2 + tipLen, -rr*0.85); ctx.lineTo(-l/2 + tipLen, rr*0.85); ctx.closePath(); ctx.stroke();
+  ctx.restore();
+}
+function drawAimLine(a, color){
+  const { px, py, dx, dy, power, fx, fy } = a;
+  ctx.strokeStyle = '#1d3a9a'; ctx.setLineDash([Sc(.8), Sc(.6)]); ctx.lineWidth = Sc(.16);
+  ctx.beginPath(); ctx.moveTo(X(px), Y(py)); ctx.lineTo(X(fx), Y(fy)); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = 'rgba(255,240,77,.75)'; ctx.beginPath(); ctx.arc(X(fx), Y(fy), Sc(1.6), 0, 7); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = color; ctx.lineWidth = Sc(.3);
+  const ax = px + dx * (3 + power * 8), ay = py + dy * (3 + power * 8);
+  ctx.beginPath(); ctx.moveTo(X(px), Y(py)); ctx.lineTo(X(ax), Y(ay)); ctx.stroke();
+  const hx = Math.atan2(dy, dx); ctx.beginPath(); ctx.moveTo(X(ax), Y(ay)); ctx.lineTo(X(ax - Math.cos(hx - .5) * 1.2), Y(ay - Math.sin(hx - .5) * 1.2)); ctx.moveTo(X(ax), Y(ay)); ctx.lineTo(X(ax - Math.cos(hx + .5) * 1.2), Y(ay - Math.sin(hx + .5) * 1.2)); ctx.stroke();
+}
+function drawAim(){
+  if (cpuAim) drawAimLine(cpuAim, '#1d3a9a');
+  if (!drag) return;
+  drawAimLine(drag, '#d23a2f');
+  if (ghost){
+    ghost.forEach(tr => {
+      ctx.strokeStyle = tr.id === turn ? 'rgba(210,58,47,.8)' : 'rgba(29,58,154,.55)'; ctx.setLineDash([Sc(.3), Sc(.7)]); ctx.lineWidth = Sc(.22);
+      ctx.beginPath(); tr.pts.forEach((p, i) => i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1]))); ctx.stroke(); ctx.setLineDash([]);
+      const last = tr.pts[tr.pts.length - 1];
+      if (tr.dead){ ctx.fillStyle = '#d23a2f'; ctx.font = `${Sc(2.2)}px "Gochi Hand"`; ctx.fillText('off!', X(last[0]) + Sc(.5), Y(last[1])); }
+    });
+  }
+  ctx.fillStyle = '#1d3a9a'; ctx.font = `${16 * dpr}px Kalam`; ctx.fillText(Math.round(drag.power * 100) + '%', X(drag.fx) + Sc(2), Y(drag.fy));
+}
+function drawOffscreen(){
+  ['A','B'].forEach(id => {
+    const b = body(id); if (!b || !b.alive) return;
+    const sx = X(b.x) / dpr, sy = Y(b.y) / dpr, m = 22;
+    if (sx > m && sx < CW - m && sy > m && sy < CH - m) return;
+    const cx = CW/2, cy = CH/2, ang = Math.atan2(sy - cy, sx - cx);
+    const t = Math.min((CW/2 - m) / Math.abs(Math.cos(ang) || 1e-6), (CH/2 - m) / Math.abs(Math.sin(ang) || 1e-6));
+    const ex = cx + Math.cos(ang) * t, ey = cy + Math.sin(ang) * t;
+    ctx.save(); ctx.translate(ex * dpr, ey * dpr); ctx.rotate(ang);
+    ctx.fillStyle = id === 'A' ? '#d23a2f' : '#1d3a9a'; ctx.beginPath(); ctx.moveTo(12*dpr, 0); ctx.lineTo(-6*dpr, -8*dpr); ctx.lineTo(-6*dpr, 8*dpr); ctx.closePath(); ctx.fill();
+    ctx.restore();
+    const other = body(id === 'A' ? 'B' : 'A'), dist = other ? Math.hypot(other.x - b.x, other.y - b.y) : 0;
+    ctx.fillStyle = '#1d3a9a'; ctx.font = `${13*dpr}px Kalam`; ctx.textAlign = 'center';
+    ctx.fillText(`${id === 'A' ? 'you' : 'them'} · ${dist.toFixed(0)} cm`, (ex - Math.cos(ang) * 26) * dpr, (ey - Math.sin(ang) * 26 + 4) * dpr); ctx.textAlign = 'left';
+  });
+}
+function drawBanner(){
+  if (!banner || banner.t <= 0) return;
+  const a = Math.min(1, banner.t / 0.4);
+  ctx.save(); ctx.globalAlpha = a;
+  const w = CW - 76, h = 74;
+  ctx.fillStyle = '#fff69a'; ctx.strokeStyle = '#1d3a9a'; ctx.lineWidth = 2 * dpr;
+  ctx.translate(20 * dpr, 18 * dpr); ctx.rotate(-0.012);
+  roundRect(0, 0, w * dpr, h * dpr, 10 * dpr); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#1d3a9a'; ctx.font = `${26*dpr}px "Gochi Hand"`; ctx.fillText(banner.text, 14*dpr, 32*dpr);
+  ctx.font = `${14*dpr}px Kalam`; ctx.fillText(banner.sub, 14*dpr, 58*dpr);
+  ctx.restore();
+}
+function render(){
+  drawFloor(); drawDesk(); drawZones();
+  world.bodies.forEach(b => drawBody(b, phase === 'aim' && b.id === turn && !drag && !(turn === 'B' && $('mode').value === 'cpu')));
+  drawAim(); drawOffscreen(); drawBanner();
+}
+
+// ---------- loop ----------
+let acc = 0, last = performance.now();
+function loop(now){
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; tNow += dt;
+  if (phase === 'moving'){
+    acc += dt;
+    while (acc >= P.DT){ P.step(world); acc -= P.DT; }
+    if (!P.moving(world)) finishTurn();
+  }
+  world.bodies.forEach(b => { if (b.fall) b.fall = Math.min(1, b.fall + dt * 2.5); });
+  if (banner) banner.t -= dt;
+  updateCamera(dt);
+  try { render(); } catch (err) { console.warn(err); }
+  requestAnimationFrame(loop);
+}
+
+// ---------- turns ----------
+function doFlick(id, px, py, dx, dy, power){
+  const b = body(id); if (!b || !b.alive) return;
+  world.noise = 0;
+  const r = P.flick(world, b, px, py, dx, dy, power);
+  flicks++; phase = 'moving'; acc = 0;
+  lastFlick = { who: id, name: b.def.name, u: r.u, v: r.v, slide: r.v * r.v / (2 * b.def.mu * cfg.muScale * P.G) };
+  updateHud();
+}
+function finishTurn(){
+  phase = 'aim';
+  const A = body('A'), B = body('B');
+  const noise = world.noise; heat = Math.min(100, heat + noise / 140); world.noise = 0;
+  if (lastFlick){
+    $('stats').innerHTML = `<b>${lastFlick.who === 'A' ? 'Your' : 'Opponent'} flick · ${lastFlick.name}</b><br>
+      Finger speed ${lastFlick.u.toFixed(0)} cm/s → pen launch ${lastFlick.v.toFixed(0)} cm/s<br>
+      Straight slide on plain desk: ~${lastFlick.slide.toFixed(0)} cm<br>Noise ${noise.toFixed(0)} → heat ${heat.toFixed(0)}%`;
+  }
+  if (!A.alive || !B.alive){
+    phase = 'over';
+    let t, s;
+    if (!A.alive && !B.alive){ t = 'Both off!'; s = 'Nobody wins. Replay the round.'; }
+    else if (!B.alive){ score.A++; t = 'Off the desk! Your round'; s = `${flicks} flicks`; }
+    else { score.B++; t = 'Your pen fell'; s = `Round to the opponent · ${flicks} flicks`; }
+    banner = { text: t, sub: s, t: 1.4 }; say(t + '.'); updateHud();
+    setTimeout(() => { if (A.alive !== B.alive) round++; newRound(); }, 1300);
+    return;
+  }
+  if (heat >= 100){ phase = 'over'; banner = { text: "Ma'am heard that!", sub: 'Heat maxed: round void, pens reset.', t: 1.6 }; heat = 40; setTimeout(newRound, 1500); return; }
+  turn = turn === 'A' ? 'B' : 'A';
+  updateHud();
+  if (turn === 'A') say('Your turn.');
+  else maybeCpu();
+}
+function maybeCpu(){
+  if ($('mode').value !== 'cpu'){ say("Opponent's turn (hot-seat): flick the other pen."); return; }
+  say('Opponent is lining up…');
+  phase = 'cpu';
+  setTimeout(() => {
+    if (phase !== 'cpu') return;
+    const plan = P.cpuPlan(world, 'B', 'A', $('level').value);
+    const dx = Math.cos(plan.ang), dy = Math.sin(plan.ang), d = 1 + plan.power * 8;
+    cpuAim = { px: plan.px, py: plan.py, dx, dy, power: 0, fx: plan.px, fy: plan.py };
+    const t0 = performance.now();
+    const pull = () => {
+      if (phase !== 'cpu') { cpuAim = null; return; }
+      const k = Math.min(1, (performance.now() - t0) / 600);
+      cpuAim.power = plan.power * k; cpuAim.fx = plan.px - dx * d * k; cpuAim.fy = plan.py - dy * d * k;
+      if (k < 1) requestAnimationFrame(pull);
+      else { cpuAim = null; doFlick('B', plan.px, plan.py, dx, dy, plan.power); say('Opponent flicked.'); }
+    };
+    pull();
+  }, 250);
+}
+function say(t){ $('msg').textContent = t; }
+function updateHud(){ $('round').textContent = round; $('score').textContent = `${score.A} – ${score.B}`; $('flicks').textContent = flicks; $('heat').style.width = heat + '%'; }
+
+// ---------- input ----------
+const MAX_DRAG = 9;
+cv.addEventListener('pointerdown', e => {
+  if (phase !== 'aim') return;
+  if (turn === 'B' && $('mode').value === 'cpu') return;
+  const p = toWorld(e), b = body(turn); if (!b || !b.alive) return;
+  const en = P.ends(b), c = P.closestOnSeg(p.x, p.y, en[0], en[1], en[2], en[3]);
+  const grab = Math.max(b.r + 3, 40 / cam.z);
+  if (Math.hypot(p.x - c.x, p.y - c.y) > grab) return;
+  drag = { px: c.x, py: c.y, fx: p.x, fy: p.y, dx: 0, dy: 0, power: 0 };
+  cv.setPointerCapture(e.pointerId);
+});
+let lastPredict = 0;
+cv.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const p = toWorld(e); drag.fx = p.x; drag.fy = p.y;
+  const vx = drag.px - p.x, vy = drag.py - p.y, d = Math.hypot(vx, vy);
+  if (d < 0.3){ drag.power = 0; ghost = null; return; }
+  drag.dx = vx / d; drag.dy = vy / d; drag.power = Math.min(1, d / MAX_DRAG);
+  const now = performance.now();
+  if (!$('ghost').checked) ghost = null;
+  else if (now - lastPredict > 40){ ghost = predict(drag); lastPredict = now; }
+});
+const endDrag = () => {
+  if (!drag) return;
+  const d = drag; drag = null; ghost = null;
+  if (d.power < 0.03) return;
+  doFlick(turn, d.px, d.py, d.dx, d.dy, d.power);
+};
+cv.addEventListener('pointerup', endDrag);
+cv.addEventListener('pointercancel', () => { drag = null; ghost = null; });
+cv.addEventListener('wheel', e => { e.preventDefault(); camMode = 'auto'; userZoom = Math.max(0.6, Math.min(1.8, userZoom * (e.deltaY > 0 ? 0.9 : 1.1))); }, { passive: false });
+$('zin').onclick = () => { camMode = 'auto'; userZoom = Math.min(1.8, userZoom * 1.15); };
+$('zout').onclick = () => { camMode = 'auto'; userZoom = Math.max(0.6, userZoom / 1.15); };
+$('zfull').onclick = () => { camMode = camMode === 'full' ? 'auto' : 'full'; };
+
+function predict(d){
+  const w = P.clone(world), b = w.bodies.find(x => x.id === turn);
+  P.flick(w, b, d.px, d.py, d.dx, d.dy, d.power);
+  const trails = w.bodies.filter(x => !x.fixed).map(x => ({ id: x.id, pts: [[x.x, x.y]], dead: false, ref: x }));
+  for (let i = 0; i < 240 * 6; i++){
+    P.step(w);
+    if (i % 6 === 0) trails.forEach(t => { if (t.ref.alive) t.pts.push([t.ref.x, t.ref.y]); });
+    if (!P.moving(w)) break;
+  }
+  trails.forEach(t => { t.dead = !t.ref.alive; });
+  return trails.filter(t => t.pts.length > 2);
+}
+
+// ---------- panel ----------
+const FIELDS = ['mass','length','radius','mu','com','e'];
+function fillPresets(){ $('preset').innerHTML = Object.keys(PRESETS).map(k => `<option>${k}</option>`).join('') + '<option value="custom">custom</option>'; }
+function showPen(){
+  const d = defs[editing];
+  $('preset').value = PRESETS[d.name] ? d.name : 'custom';
+  FIELDS.forEach(f => { $(f).value = d[f]; $('o_' + f).textContent = (+d[f]).toFixed(f === 'mass' || f === 'length' ? 1 : 2); });
+  $('barrel').value = d.barrel; $('clip').value = d.clip;
+  $('tabA').classList.toggle('on', editing === 'A'); $('tabB').classList.toggle('on', editing === 'B');
+}
+function showCfg(){ ['W','H','muScale','fingerMax','fingerMass'].forEach(f => { $(f).value = cfg[f]; $('o_' + f).textContent = cfg[f]; }); }
+function applyPenChange(){
+  world.bodies.forEach(b => { if (b.id === editing){ const nb = P.makeBody(defs[editing], b.x, b.y, b.a); Object.assign(b, nb, { alive: b.alive }); } });
+}
+$('tabA').onclick = () => { editing = 'A'; showPen(); };
+$('tabB').onclick = () => { editing = 'B'; showPen(); };
+$('preset').onchange = () => {
+  const k = $('preset').value; if (k === 'custom') return;
+  defs[editing] = Object.assign({ id: editing, name: k }, JSON.parse(JSON.stringify(PRESETS[k])));
+  showPen(); applyPenChange();
+};
+FIELDS.forEach(f => $(f).oninput = () => { defs[editing][f] = +$(f).value; defs[editing].name = 'custom'; showPen(); applyPenChange(); });
+$('barrel').onchange = () => { defs[editing].barrel = $('barrel').value; applyPenChange(); };
+$('clip').onchange = () => { defs[editing].clip = $('clip').value; applyPenChange(); };
+['W','H','muScale','fingerMax','fingerMass'].forEach(f => $(f).oninput = () => {
+  cfg[f] = +$(f).value; showCfg();
+  if (f === 'W' || f === 'H') newRound(); else { world.muScale = cfg.muScale; world.fingerMax = cfg.fingerMax; world.fingerMass = cfg.fingerMass; }
+});
+$('twist').onchange = newRound;
+$('reset').onclick = newRound;
+$('resetAll').onclick = () => { cfg = Object.assign({}, DEFAULTS); score = {A:0,B:0}; round = 1; heat = 0; userZoom = 1; camMode = 'auto'; showCfg(); newRound(); };
+window.addEventListener('resize', fit);
+
+fillPresets(); showPen(); showCfg(); fit(); newRound(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Bencher · A · Notebook Ink</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1f3c96; --ink-soft:#4a63b5; --red:#d6332f; --line:#b9cbe8;
+    --paper:#fbf8ef; --hl-yellow:#ffe94d; --hl-pink:#ff8fc4; --hl-green:#9cf07a; --tape:rgba(246,232,170,.72);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#cfc8b6;font-family:Kalam,cursive;color:#2b2b2b;padding:28px 16px 60px}
+  .page-head{max-width:860px;margin:0 auto 22px;font-family:Caveat;color:#3b3527}
+  .page-head h1{font-size:34px} .page-head p{font-size:21px;line-height:1.2}
+  .page-head a{color:#3b3527}
+  .frames{display:flex;gap:40px;justify-content:center;flex-wrap:wrap}
+  .frame-label{font-family:Caveat;font-size:22px;text-align:center;margin-top:10px;color:#3b3527}
+  .phone{width:390px;height:844px;border-radius:46px;overflow:hidden;position:relative;
+    box-shadow:0 0 0 10px #1b1b1b,0 24px 50px rgba(0,0,0,.35);background:var(--paper)}
+
+  /* ruled notebook paper */
+  .paper{position:absolute;inset:0;
+    background:
+      linear-gradient(90deg,transparent 54px,var(--red) 54px,var(--red) 56px,transparent 56px),
+      repeating-linear-gradient(180deg,transparent 0 31px,var(--line) 31px 32px),
+      var(--paper);
+    background-position:0 0,0 14px,0 0}
+  .paper::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.5),transparent 60%),
+               radial-gradient(ellipse at 80% 90%,rgba(170,150,110,.12),transparent 60%)}
+  /* punched holes */
+  .holes{position:absolute;left:18px;top:120px;display:flex;flex-direction:column;gap:220px}
+  .holes i{width:16px;height:16px;border-radius:50%;background:#cfc8b6;box-shadow:inset 1px 2px 3px rgba(0,0,0,.25)}
+
+  .hand-box{border:2.5px solid var(--ink);border-radius:255px 18px 225px 16px/16px 225px 18px 255px}
+  .hl{background:linear-gradient(104deg,transparent 2%,var(--hl-yellow) 4%,var(--hl-yellow) 94%,transparent 97%);
+      padding:0 6px;margin:0 -4px;border-radius:6px 2px 8px 3px}
+  .hl.pink{background:linear-gradient(100deg,transparent 2%,var(--hl-pink) 4%,var(--hl-pink) 95%,transparent 98%)}
+  .hl.green{background:linear-gradient(100deg,transparent 2%,var(--hl-green) 4%,var(--hl-green) 95%,transparent 98%)}
+  .tape{position:absolute;width:74px;height:24px;background:var(--tape);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+
+  /* ---------- HOME ---------- */
+  .home{position:absolute;inset:0;padding:48px 20px 0 70px;color:var(--ink)}
+  .topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+  .namelabel{font-size:15px;color:var(--ink-soft);line-height:1.1}
+  .money{font-size:22px;font-weight:700;padding:2px 12px;background:#fff8d8;transform:rotate(2deg)}
+  .logo{font-size:44px;font-weight:700;line-height:.95;letter-spacing:-1px;margin-top:8px;color:var(--ink)}
+  .logo span{color:var(--red)}
+  .scribble{display:block;margin:2px 0 10px}
+  .hero{position:relative;background:#fff;padding:14px 14px 12px;margin:6px 0 16px;transform:rotate(-1.2deg)}
+  .hero .tape.l{left:-18px;top:-10px;transform:rotate(-28deg)}
+  .hero .tape.r{right:-16px;top:-8px;transform:rotate(24deg)}
+  .hero h2{font-size:34px;line-height:1;margin-bottom:4px}
+  .hero .meta{display:flex;justify-content:space-between;font-size:17px;margin-top:6px}
+  .stars{color:var(--red);letter-spacing:2px;font-size:18px}
+  .btnrow{display:flex;gap:10px;margin-top:10px}
+  .btn{flex:1;text-align:center;font-size:21px;font-weight:700;padding:5px 0;background:#fff;color:var(--ink)}
+  .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .tile{position:relative;background:#fff;padding:8px 10px 6px}
+  .tile:nth-child(1){transform:rotate(1.4deg)} .tile:nth-child(2){transform:rotate(-1.6deg)}
+  .tile:nth-child(3){transform:rotate(-.8deg);grid-column:1 / span 2}
+  .tile h3{font-size:22px;line-height:1}
+  .tile p{font-size:14px;color:var(--ink-soft);line-height:1.15}
+  .tile svg{display:block;margin:4px auto 2px}
+  .tabs{position:absolute;left:0;right:0;bottom:0;height:86px;display:flex;align-items:flex-start;justify-content:space-around;
+    padding:10px 10px 0;background:#f2ead2;border-top:2.5px solid var(--ink)}
+  .tabs div{font-size:16px;text-align:center;color:var(--ink-soft);line-height:1.05}
+  .tabs div.on{color:var(--ink);font-weight:700}
+  .tabs div.on::after{content:"";display:block;height:6px;margin:3px 6px 0;background:var(--hl-pink);border-radius:3px}
+
+  /* ---------- MATCH ---------- */
+  .match{position:absolute;inset:0;padding:50px 18px 0 18px;color:var(--ink)}
+  .mtop{display:flex;align-items:center;justify-content:space-between;font-size:18px}
+  .rounds{display:flex;gap:6px;align-items:center}
+  .rounds i{width:18px;height:18px;border:2.5px solid var(--ink);border-radius:50% 45% 55% 50%}
+  .rounds i.won{background:var(--ink)}
+  .versus{display:flex;justify-content:space-between;align-items:flex-end;margin:8px 0 4px;padding:0 4px}
+  .who{font-size:15px;line-height:1.05}
+  .who b{font-size:22px;display:block}
+  .who.r{text-align:right}
+  .vs{font-family:Caveat;font-size:30px;color:var(--red);font-weight:700}
+  .desk{display:block;margin:0 auto}
+  .note{position:absolute;left:24px;right:96px;bottom:118px;background:#fff69a;padding:10px 12px 8px;font-size:17px;line-height:1.15;
+    transform:rotate(-1.5deg);box-shadow:2px 4px 0 rgba(0,0,0,.08)}
+  .note small{display:block;font-size:13px;color:#8a7a2a}
+  .special{position:absolute;right:18px;bottom:112px;width:74px;height:74px;border-radius:50%;background:var(--hl-green);
+    border:2.5px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;line-height:1;text-align:center;font-weight:700;transform:rotate(8deg)}
+  .special b{font-size:20px}
+  .hint{position:absolute;left:0;right:0;bottom:44px;text-align:center;font-size:17px;color:var(--ink-soft)}
+</style>
+</head>
+<body>
+<div class="page-head">
+  <h1>A · Notebook Ink</h1>
+  <p>Everything is drawn in blue ballpoint on a ruled page. Highlighter, cello-tape and red-pen corrections add the colour.
+  The game lives <i>inside</i> your rough notebook. <a href="index.html">← all directions</a></p>
+</div>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- ink-drawn pens, horizontal, tip on the left -->
+    <symbol id="p045" viewBox="0 0 220 28">
+      <path d="M2 14 L16 10 L16 18 Z" fill="#fff" stroke="#1f3c96" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M16 8 Q15 14 16 20 L150 20 Q152 14 150 8 Z" fill="#fff" stroke="#1f3c96" stroke-width="2.2"/>
+      <path d="M150 6 Q148 14 150 22 L212 22 Q217 14 212 6 Z" fill="#7da2ff" stroke="#1f3c96" stroke-width="2.2"/>
+      <path d="M160 6 L160 2 L204 2 Q207 4 204 6" fill="none" stroke="#1f3c96" stroke-width="2"/>
+      <text x="70" y="18" font-family="Kalam" font-size="11" fill="#1f3c96">045</text>
+    </symbol>
+    <symbol id="pnat" viewBox="0 0 220 28">
+      <path d="M2 14 L22 6 L22 22 Z" fill="#f3d3a6" stroke="#1f3c96" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M2 14 L8 12 L8 16 Z" fill="#1f3c96"/>
+      <rect x="22" y="6" width="190" height="16" fill="#ff8fa0" stroke="#1f3c96" stroke-width="2.2"/>
+      <path d="M22 11 H212 M22 17 H212" stroke="#1f3c96" stroke-width="3"/>
+      <rect x="208" y="6" width="8" height="16" fill="#1f3c96"/>
+    </symbol>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#1f3c96" stroke-width="1.4" opacity=".55"/>
+    </pattern>
+  </defs>
+</svg>
+
+<div class="frames">
+  <!-- HOME -->
+  <div>
+    <div class="phone">
+      <div class="paper"></div>
+      <div class="holes"><i></i><i></i><i></i></div>
+      <div class="home">
+        <div class="topline">
+          <div class="namelabel">Name: Last Bencher<br>Class 6 · Sec B · Roll 41</div>
+          <div class="money hand-box">₹ 240</div>
+        </div>
+        <div class="logo">Last<br><span>Bencher</span></div>
+        <svg class="scribble" width="210" height="14" viewBox="0 0 210 14"><path d="M2 9 C40 3 80 13 120 6 S190 4 207 8" fill="none" stroke="#d6332f" stroke-width="3" stroke-linecap="round"/></svg>
+
+        <div class="hero hand-box">
+          <span class="tape l"></span><span class="tape r"></span>
+          <h2><span class="hl">Pen Fight</span></h2>
+          <svg width="100%" height="88" viewBox="0 0 270 104">
+            <rect x="8" y="10" width="254" height="84" rx="6" fill="none" stroke="#1f3c96" stroke-width="2.2"/>
+            <rect x="12" y="13" width="254" height="84" rx="6" fill="none" stroke="#1f3c96" stroke-width="1" opacity=".5"/>
+            <g transform="translate(40 36) rotate(-12) scale(.55)"><use href="#p045" width="220" height="28"/></g>
+            <g transform="translate(140 62) rotate(18) scale(.5)"><use href="#pnat" width="220" height="28"/></g>
+            <path d="M120 40 q6 -8 14 -2" fill="none" stroke="#d6332f" stroke-width="2"/>
+            <text x="196" y="30" font-family="Caveat" font-size="18" fill="#d6332f">bam!</text>
+          </svg>
+          <div class="meta"><span>Class 6 · Level 3 of 30</span><span class="stars">★★☆</span></div>
+          <div class="btnrow">
+            <div class="btn primary hand-box">Career</div>
+            <div class="btn hand-box">Free Play</div>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="tile hand-box">
+            <h3><span class="hl pink">Odd or Even</span></h3>
+            <svg width="120" height="52" viewBox="0 0 120 52">
+              <text x="6" y="40" font-family="Kalam" font-weight="700" font-size="40" fill="#1f3c96">4</text>
+              <text x="44" y="34" font-family="Caveat" font-size="22" fill="#d6332f">vs</text>
+              <text x="74" y="42" font-family="Kalam" font-weight="700" font-size="40" fill="#1f3c96">6</text>
+            </svg>
+            <p>Best: 87 runs · Super Over</p>
+          </div>
+          <div class="tile hand-box">
+            <h3><span class="hl green">X · O</span></h3>
+            <svg width="70" height="58" viewBox="0 0 70 58">
+              <path d="M24 4 V54 M46 4 V54 M4 20 H66 M4 38 H66" stroke="#1f3c96" stroke-width="2" fill="none"/>
+              <path d="M8 6 L18 16 M18 6 L8 16" stroke="#1f3c96" stroke-width="2.4"/>
+              <circle cx="35" cy="29" r="6" fill="none" stroke="#d6332f" stroke-width="2.4"/>
+              <path d="M52 42 L62 52 M62 42 L52 52" stroke="#1f3c96" stroke-width="2.4"/>
+            </svg>
+            <p>Hard mode: 0 losses</p>
+          </div>
+          <div class="tile hand-box">
+            <h3><span class="hl">Backbencher Strike</span></h3>
+            <p>Paper toss. Teacher's back is turned… for now.</p>
+            <svg width="230" height="34" viewBox="0 0 260 46">
+              <path d="M20 36 Q120 -18 220 26" fill="none" stroke="#1f3c96" stroke-width="2" stroke-dasharray="5 6"/>
+              <circle cx="20" cy="36" r="8" fill="#fff" stroke="#1f3c96" stroke-width="2"/>
+              <path d="M15 33 l6 3 m-2 -6 l3 8" stroke="#1f3c96" stroke-width="1.2"/>
+              <path d="M214 24 h22 l-3 20 h-16 z" fill="#fff" stroke="#1f3c96" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <nav class="tabs">
+        <div class="on">Bench</div><div>Pencil<br>box</div><div>Travel</div><div>Pen<br>hospital</div>
+      </nav>
+    </div>
+    <div class="frame-label">Home: the bench</div>
+  </div>
+
+  <!-- MATCH -->
+  <div>
+    <div class="phone">
+      <div class="paper" style="background:
+        repeating-linear-gradient(180deg,transparent 0 31px,var(--line) 31px 32px),var(--paper);background-position:0 14px,0 0"></div>
+      <div class="match">
+        <div class="mtop">
+          <span>← Class 6 · Level 3</span>
+          <div class="rounds"><i class="won"></i><i></i><i></i></div>
+        </div>
+        <div class="versus">
+          <div class="who"><b>You</b>Blue 045 · Light</div>
+          <div class="vs">vs</div>
+          <div class="who r"><b>The Twins</b>Natraj · Feather</div>
+        </div>
+
+        <svg class="desk" width="354" height="470" viewBox="0 0 354 470">
+          <!-- desk shadow hatch + double outline -->
+          <path d="M22 26 L340 22 L344 452 L26 456 Z" fill="url(#hatch)"/>
+          <path d="M12 14 L332 12 L336 444 L14 446 Z" fill="#fffdf6" stroke="#1f3c96" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M16 17 L329 16 L332 440 L18 443 Z" fill="none" stroke="#1f3c96" stroke-width="1" opacity=".45"/>
+          <!-- carved doodles on desk -->
+          <text x="40" y="420" font-family="Caveat" font-size="20" fill="#1f3c96" opacity=".35">R + S</text>
+          <path d="M250 60 l40 8 m-36 4 l30 6" stroke="#1f3c96" opacity=".25" stroke-width="1.5"/>
+          <!-- eraser block -->
+          <g transform="translate(120 170) rotate(-8)">
+            <rect x="0" y="0" width="58" height="34" rx="4" fill="#fff" stroke="#1f3c96" stroke-width="2.2"/>
+            <rect x="0" y="10" width="58" height="12" fill="#9ec0ff" stroke="#1f3c96" stroke-width="1.6"/>
+          </g>
+          <!-- opponent pen near edge -->
+          <g transform="translate(262 128) rotate(70) translate(-95 -12)"><use href="#pnat" width="190" height="24"/></g>
+          <!-- your pen -->
+          <g transform="translate(128 318) rotate(-32) translate(-100 -13)"><use href="#p045" width="200" height="26"/></g>
+          <!-- predicted path -->
+          <path d="M128 318 Q190 250 236 170" fill="none" stroke="#d6332f" stroke-width="2.4" stroke-dasharray="3 7" stroke-linecap="round"/>
+          <path d="M226 172 L237 168 L240 180" fill="none" stroke="#d6332f" stroke-width="2.4" stroke-linecap="round"/>
+          <!-- drag-back (finger) -->
+          <path d="M128 318 L84 398" stroke="#1f3c96" stroke-width="2" stroke-dasharray="6 5"/>
+          <circle cx="80" cy="404" r="16" fill="rgba(255,233,77,.55)" stroke="#1f3c96" stroke-width="2"/>
+          <!-- power scribble -->
+          <g transform="translate(300 230)">
+            <rect x="0" y="0" width="22" height="150" fill="#fff" stroke="#1f3c96" stroke-width="2"/>
+            <path d="M3 146 L19 138 L3 130 L19 122 L3 114 L19 106 L3 98 L19 90 L3 82 L19 74 L3 66" fill="none" stroke="#d6332f" stroke-width="2.6"/>
+            <text x="-4" y="168" font-family="Caveat" font-size="17" fill="#1f3c96">power</text>
+          </g>
+          <!-- edge danger marks -->
+          <text x="276" y="40" font-family="Caveat" font-size="18" fill="#d6332f">edge!</text>
+        </svg>
+      </div>
+      <div class="note">“Natraj is hanging on the edge. One clean flick, boss!”<small>— commentary, written on screen</small></div>
+      <div class="special">Click<b>Boost</b>×1</div>
+      <div class="hint">Drag back from your pen · let go to flick</div>
+    </div>
+    <div class="frame-label">Pen Fight: a match</div>
+  </div>
+</div>
+<!-- single-screen view --><script>(function(){var m=location.hash.match(/^#s(\d+)$/);if(!m)return;var n=+m[1];var h=document.querySelector('.page-head');if(h)h.style.display='none';document.querySelectorAll('.frames > div').forEach(function(d,i){if(i!==n-1)d.style.display='none'});document.body.style.padding='4px 0 0';document.body.style.background='transparent';})();</script>
+</body>
+</html>

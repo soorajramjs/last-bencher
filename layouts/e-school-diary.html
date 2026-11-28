@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Bencher · E · School Diary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Kalam:wght@400;700&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#fbf5e6;--navy:#1c2a5e;--violet:#5a3ca6;--red:#c92f27;--gold:#f0b400;--green:#2b8a3e;--blueink:#1f45b5;
+        --tab1:#ff8a3d;--tab2:#19a7a0;--tab3:#e84f8c;--tab4:#ffd23a;--line:#d6cdb6}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#e8dfcb;font-family:Kalam,cursive;color:var(--navy);padding:28px 16px 60px}
+  .page-head{max-width:1100px;margin:0 auto 22px}
+  .page-head h1{font-family:"Rozha One";font-size:40px;line-height:1} .page-head p{font-size:18px;line-height:1.3;margin-top:4px}
+  .page-head a{color:var(--red)}
+  .frames{display:flex;gap:34px;justify-content:center;flex-wrap:wrap;max-width:1400px;margin:0 auto}
+  .frame-label{font-family:"Rozha One";font-size:20px;text-align:center;margin-top:10px}
+  .phone{width:390px;height:844px;border-radius:46px;overflow:hidden;position:relative;box-shadow:0 0 0 10px #1a1a1a,0 24px 50px rgba(0,0,0,.3);background:var(--paper)}
+  .diary{position:absolute;inset:0;background:
+     repeating-linear-gradient(180deg,transparent 0 27px,var(--line) 27px 28px),var(--paper);background-position:0 10px}
+  .tabs{position:absolute;right:0;top:150px;display:flex;flex-direction:column;gap:6px}
+  .tabs i{display:block;width:14px;height:64px;border-radius:6px 0 0 6px}
+  .serif{font-family:"Rozha One"}
+  .stamp{font-family:"Courier Prime";font-weight:700;color:var(--violet);text-transform:uppercase;border:3px double var(--violet);
+     padding:4px 10px;display:inline-block;opacity:.88;filter:url(#rough);letter-spacing:1px;text-align:center;line-height:1.05}
+  .stamp.round{border-radius:50%;border-style:double;border-width:5px}
+  .stamp.red{color:var(--red);border-color:var(--red)}
+  .remark{font-family:Kalam;font-weight:700;color:var(--red)}
+  .star{width:34px;height:34px;display:inline-block}
+  .tt{width:100%;border-collapse:collapse;background:rgba(255,255,255,.75)}
+  .tt td,.tt th{border:2px solid var(--navy);padding:6px 6px;font-size:15px;vertical-align:middle}
+  .tt th{font-family:"Rozha One";font-weight:400;font-size:13px;letter-spacing:1px;background:#efe6cf}
+  .tt .p{font-family:"Rozha One";font-size:20px;text-align:center;width:38px}
+  .tt .sub{font-family:"Rozha One";font-size:21px;line-height:1}
+  .tt .sub small{display:block;font-family:Kalam;font-size:13px;color:#5d6488;line-height:1.1}
+  .go{display:inline-block;background:var(--navy);color:#fff;font-family:"Rozha One";font-size:15px;padding:3px 12px;border-radius:4px}
+  .lunch td{background:#fff2c6;text-align:center;font-family:"Rozha One";letter-spacing:3px;font-size:13px}
+  .navb{position:absolute;left:0;right:0;bottom:0;height:80px;background:var(--navy);display:flex;justify-content:space-around;align-items:center;color:#cfd6f5;font-family:"Rozha One";font-size:15px}
+  .navb .on{color:#fff;border-bottom:4px solid var(--tab4);padding-bottom:2px}
+  .chit{position:absolute;background:#fff;padding:8px 12px;box-shadow:0 3px 6px rgba(0,0,0,.18)}
+  .btn{display:inline-block;white-space:nowrap;font-family:"Rozha One";font-size:16px;padding:4px 14px;border:2px solid var(--navy);border-radius:4px;background:#fff}
+  .btn.f{background:var(--navy);color:#fff}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter>
+    <symbol id="star" viewBox="0 0 40 40"><path d="M20 2 L25 15 L39 15 L28 24 L32 38 L20 30 L8 38 L12 24 L1 15 L15 15 Z" fill="#f0b400" stroke="#b57d00" stroke-width="1.5"/><path d="M20 6 L23 15" stroke="#fff6c0" stroke-width="2"/></symbol>
+    <symbol id="crest" viewBox="0 0 50 58"><path d="M4 4 H46 V30 Q46 48 25 56 Q4 48 4 30 Z" fill="#1c2a5e"/><path d="M10 12 H40 V28 Q40 42 25 48 Q10 42 10 28 Z" fill="none" stroke="#f0b400" stroke-width="2"/><path d="M17 22 h16 M25 16 v20" stroke="#f0b400" stroke-width="3"/></symbol>
+    <linearGradient id="cylW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd2d6"/><stop offset=".3" stop-color="#fff"/><stop offset=".75" stop-color="#e4e6ea"/><stop offset="1" stop-color="#9aa0a8"/></linearGradient>
+    <linearGradient id="cylB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173a9e"/><stop offset=".3" stop-color="#4d7cf0"/><stop offset=".75" stop-color="#2148b8"/><stop offset="1" stop-color="#0e2266"/></linearGradient>
+    <linearGradient id="cylR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e0f1c"/><stop offset=".3" stop-color="#e2384a"/><stop offset=".75" stop-color="#b51b2c"/><stop offset="1" stop-color="#5c0a12"/></linearGradient>
+    <linearGradient id="woodTip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9925a"/><stop offset=".4" stop-color="#f1cf9f"/><stop offset="1" stop-color="#b47a43"/></linearGradient>
+    <symbol id="r045" viewBox="0 0 220 26">
+      <path d="M1 13 L16 9.5 L16 16.5 Z" fill="#b9bdc3"/><rect x="15" y="7" width="138" height="12" rx="3" fill="url(#cylW)"/>
+      <rect x="150" y="5" width="64" height="16" rx="5" fill="url(#cylB)"/><rect x="160" y="2" width="44" height="4" rx="2" fill="#2148b8"/>
+      <rect x="212" y="7" width="6" height="12" rx="2" fill="#0e2266"/></symbol>
+    <symbol id="rnat" viewBox="0 0 220 26">
+      <path d="M1 13 L22 5 L22 21 Z" fill="url(#woodTip)"/><path d="M1 13 L7 10.7 L7 15.3 Z" fill="#2b2b2b"/>
+      <rect x="22" y="5" width="192" height="16" fill="url(#cylR)"/><rect x="22" y="9" width="192" height="2.6" fill="#111"/><rect x="22" y="15" width="192" height="2.6" fill="#111"/>
+      <rect x="212" y="5" width="6" height="16" fill="#111"/></symbol>
+    <pattern id="grain" width="390" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 8 q100 -6 200 2 t190 -2 M0 22 q120 6 220 -2 t170 3 M0 34 q90 -4 190 2 t200 -1" stroke="#b9824d" stroke-width="1.2" fill="none" opacity=".55"/></pattern>
+  </defs>
+</svg>
+
+<div class="page-head">
+  <h1>E · School Diary</h1>
+  <p>The school diary everyone carried: printed crest, timetable, violet rubber stamps, gold-star stickers, red-ink remarks, tally marks,
+  coloured index tabs. The home screen <i>is</i> the timetable. The desk is long and the pens are small on it, so matches last.
+  <a href="index.html">← all directions</a></p>
+</div>
+
+<div class="frames">
+
+<!-- 1 HOME: timetable -->
+<div><div class="phone">
+  <div class="diary"></div>
+  <div class="tabs"><i style="background:var(--tab1)"></i><i style="background:var(--tab2)"></i><i style="background:var(--tab3)"></i><i style="background:var(--tab4)"></i></div>
+  <div style="position:absolute;left:18px;right:24px;top:46px">
+    <div style="display:flex;gap:10px;align-items:center;border-bottom:3px double var(--navy);padding-bottom:6px">
+      <svg width="42" height="48"><use href="#crest" width="42" height="48"/></svg>
+      <div><div class="serif" style="font-size:25px;line-height:1">Last Bencher High School</div>
+        <div style="font-size:14px;line-height:1.1">Student's Diary · 2026–27 · <i>"Flick hard, aim true"</i></div></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:16px;margin:6px 0 10px">
+      <span>Name: <b style="color:var(--blueink)">Last Bencher</b></span><span>Class <b style="color:var(--blueink)">6 B</b> · Roll <b style="color:var(--blueink)">41</b></span></div>
+    <div class="serif" style="font-size:17px;letter-spacing:2px;margin-bottom:4px">TODAY'S TIME TABLE</div>
+    <table class="tt">
+      <tr><th>PD</th><th>SUBJECT</th><th></th></tr>
+      <tr><td class="p">I</td><td class="sub">Pen Fight<small>Career · Lvl 3 of 30 · ★★☆</small></td><td style="text-align:center"><span class="go">GO</span></td></tr>
+      <tr><td class="p">II</td><td class="sub">Odd or Even<small>Best innings: 87</small></td><td style="text-align:center"><span class="go">GO</span></td></tr>
+      <tr class="lunch"><td colspan="3">LUNCH BREAK · CANTEEN · SHOPS</td></tr>
+      <tr><td class="p">III</td><td class="sub">X · O<small>Hard mode · 0 losses</small></td><td style="text-align:center"><span class="go">GO</span></td></tr>
+      <tr><td class="p">IV</td><td class="sub">Paper Toss<small>Backbencher Strike · Room 2</small></td><td style="text-align:center"><span class="go">GO</span></td></tr>
+      <tr><td class="p">V</td><td class="sub">Free Play<small>Any pen vs any pen</small></td><td style="text-align:center"><span class="go">GO</span></td></tr>
+    </table>
+  </div>
+  <svg class="star" style="position:absolute;left:250px;top:212px;transform:rotate(14deg)"><use href="#star" width="34" height="34"/></svg>
+  <div class="stamp round" style="position:absolute;left:26px;top:604px;width:120px;height:120px;display:flex;flex-direction:column;justify-content:center;transform:rotate(-14deg);font-size:13px">Pocket money<br><span style="font-size:30px">₹240</span>paid</div>
+  <div style="position:absolute;left:170px;top:620px;width:190px;transform:rotate(-3deg)">
+    <div class="remark" style="font-size:19px;line-height:1.15">Very good. Beat the Monitor before the exam!</div>
+    <div style="font-size:13px;margin-top:4px">Class teacher's sign: <span class="remark" style="font-size:20px">~R.S.~</span></div>
+  </div>
+  <nav class="navb"><span class="on">Bench</span><span>Pencil box</span><span>Travel</span><span>Pen hospital</span></nav>
+</div><div class="frame-label">Home: today's timetable</div></div>
+
+<!-- 2 PEN FIGHT: long desk -->
+<div><div class="phone" style="background:#c48a55">
+  <svg style="position:absolute;inset:0" width="390" height="844" viewBox="0 0 390 844">
+    <rect width="390" height="844" fill="#3b2a1d"/>
+    <!-- long bench, pens ~ 1/4 of its width -->
+    <rect x="34" y="138" width="330" height="636" rx="6" fill="rgba(0,0,0,.4)"/>
+    <rect x="26" y="128" width="330" height="636" rx="6" fill="#d5a06b"/>
+    <rect x="26" y="128" width="330" height="636" rx="6" fill="url(#grain)"/>
+    <rect x="26" y="128" width="330" height="636" rx="6" fill="none" stroke="#8a5a30" stroke-width="4"/>
+    <!-- carvings -->
+    <text x="60" y="720" font-family="Kalam" font-weight="700" font-size="22" fill="#8a5a30" opacity=".7" transform="rotate(-8 60 720)">R + S</text>
+    <path d="M250 640 l30 -12 m-26 18 l30 -12" stroke="#8a5a30" stroke-width="1.8" opacity=".7"/>
+    <circle cx="90" cy="320" r="5" fill="#6d4321" opacity=".6"/>
+    <!-- ink blot -->
+    <path d="M250 420 q14 -12 26 0 q10 10 -2 20 q-14 10 -24 -2 q-8 -8 0 -18z" fill="#1f45b5" opacity=".55"/>
+    <!-- eraser -->
+    <g transform="translate(170 330) rotate(-12)"><rect x="2" y="4" width="40" height="24" rx="4" fill="rgba(0,0,0,.25)"/><rect x="0" y="0" width="40" height="24" rx="4" fill="#f7f4ee"/><rect x="0" y="8" width="40" height="9" fill="#2148b8"/></g>
+    <!-- opponent far end -->
+    <g transform="translate(276 214) rotate(58) translate(-46 -6)"><use href="#rnat" x="3" y="4" width="92" height="12" opacity=".3"/><use href="#rnat" width="92" height="12"/></g>
+    <!-- you near end -->
+    <g transform="translate(130 620) rotate(-30) translate(-47 -6)"><use href="#r045" x="3" y="4" width="94" height="12" opacity=".3"/><use href="#r045" width="94" height="12"/></g>
+    <!-- aim -->
+    <path d="M130 620 Q190 420 266 234" fill="none" stroke="#fff7df" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round"/>
+    <path d="M256 238 L268 228 L272 242" fill="none" stroke="#fff7df" stroke-width="3" stroke-linecap="round"/>
+    <path d="M130 620 L96 700" stroke="#fff7df" stroke-width="2" stroke-dasharray="7 5"/>
+    <circle cx="92" cy="706" r="17" fill="rgba(240,180,0,.45)" stroke="#f0b400" stroke-width="3"/>
+  </svg>
+  <!-- HUD slip -->
+  <div class="chit" style="left:14px;right:14px;top:44px;height:70px;display:flex;justify-content:space-between;align-items:center;
+     background:repeating-linear-gradient(180deg,transparent 0 21px,#e3dac3 21px 22px),#fffdf5">
+    <div style="font-size:14px;line-height:1.1"><b class="serif" style="font-size:18px">You</b><br>045 · 6 g</div>
+    <div style="text-align:center"><div class="serif" style="font-size:14px;letter-spacing:1px">GAMES PERIOD · 6B · LVL 3</div>
+      <div style="display:flex;gap:6px;justify-content:center;margin-top:2px;font-size:20px;color:var(--green)"><span style="border:2px solid var(--navy);width:24px;height:24px;line-height:20px">✓</span><span style="border:2px solid var(--navy);width:24px;height:24px"></span><span style="border:2px solid var(--navy);width:24px;height:24px"></span></div></div>
+    <div style="font-size:14px;line-height:1.1;text-align:right"><b class="serif" style="font-size:18px">Twins</b><br>621 · 4 g</div>
+  </div>
+  <div class="stamp" style="position:absolute;right:30px;top:180px;transform:rotate(12deg);font-size:14px;background:rgba(255,255,255,.5)">Edge<br>danger</div>
+  <div class="chit" style="left:16px;right:110px;bottom:92px;transform:rotate(-1.5deg)"><span class="remark" style="font-size:18px;line-height:1.1;display:block">Natraj is hanging at the edge. One clean flick!</span></div>
+  <div class="stamp round" style="position:absolute;right:16px;bottom:84px;width:84px;height:84px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.85);font-size:13px;transform:rotate(-10deg)">Click<br>boost<br>×1</div>
+  <div style="position:absolute;left:0;right:0;bottom:44px;text-align:center;color:#fff3d8;font-size:17px">Drag back from your pen · let go to flick</div>
+</div><div class="frame-label">Pen Fight: a long bench</div></div>
+
+<!-- 3 ODD OR EVEN: scorebook -->
+<div><div class="phone">
+  <div class="diary"></div>
+  <div style="position:absolute;left:18px;right:18px;top:46px">
+    <div class="serif" style="font-size:24px;border-bottom:3px double var(--navy)">Odd or Even · Super Over</div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:6px">
+      <div><div style="font-size:14px">Chasing 23</div><div class="serif" style="font-size:64px;line-height:.9;color:var(--blueink)">18<span style="font-size:28px;color:var(--navy)">/0</span></div></div>
+      <div style="text-align:right;font-size:15px">Ball <b>4</b> of 6<br>Need <b class="remark" style="font-size:24px">5</b> off 2</div>
+    </div>
+    <!-- ball-by-ball, as written in a scorebook -->
+    <div style="display:flex;gap:0;margin-top:8px;border:2px solid var(--navy)">
+      <div class="bb">4</div><div class="bb">6</div><div class="bb">3</div><div class="bb">5</div><div class="bb e">·</div><div class="bb e">·</div></div>
+    <style>.bb{flex:1;text-align:center;font-size:26px;font-weight:700;color:var(--blueink);border-right:2px solid var(--navy);height:42px;line-height:44px}.bb:last-child{border-right:none}.bb.e{color:#bbb}</style>
+  </div>
+  <!-- hands in ink -->
+  <svg style="position:absolute;left:0;top:262px" width="390" height="250" viewBox="0 0 390 250">
+    <g stroke="#1c2a5e" stroke-width="3" fill="#fbe3c8" stroke-linejoin="round">
+      <g transform="translate(60 30)">
+        <rect x="0" y="66" width="76" height="70" rx="20"/><rect x="8" y="10" width="15" height="64" rx="7"/><rect x="27" y="2" width="15" height="70" rx="7"/>
+        <path d="M46 72 q10 -6 22 0"/></g>
+      <g transform="translate(232 30)">
+        <rect x="0" y="66" width="80" height="70" rx="20"/><rect x="4" y="16" width="14" height="60" rx="7"/><rect x="20" y="4" width="14" height="70" rx="7"/>
+        <rect x="36" y="2" width="14" height="72" rx="7"/><rect x="52" y="10" width="14" height="64" rx="7"/><rect x="66" y="66" width="28" height="14" rx="7" transform="rotate(-32 66 66)"/></g>
+    </g>
+    <text x="64" y="200" font-family="Rozha One" font-size="18" fill="#1c2a5e">Computer · 2</text>
+    <text x="246" y="200" font-family="Rozha One" font-size="18" fill="#1c2a5e">You · 5</text>
+    <text x="170" y="120" font-family="Kalam" font-weight="700" font-size="40" fill="#c92f27">+5</text>
+  </svg>
+  <!-- stamped number pad -->
+  <div style="position:absolute;left:24px;right:24px;top:530px;display:grid;grid-template-columns:repeat(6,1fr);gap:8px">
+    <span class="stamp round nb">1</span><span class="stamp round nb">2</span><span class="stamp round nb">3</span>
+    <span class="stamp round nb">4</span><span class="stamp round nb" style="background:#e9e1fb">5</span><span class="stamp round nb">6</span></div>
+  <style>.nb{width:48px;height:48px;padding:0;line-height:40px;font-size:24px}</style>
+  <div style="position:absolute;left:24px;right:24px;top:596px;height:10px;border:2px solid var(--navy)"><div style="width:62%;height:100%;background:var(--red)"></div></div>
+  <div style="position:absolute;left:24px;top:610px;font-size:13px">shot clock</div>
+  <div style="position:absolute;left:24px;right:24px;top:650px;transform:rotate(-1.5deg)" class="remark"><span style="font-size:19px;line-height:1.15">"5 again? The computer has noticed your habit…"</span></div>
+  <svg class="star" style="position:absolute;right:28px;top:50px;transform:rotate(-10deg)"><use href="#star" width="34" height="34"/></svg>
+</div><div class="frame-label">Odd or Even: the scorebook</div></div>
+
+<!-- 4 TIC TAC TOE: maths notebook -->
+<div><div class="phone">
+  <div style="position:absolute;inset:0;background:
+     linear-gradient(90deg,rgba(31,69,181,.12) 1px,transparent 1px) 0 0/22px 22px,
+     linear-gradient(180deg,rgba(31,69,181,.12) 1px,transparent 1px) 0 0/22px 22px,var(--paper)"></div>
+  <div style="position:absolute;left:18px;right:18px;top:46px">
+    <div class="serif" style="font-size:26px;border-bottom:3px double var(--navy)">X · O <span style="font-size:15px;font-family:Kalam">(last page of the maths notebook)</span></div>
+    <div style="display:flex;gap:8px;margin-top:10px"><span class="btn">Easy</span><span class="btn">Medium</span><span class="btn f">Hard</span></div>
+    <div style="display:flex;justify-content:space-around;margin-top:12px;font-size:18px">
+      <span>You <b style="color:var(--blueink)"><s style="text-decoration-thickness:2px">||||</s> |||</b></span><span>Draw <b><s style="text-decoration-thickness:2px">||||</s></b></span><span>CPU <b style="color:var(--red)">—</b></span></div>
+  </div>
+  <svg style="position:absolute;left:25px;top:210px" width="340" height="340" viewBox="0 0 340 340">
+    <path d="M114 12 q-3 160 2 316 M226 10 q4 160 -2 318 M12 112 q160 -4 316 2 M10 226 q160 5 318 -2" stroke="#1c2a5e" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M28 28 l62 62 m0 -62 l-62 62" stroke="#1f45b5" stroke-width="7" stroke-linecap="round"/>
+    <path d="M140 140 l60 60 m0 -60 l-60 60" stroke="#1f45b5" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="283" cy="57" r="34" fill="none" stroke="#c92f27" stroke-width="7"/>
+    <circle cx="57" cy="283" r="34" fill="none" stroke="#c92f27" stroke-width="7"/>
+  </svg>
+  <div class="stamp" style="position:absolute;left:110px;top:590px;transform:rotate(-8deg);font-size:22px">Your turn · X</div>
+  <div style="position:absolute;left:18px;right:18px;top:660px;display:flex;gap:8px">
+    <span class="btn f" style="flex:1;text-align:center">Classic</span><span class="btn" style="flex:1;text-align:center;opacity:.6">Vanish ★10</span><span class="btn" style="flex:1;text-align:center;opacity:.6">9-board ★20</span></div>
+  <div class="remark" style="position:absolute;left:18px;right:18px;top:740px;font-size:18px;transform:rotate(-1deg)">Hard never loses. Force a draw for ₹5.</div>
+</div><div class="frame-label">Tic Tac Toe: maths notebook</div></div>
+
+<!-- 5 PAPER TOSS -->
+<div><div class="phone" style="background:#f6efdc">
+  <svg style="position:absolute;inset:0" width="390" height="844" viewBox="0 0 390 844">
+    <!-- wall wash -->
+    <rect width="390" height="320" fill="#cfe3d6"/>
+    <rect x="50" y="90" width="290" height="130" fill="#2f4a3d" stroke="#1c2a5e" stroke-width="3"/>
+    <text x="70" y="132" font-family="Kalam" font-size="19" fill="#eef3ea">Ch. 4 — Photosynthesis</text>
+    <text x="70" y="160" font-family="Kalam" font-size="15" fill="#eef3ea" opacity=".8">6CO₂ + 6H₂O → C₆H₁₂O₆ …</text>
+    <!-- teacher in ink, back turned, saree -->
+    <g transform="translate(262 140)" stroke="#1c2a5e" stroke-width="3" stroke-linejoin="round">
+      <path d="M-30 178 L-22 62 Q0 44 22 62 L30 178 Z" fill="#e84f8c"/>
+      <path d="M-22 62 L26 140" stroke="#ffd23a" stroke-width="6"/>
+      <circle cx="0" cy="40" r="20" fill="#1c2a5e"/><circle cx="0" cy="58" r="8" fill="#1c2a5e"/>
+      <path d="M18 74 L40 14" stroke-width="9" stroke="#b97a4f" stroke-linecap="round"/>
+    </g>
+    <!-- fan -->
+    <g transform="translate(110 40)" stroke="#1c2a5e" stroke-width="2.5"><circle r="8" fill="#1c2a5e"/><path d="M0 0 L-72 -8 L-70 8 Z M0 0 L60 20 L52 32 Z" fill="#dfe6ea"/></g>
+    <!-- floor -->
+    <rect y="320" width="390" height="524" fill="#efe2c3"/>
+    <path d="M0 420 H390 M0 560 H390 M0 720 H390 M195 320 L-100 844 M195 320 L490 844" stroke="#d8c7a0" stroke-width="2"/>
+    <!-- benches -->
+    <path d="M44 370 H346 L356 404 H34 Z" fill="#c9894f" stroke="#1c2a5e" stroke-width="3"/>
+    <path d="M20 500 H370 L386 548 H4 Z" fill="#c9894f" stroke="#1c2a5e" stroke-width="3"/>
+    <!-- heads (ink) -->
+    <g stroke="#1c2a5e" stroke-width="3">
+      <circle cx="120" cy="350" r="20" fill="#1c2a5e"/><circle cx="260" cy="348" r="20" fill="#1c2a5e"/>
+      <circle cx="190" cy="472" r="26" fill="#1c2a5e"/><path d="M164 486 q26 18 52 0" fill="none" stroke="#fbe3c8" stroke-width="3"/>
+    </g>
+    <text x="222" y="452" font-family="Kalam" font-weight="700" font-size="22" fill="#5a3ca6">zzz</text>
+    <!-- target rings -->
+    <circle cx="190" cy="470" r="46" fill="none" stroke="#c92f27" stroke-width="3" stroke-dasharray="7 6"/>
+    <text x="244" y="512" font-family="Kalam" font-weight="700" font-size="20" fill="#c92f27">+50</text>
+    <path d="M318 430 h40 l-6 52 h-28 z" fill="#19a7a0" stroke="#1c2a5e" stroke-width="3"/>
+    <text x="316" y="422" font-family="Kalam" font-weight="700" font-size="15" fill="#1c2a5e">bin +10</text>
+    <!-- throw -->
+    <path d="M196 770 Q204 560 190 476" fill="none" stroke="#1c2a5e" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round"/>
+    <circle cx="196" cy="772" r="22" fill="#fff" stroke="#1c2a5e" stroke-width="3"/>
+    <path d="M183 764 l12 6 l-4 -12 l14 4 m-20 12 l18 -2" stroke="#1c2a5e" stroke-width="2" fill="none"/>
+  </svg>
+  <!-- HUD: attendance-register strip with tally marks -->
+  <div class="chit" style="left:12px;right:12px;top:44px;display:flex;justify-content:space-between;align-items:center;font-size:15px">
+    <span>Throws <b style="font-size:20px;color:var(--blueink)"><s style="text-decoration-thickness:2px">||||</s> |</b> /10</span>
+    <span>Score <b class="serif" style="font-size:22px">140</b></span>
+    <span>Fan <b>3</b> ← wind</span></div>
+  <div style="position:absolute;left:14px;top:100px;display:flex;gap:6px">
+    <span class="stamp red" style="font-size:11px;padding:2px 5px">Detention</span><span class="stamp" style="font-size:11px;padding:2px 5px;opacity:.35">Detention</span><span class="stamp" style="font-size:11px;padding:2px 5px;opacity:.35">Detention</span></div>
+  <div class="stamp" style="position:absolute;right:14px;top:330px;font-size:15px;transform:rotate(6deg);background:rgba(255,255,255,.7)">She's writing · throw!</div>
+  <div style="position:absolute;left:0;right:0;bottom:26px;text-align:center;font-size:17px">Swipe up to throw</div>
+</div><div class="frame-label">Paper Toss: Backbencher Strike</div></div>
+
+</div>
+<!-- single-screen view --><script>(function(){var m=location.hash.match(/^#s(\d+)$/);if(!m)return;var n=+m[1];var h=document.querySelector('.page-head');if(h)h.style.display='none';document.querySelectorAll('.frames > div').forEach(function(d,i){if(i!==n-1)d.style.display='none'});document.body.style.padding='4px 0 0';document.body.style.background='transparent';})();</script>
+</body>
+</html>

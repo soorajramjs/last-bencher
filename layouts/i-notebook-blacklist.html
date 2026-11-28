@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Bencher · I · Notebook Blacklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Caveat:wght@500;700&family=Gochi+Hand&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1d3a9a; --ink2:#4560c0; --red:#d23a2f; --pencil:#77736b; --paper:#fcf9f0; --line:#bfd1ec; --margin:#e38a86;
+    --hy:#fff04d; --hp:#ff8cc3; --hg:#9df27a; --ho:#ffbe5c; --tape:rgba(247,236,186,.78); --heat:#ff6a2b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#d9d2c0;font-family:Kalam,cursive;color:var(--ink);padding:28px 16px 60px}
+  .page-head{max-width:1200px;margin:0 auto 22px;color:#3b3527}
+  .page-head h1{font-family:"Gochi Hand";font-size:42px;color:var(--ink)} .page-head p{font-size:19px;line-height:1.3}
+  .page-head a{color:var(--red)}
+  .mix{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+  .mix span{background:#fff;border:2px solid var(--ink);border-radius:255px 14px 225px 12px/12px 225px 14px 255px;padding:2px 12px;font-size:16px}
+  .frames{display:flex;gap:34px;justify-content:center;flex-wrap:wrap;max-width:1700px;margin:0 auto}
+  .frame-label{font-family:Caveat;font-size:24px;font-weight:700;text-align:center;margin-top:10px;color:#3b3527}
+  .phone{width:390px;height:844px;border-radius:46px;overflow:hidden;position:relative;box-shadow:0 0 0 10px #1b1b1b,0 24px 50px rgba(0,0,0,.3);background:var(--paper)}
+
+  /* better paper: printed header strip, ruled lines, double margin, faint fibre, page curl */
+  .paper{position:absolute;inset:0;
+    background:
+      linear-gradient(90deg,transparent 52px,var(--margin) 52px,var(--margin) 53.5px,transparent 53.5px,transparent 56px,var(--margin) 56px,var(--margin) 57px,transparent 57px),
+      repeating-linear-gradient(180deg,transparent 0 29px,var(--line) 29px 30px),
+      radial-gradient(circle at 30% 20%,rgba(0,0,0,.018) 0 1px,transparent 1px) 0 0/6px 6px,
+      var(--paper);
+    background-position:0 0,0 120px,0 0,0 0}
+  .paper::before{content:"";position:absolute;left:0;right:0;top:0;height:120px;background:var(--paper)}
+  .hdr{position:absolute;left:64px;right:18px;top:52px;display:flex;justify-content:space-between;font-size:13px;color:#8aa3cf;letter-spacing:1px;border-bottom:1.5px solid #9fb6de;padding-bottom:2px;z-index:1}
+  .hdr b{font-family:Caveat;font-size:20px;color:var(--ink);font-weight:700;letter-spacing:0}
+  .curl{position:absolute;right:0;bottom:78px;width:46px;height:46px;background:linear-gradient(225deg,#d9d2c0 0 50%,#efe8d6 50%,#fff 100%);box-shadow:-3px -3px 6px rgba(0,0,0,.08)}
+  .content{position:absolute;left:66px;right:16px;top:86px;z-index:2}
+
+  .h{font-family:"Gochi Hand"}
+  .hbox{border:2.4px solid var(--ink);border-radius:255px 16px 225px 14px/14px 225px 16px 255px;background:#fff}
+  .hl{background:linear-gradient(100deg,transparent 2%,var(--hy) 4%,var(--hy) 95%,transparent 98%);padding:0 5px;margin:0 -3px;border-radius:5px 2px 7px 3px}
+  .hl.p{background:linear-gradient(100deg,transparent 2%,var(--hp) 4%,var(--hp) 95%,transparent 98%)}
+  .hl.g{background:linear-gradient(100deg,transparent 2%,var(--hg) 4%,var(--hg) 95%,transparent 98%)}
+  .hl.o{background:linear-gradient(100deg,transparent 2%,var(--ho) 4%,var(--ho) 95%,transparent 98%)}
+  .tape{position:absolute;width:62px;height:20px;background:var(--tape);z-index:3}
+  .red{color:var(--red)} .pen{color:var(--pencil)}
+  .stk{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-family:"Gochi Hand";text-align:center;line-height:1;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+  .chit{position:absolute;background:#fff;box-shadow:1px 3px 6px rgba(0,0,0,.14);padding:6px 10px}
+  /* teacher heat: doodled thermometer strip */
+  .heat{display:flex;align-items:center;gap:8px;font-size:14px}
+  .heat .t{flex:1;height:14px;border:2.2px solid var(--ink);border-radius:9px;position:relative;overflow:hidden;background:#fff}
+  .heat .t i{position:absolute;left:0;top:0;bottom:0;background:repeating-linear-gradient(-45deg,var(--heat) 0 5px,#ff9a5c 5px 9px)}
+  .tabs{position:absolute;left:0;right:0;bottom:0;height:78px;display:flex;justify-content:space-around;align-items:flex-start;padding-top:10px;background:#f3ecd6;border-top:2.4px solid var(--ink);z-index:4}
+  .tabs div{font-size:15px;color:var(--ink2);text-align:center;line-height:1.05}
+  .tabs .on{color:var(--ink);font-weight:700}
+  .tabs .on::after{content:"";display:block;height:6px;margin:3px 4px 0;background:var(--hy);border-radius:3px}
+  .btn{display:inline-block;font-family:"Gochi Hand";font-size:21px;padding:3px 14px;text-align:center}
+  .btn.f{background:var(--ink);color:#fff;border:2.4px solid var(--ink);border-radius:255px 16px 225px 14px/14px 225px 16px 255px}
+  /* pen card (trump card drawn on paper) */
+  .pcard{position:absolute;width:150px;background:#fff;border:2.4px solid var(--ink);border-radius:12px 8px 14px 9px;box-shadow:2px 4px 0 rgba(29,58,154,.15)}
+  .pcard .top{display:flex;justify-content:space-between;align-items:center;padding:2px 8px;border-bottom:2px solid var(--ink)}
+  .pcard .top b{font-family:"Gochi Hand";font-size:19px;line-height:1.1}
+  .pcard .art{height:58px;display:flex;align-items:center;justify-content:center;border-bottom:2px dashed var(--line)}
+  .pcard .st{font-size:13px;padding:2px 8px 4px;line-height:1.35}
+  .pcard .st div{display:flex;justify-content:space-between}
+  .pcard .st b{font-family:Caveat;font-size:18px;font-weight:700;line-height:1}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="6" stroke="#1d3a9a" stroke-width="1.2" opacity=".5"/></pattern>
+  <pattern id="woodink" width="400" height="34" patternUnits="userSpaceOnUse"><path d="M0 10 q100 -5 200 2 t200 -2 M0 26 q120 5 220 -2 t180 3" stroke="#1d3a9a" stroke-width="1" fill="none" opacity=".22"/></pattern>
+  <!-- ink pens with marker fills -->
+  <symbol id="p045" viewBox="0 0 220 28">
+    <path d="M2 14 L16 10 L16 18 Z" fill="#fff" stroke="#1d3a9a" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M16 8 Q15 14 16 20 L150 20 Q152 14 150 8 Z" fill="#fff" stroke="#1d3a9a" stroke-width="2.2"/>
+    <path d="M150 6 Q148 14 150 22 L212 22 Q217 14 212 6 Z" fill="#7da2ff" stroke="#1d3a9a" stroke-width="2.2"/>
+    <path d="M160 6 L160 2 L204 2 Q207 4 204 6" fill="none" stroke="#1d3a9a" stroke-width="2"/>
+    <text x="66" y="18" font-family="Kalam" font-size="11" fill="#1d3a9a">045</text></symbol>
+  <symbol id="pnat" viewBox="0 0 220 28">
+    <path d="M2 14 L22 6 L22 22 Z" fill="#f6d6a8" stroke="#1d3a9a" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M2 14 L8 12 L8 16 Z" fill="#1d3a9a"/>
+    <rect x="22" y="6" width="190" height="16" fill="#ff8fa0" stroke="#1d3a9a" stroke-width="2.2"/>
+    <path d="M22 11 H212 M22 17 H212" stroke="#1d3a9a" stroke-width="3"/>
+    <rect x="208" y="6" width="8" height="16" fill="#1d3a9a"/></symbol>
+  <symbol id="pgrip" viewBox="0 0 220 28">
+    <path d="M2 14 L16 10 L16 18 Z" fill="#fff" stroke="#1d3a9a" stroke-width="2"/>
+    <path d="M16 7 L60 7 L60 21 L16 21 Z" fill="#555" stroke="#1d3a9a" stroke-width="2.2"/>
+    <path d="M24 7 V21 M32 7 V21 M40 7 V21 M48 7 V21" stroke="#fff" stroke-width="1.4" opacity=".6"/>
+    <path d="M60 7 L200 7 Q206 14 200 21 L60 21 Z" fill="#9df27a" stroke="#1d3a9a" stroke-width="2.2"/>
+    <path d="M150 7 L150 3 L196 3" fill="none" stroke="#1d3a9a" stroke-width="2"/></symbol>
+  <symbol id="pfount" viewBox="0 0 220 30">
+    <path d="M2 15 L22 9 L22 21 Z" fill="#ffd85a" stroke="#1d3a9a" stroke-width="2"/><path d="M6 15 H22" stroke="#1d3a9a" stroke-width="1.2"/>
+    <rect x="22" y="7" width="118" height="16" rx="6" fill="#3a3a3a" stroke="#1d3a9a" stroke-width="2.2"/>
+    <rect x="136" y="5" width="80" height="20" rx="8" fill="#3a3a3a" stroke="#1d3a9a" stroke-width="2.2"/>
+    <rect x="136" y="12" width="80" height="3" fill="#ffd85a"/><path d="M150 5 V1 H200" fill="none" stroke="#ffd85a" stroke-width="2.4"/></symbol>
+  <!-- teacher face icon -->
+  <symbol id="maam" viewBox="0 0 40 40"><circle cx="20" cy="22" r="13" fill="#fff" stroke="#1d3a9a" stroke-width="2.2"/><path d="M7 20 Q8 6 20 7 Q32 6 33 20 Q28 12 20 13 Q12 12 7 20Z" fill="#1d3a9a"/><circle cx="20" cy="6" r="4" fill="#1d3a9a"/><rect x="11" y="19" width="7" height="5" rx="2" fill="none" stroke="#1d3a9a" stroke-width="1.6"/><rect x="22" y="19" width="7" height="5" rx="2" fill="none" stroke="#1d3a9a" stroke-width="1.6"/><path d="M18 21 h4" stroke="#1d3a9a" stroke-width="1.6"/><path d="M15 30 h10" stroke="#d23a2f" stroke-width="2"/></symbol>
+</defs></svg>
+
+<div class="page-head">
+  <h1>I · Notebook Blacklist</h1>
+  <p>The simple, nostalgic <b>notebook</b> look (A), made richer, carrying the best ideas from the others:</p>
+  <div class="mix"><span><b>A</b> notebook ink look</span><span><b>F</b> the Blacklist + teacher heat</span><span><b>H</b> pens as trump cards</span><span><b>G</b> cricket broadcast scoreboard</span><span><b>E</b> index page as the menu</span></div>
+  <p style="margin-top:8px">Better notebook: printed Date/Page strip, double red margin, ruled lines that line up, five highlighter colours, cello-tape, stickers,
+  pencil-grey for sketches, red ink for the teacher, and margin doodles. <a href="index.html">← all directions</a></p>
+</div>
+
+<div class="frames">
+
+<!-- 1 HOME: the notebook's INDEX page -->
+<div><div class="phone">
+  <div class="paper"></div>
+  <div class="hdr"><span>DATE <b>27/11</b></span><span>PAGE NO. <b>1</b></span></div>
+  <div class="content">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div class="h" style="font-size:44px;line-height:.9">Last<br><span class="red">Bencher</span></div>
+      <div style="text-align:right">
+        <div class="hbox" style="display:inline-block;padding:0 10px;font-family:'Gochi Hand';font-size:22px;transform:rotate(3deg);background:#fff8d0">₹ 240</div>
+        <div style="font-size:13px;margin-top:6px">Notoriety <b class="red" style="font-family:Caveat;font-size:20px">1,240</b></div></div>
+    </div>
+    <svg width="200" height="12" style="display:block;margin:2px 0 6px"><path d="M2 8 C40 2 80 12 120 5 S180 3 197 7" fill="none" stroke="#d23a2f" stroke-width="3" stroke-linecap="round"/></svg>
+    <div class="h" style="font-size:22px;letter-spacing:3px;text-align:center">— INDEX —</div>
+    <table style="width:100%;border-collapse:collapse;font-size:15px;margin-top:4px">
+      <tr style="font-family:'Gochi Hand';font-size:15px"><td style="border:2px solid var(--ink);padding:2px 4px;width:26px">No.</td><td style="border:2px solid var(--ink);padding:2px 6px">Topic</td><td style="border:2px solid var(--ink);padding:2px 4px;width:78px">Remarks</td></tr>
+      <tr><td class="ix">1</td><td class="ix"><span class="h" style="font-size:22px"><span class="hl">Pen Fight</span></span><br><span style="font-size:13px">Blacklist #28 next · The Twins</span></td><td class="ix red" style="font-family:Caveat;font-size:19px;font-weight:700">Good ★★☆</td></tr>
+      <tr><td class="ix">2</td><td class="ix"><span class="h" style="font-size:22px"><span class="hl g">Odd or Even</span></span><br><span style="font-size:13px">Gully Cup · best 87*</span></td><td class="ix red" style="font-family:Caveat;font-size:19px;font-weight:700">V. Good</td></tr>
+      <tr><td class="ix">3</td><td class="ix"><span class="h" style="font-size:22px"><span class="hl p">X · O</span></span><br><span style="font-size:13px">vs the Topper · 0 losses</span></td><td class="ix red" style="font-family:Caveat;font-size:19px;font-weight:700">Draw!</td></tr>
+      <tr><td class="ix">4</td><td class="ix"><span class="h" style="font-size:22px"><span class="hl o">Paper Toss</span></span><br><span style="font-size:13px">Room 2 · 1 detention</span></td><td class="ix red" style="font-family:Caveat;font-size:19px;font-weight:700">See me</td></tr>
+    </table>
+    <style>.ix{border:2px solid var(--ink);padding:4px 6px;vertical-align:middle;background:rgba(255,255,255,.6)}</style>
+  </div>
+  <!-- how the side games feed Pen Fight -->
+  <div class="chit" style="left:66px;right:16px;top:492px;transform:rotate(-.8deg);background:#fff;border:2.4px solid var(--ink);border-radius:255px 16px 225px 14px/14px 225px 16px 255px;padding:8px 12px">
+    <span class="tape" style="left:42%;top:-10px;transform:rotate(-4deg)"></span>
+    <div class="h" style="font-size:19px;line-height:1.1">How the side games make your <span class="hl">Pen Fight</span> stronger</div>
+    <div style="font-size:15px;line-height:1.25;margin-top:4px">
+      <div><span class="hl g"><b>Odd or Even</b></span> → <b>₹ pocket money</b> to buy pens and travel to better shops</div>
+      <div><span class="hl p"><b>X · O</b></span> → <b>notoriety</b> to unlock the next Blacklist name</div>
+      <div><span class="hl o"><b>Paper Toss</b></span> → <b>tuning parts</b> (tape grip, rubber bands, coins) for the Pen Hospital</div>
+    </div>
+    <div class="red" style="font-family:Caveat;font-size:18px;font-weight:700;margin-top:2px;line-height:1">Better pen + better tuning + next rival = climb the Blacklist.</div>
+  </div>
+  <!-- margin doodles -->
+  <svg style="position:absolute;left:8px;top:200px" width="40" height="300" viewBox="0 0 40 300" filter="url(#wob)">
+    <path d="M20 10 l4 9 l10 1 l-8 6 l3 10 l-9 -6 l-9 6 l3 -10 l-8 -6 l10 -1z" fill="none" stroke="#1d3a9a" stroke-width="1.6"/>
+    <circle cx="20" cy="90" r="7" fill="none" stroke="#77736b" stroke-width="1.6"/><path d="M20 97 v18 m-9 -12 h18 m-9 12 l-7 12 m7 -12 l7 12" stroke="#77736b" stroke-width="1.6"/>
+    <path d="M8 190 q12 -14 24 0 q-12 14 -24 0" fill="none" stroke="#d23a2f" stroke-width="1.6"/>
+    <text x="4" y="260" font-family="Caveat" font-size="15" fill="#77736b" transform="rotate(-80 14 260)">boring…</text>
+  </svg>
+  <div class="curl"></div>
+  <nav class="tabs"><div class="on">Index</div><div>Black-<br>list</div><div>Pencil<br>box</div><div>Shops</div></nav>
+</div><div class="frame-label">Home: the index page</div></div>
+
+<!-- 2 BLACKLIST (career) -->
+<div><div class="phone">
+  <div class="paper"></div>
+  <div class="hdr"><span>LAST PAGE</span><span>(don't show Ma'am)</span></div>
+  <div class="content">
+    <div class="h red" style="font-size:40px;line-height:1;transform:rotate(-2deg)">THE BLACKLIST</div>
+    <div style="font-size:14px" class="pen">30 names. Beat them all. Then the Principal.</div>
+    <div style="font-size:18px;line-height:30px;margin-top:4px">
+      <div class="pen"><s>#30 Chintu · use-and-throw</s> <span class="red">✓</span></div>
+      <div class="pen"><s>#29 Pinky · glitter gel</s> <span class="red">✓</span></div>
+      <div><span class="hl"><b>#28 The Twins · Natraj</b></span> <span class="red h">← next!</span></div>
+      <div>#27 Raghu · Gripper <span class="pen" style="font-size:13px">needs 1,500 notoriety</span></div>
+      <div>#26 Lab boy · ??? </div>
+      <div class="pen">#25 – #7 ???</div>
+      <div class="pen">#6 Class Monitor <span style="font-size:13px">(Class 6 boss)</span></div>
+      <div class="h red" style="font-size:20px">#1 THE PRINCIPAL'S PEN</div>
+    </div>
+  </div>
+  <!-- rival card taped -->
+  <div class="pcard" style="left:196px;top:398px;transform:rotate(5deg)">
+    <span class="tape" style="left:44px;top:-10px;transform:rotate(-6deg)"></span>
+    <div class="top"><b>NATRAJ 621</b><span class="red h" style="font-size:16px">#28</span></div>
+    <div class="art"><svg width="130" height="18"><use href="#pnat" width="130" height="17"/></svg></div>
+    <div class="st"><div>Weight<b>4 g</b></div><div>Length<b>18 cm</b></div><div>Barrel<b>Hex</b></div><div>Style<b>Sneaky</b></div></div></div>
+  <div class="chit" style="left:66px;top:420px;width:120px;transform:rotate(-3deg)"><div style="font-size:14px;line-height:1.15"><b>Twins say:</b><br>"Our pencil never rolls off. Try."</div></div>
+  <div style="position:absolute;left:66px;right:16px;top:640px;display:flex;gap:10px">
+    <span class="btn f" style="flex:1">Challenge</span><span class="btn hbox" style="flex:1">Free play</span></div>
+  <div style="position:absolute;left:66px;right:16px;top:696px;font-size:14px;line-height:1.15" class="pen">Earn notoriety from Odd or Even, X·O and Paper Toss to unlock the next name.</div>
+  <nav class="tabs"><div>Index</div><div class="on">Black-<br>list</div><div>Pencil<br>box</div><div>Shops</div></nav>
+</div><div class="frame-label">Career: the Blacklist</div></div>
+
+<!-- 3 PEN FIGHT -->
+<div><div class="phone">
+  <div class="paper" style="background:repeating-linear-gradient(180deg,transparent 0 29px,var(--line) 29px 30px),var(--paper)"></div>
+  <!-- top: score + heat -->
+  <div style="position:absolute;left:16px;right:16px;top:48px;z-index:2">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-size:14px;line-height:1"><b class="h" style="font-size:20px">You</b><br>045 · 6 g</div>
+      <div class="hbox" style="padding:0 12px;font-family:'Gochi Hand';font-size:26px">1 – 0</div>
+      <div style="font-size:14px;line-height:1;text-align:right"><b class="h" style="font-size:20px">#28 Twins</b><br>Natraj · 4 g</div></div>
+    <div class="heat" style="margin-top:6px"><svg width="26" height="26"><use href="#maam" width="26" height="26"/></svg><span>Ma'am: writing</span><div class="t"><i style="width:46%"></i></div></div>
+  </div>
+  <svg style="position:absolute;left:0;top:132px" width="390" height="640" viewBox="0 0 390 640">
+    <!-- long bench in ink: hatch shadow, wood lines, carved bits -->
+    <g filter="url(#wob)">
+      <path d="M34 20 L364 16 L368 612 L38 616 Z" fill="url(#hatch)"/>
+      <path d="M24 10 L354 8 L358 602 L26 606 Z" fill="#fff8e8" stroke="#1d3a9a" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M24 10 L354 8 L358 602 L26 606 Z" fill="url(#woodink)"/>
+      <path d="M28 14 L350 12 L354 598 L30 602 Z" fill="none" stroke="#1d3a9a" stroke-width="1" opacity=".4"/>
+    </g>
+    <text x="54" y="570" font-family="Caveat" font-size="22" fill="#1d3a9a" opacity=".45" transform="rotate(-6 54 570)">R + S</text>
+    <text x="250" y="560" font-family="Caveat" font-size="16" fill="#1d3a9a" opacity=".4">6B rocks</text>
+    <!-- danger edge highlight -->
+    <path d="M354 8 L358 602" stroke="#ff8cc3" stroke-width="10" opacity=".55"/>
+    <path d="M24 10 L354 8" stroke="#ff8cc3" stroke-width="10" opacity=".55"/>
+    <!-- eraser -->
+    <g transform="translate(170 230) rotate(-12)" filter="url(#wob)"><rect width="42" height="24" rx="4" fill="#fff" stroke="#1d3a9a" stroke-width="2.2"/><rect y="8" width="42" height="9" fill="#9ec0ff" stroke="#1d3a9a" stroke-width="1.6"/></g>
+    <!-- pens: small on a long bench -->
+    <g transform="translate(276 98) rotate(60) translate(-48 -6)"><use href="#pnat" width="96" height="13"/></g>
+    <g transform="translate(128 470) rotate(-30) translate(-49 -6)"><use href="#p045" width="98" height="13"/></g>
+    <!-- aim -->
+    <path d="M128 470 Q190 280 266 116" fill="none" stroke="#d23a2f" stroke-width="2.6" stroke-dasharray="2 8" stroke-linecap="round"/>
+    <path d="M256 120 L268 110 L271 124" fill="none" stroke="#d23a2f" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M128 470 L94 548" stroke="#1d3a9a" stroke-width="2" stroke-dasharray="6 5"/>
+    <circle cx="90" cy="554" r="16" fill="rgba(255,240,77,.7)" stroke="#1d3a9a" stroke-width="2"/>
+    <!-- power scribble -->
+    <g transform="translate(318 300)"><rect width="22" height="150" fill="#fff" stroke="#1d3a9a" stroke-width="2"/><path d="M3 146 L19 138 L3 130 L19 122 L3 114 L19 106 L3 98 L19 90 L3 82 L19 74 L3 66" fill="none" stroke="#d23a2f" stroke-width="2.6"/></g>
+  </svg>
+  <div class="chit" style="left:16px;right:108px;bottom:96px;transform:rotate(-1.5deg);background:#fff69a;z-index:3"><span style="font-size:16px;line-height:1.15;display:block">psst! Natraj is hanging off the edge. Soft flick, Ma'am's listening.</span></div>
+  <div class="stk" style="position:absolute;right:16px;bottom:90px;width:78px;height:78px;background:var(--hg);border:2.4px solid var(--ink);font-size:16px;transform:rotate(8deg);z-index:3">Click<br>Boost</div>
+  <div style="position:absolute;left:0;right:0;bottom:44px;text-align:center;font-size:16px;z-index:3">Drag back · soft = quiet · hard = loud</div>
+</div><div class="frame-label">Pen Fight: soft or loud?</div></div>
+
+<!-- 4 PENCIL BOX (cards) -->
+<div><div class="phone">
+  <div class="paper"></div>
+  <div class="hdr"><span>PENCIL BOX</span><span><b>9</b> / 66 pens</span></div>
+  <div class="content">
+    <div class="h" style="font-size:32px">My <span class="hl">pencil box</span></div>
+    <div style="font-size:14px" class="pen">Tap a card to tune it at the Pen Hospital.</div>
+  </div>
+  <div class="pcard" style="left:62px;top:180px;transform:rotate(-3deg)">
+    <span class="tape" style="right:-18px;top:-6px;transform:rotate(35deg)"></span>
+    <div class="top"><b>BLUE 045</b><span class="stk" style="width:22px;height:22px;background:var(--hy);font-size:13px">2</span></div>
+    <div class="art"><svg width="130" height="18"><use href="#p045" width="130" height="17"/></svg></div>
+    <div class="st"><div>Weight<b>6 g</b></div><div>Length<b>14 cm</b></div><div>Grip<b>42</b></div><div>Barrel<b>Round</b></div></div></div>
+  <div class="pcard" style="left:222px;top:196px;transform:rotate(4deg)">
+    <span class="tape" style="right:-18px;top:-6px;transform:rotate(35deg)"></span>
+    <div class="top"><b>GRIP KING</b><span class="stk" style="width:22px;height:22px;background:var(--hg);font-size:13px">3</span></div>
+    <div class="art"><svg width="130" height="18"><use href="#pgrip" width="130" height="17"/></svg></div>
+    <div class="st"><div>Weight<b>7 g</b></div><div>Length<b>14 cm</b></div><div>Grip<b>71</b></div><div>Barrel<b>Rubber</b></div></div></div>
+  <div class="pcard" style="left:72px;top:412px;transform:rotate(2deg);border-color:#c9a000;box-shadow:2px 4px 0 rgba(201,160,0,.35)">
+    <span class="tape" style="right:-18px;top:-6px;transform:rotate(35deg)"></span>
+    <div class="top" style="background:repeating-linear-gradient(115deg,#fff04d 0 10px,#ffe27a 10px 14px)"><b>GAMA NIB</b><span class="h red" style="font-size:14px">RARE</span></div>
+    <div class="art"><svg width="130" height="20"><use href="#pfount" width="130" height="19"/></svg></div>
+    <div class="st"><div>Weight<b>18 g</b></div><div>Length<b>13 cm</b></div><div>Grip<b>60</b></div><div>Barrel<b>Round</b></div></div></div>
+  <div style="position:absolute;left:232px;top:420px;width:140px;height:200px;border:2.4px dashed var(--ink2);border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:16px;transform:rotate(-3deg)" class="pen">empty slot<br>win a pink slip<br>or buy at a shop</div>
+  <div class="chit" style="left:66px;right:16px;top:648px;transform:rotate(-1deg)">
+    <div style="font-size:15px;line-height:1.2"><b>Tuning:</b> <span class="hl">tape grip</span> · <span class="hl g">rubber band</span> · <span class="hl p">coins inside</span> · <span class="hl o">clip</span></div></div>
+  <nav class="tabs"><div>Index</div><div>Black-<br>list</div><div class="on">Pencil<br>box</div><div>Shops</div></nav>
+</div><div class="frame-label">Pencil box: pens as cards</div></div>
+
+<!-- 5 PINK SLIP DRAW -->
+<div><div class="phone">
+  <div class="paper"></div>
+  <div class="content" style="text-align:center;left:20px;right:20px">
+    <div class="h red" style="font-size:38px;line-height:1;transform:rotate(-2deg)">#28 crossed out!</div>
+    <div style="font-size:17px">Pick a chit. One of them is <span class="hl">the Twins' Natraj</span>.</div>
+  </div>
+  <svg style="position:absolute;left:0;top:200px" width="390" height="360" viewBox="0 0 390 360" filter="url(#wob)">
+    <g fill="#fff" stroke="#1d3a9a" stroke-width="2.4">
+      <g transform="translate(40 20) rotate(-8)"><path d="M0 0 H96 V64 H0 Z"/><path d="M0 0 L48 30 L96 0"/></g>
+      <g transform="translate(150 10) rotate(3)"><path d="M0 0 H96 V64 H0 Z"/><path d="M0 0 L48 30 L96 0"/></g>
+      <g transform="translate(262 26) rotate(9)"><path d="M0 0 H96 V64 H0 Z"/><path d="M0 0 L48 30 L96 0"/></g>
+      <g transform="translate(80 150) rotate(5)"><path d="M0 0 H96 V64 H0 Z"/><path d="M0 0 L48 30 L96 0"/></g>
+    </g>
+    <!-- opened chit -->
+    <g transform="translate(214 140) rotate(-4)">
+      <path d="M0 0 H130 V170 H0 Z" fill="#fff69a" stroke="#1d3a9a" stroke-width="2.4"/>
+      <text x="14" y="34" font-family="Gochi Hand" font-size="24" fill="#d23a2f">PINK SLIP!</text>
+      <g transform="translate(14 70) scale(.5)"><use href="#pnat" width="210" height="28"/></g>
+      <text x="14" y="120" font-family="Kalam" font-size="15" fill="#1d3a9a">Natraj 621</text>
+      <text x="14" y="142" font-family="Kalam" font-size="13" fill="#1d3a9a">is now yours</text>
+    </g>
+  </svg>
+  <div class="chit" style="left:24px;right:24px;top:590px;transform:rotate(-1deg)">
+    <div style="font-size:15px;line-height:1.25">The other chits: <span class="hl">₹120</span> · <span class="hl g">tape grip ×2</span> · <span class="hl p">stickers</span> · <span class="hl o">lucky dip</span>. Missed it? Rematch for a new draw.</div></div>
+  <div style="position:absolute;left:24px;right:24px;top:700px;display:flex;gap:10px"><span class="btn f" style="flex:1">To pencil box</span><span class="btn hbox" style="flex:1">Next name</span></div>
+</div><div class="frame-label">Pink slip: pick a chit</div></div>
+
+<!-- 6 ODD OR EVEN: cricket match scoreboard -->
+<div><div class="phone">
+  <div class="paper" style="background:repeating-linear-gradient(180deg,transparent 0 29px,var(--line) 29px 30px),var(--paper)"></div>
+  <!-- broadcast-style score strip, drawn in ink -->
+  <div style="position:absolute;left:14px;right:14px;top:48px;z-index:2">
+    <div style="display:flex;border:2.4px solid var(--ink);background:#fff;font-family:'Gochi Hand'">
+      <span style="background:var(--ink);color:#fff;padding:2px 8px;font-size:18px">6B</span>
+      <span style="padding:2px 8px;font-size:22px">18/0</span>
+      <span style="padding:2px 8px;font-size:16px;border-left:2px solid var(--ink)">0.4 ov</span>
+      <span style="padding:2px 8px;font-size:16px;border-left:2px solid var(--ink);flex:1;text-align:right" class="red">need 5 off 2</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;margin-top:2px" class="pen"><span>SUPER OVER · GULLY CUP SEMI-FINAL</span><span>target 23 · RRR 15.0</span></div>
+  </div>
+  <!-- batting card -->
+  <div class="hbox" style="position:absolute;left:14px;right:14px;top:124px;padding:6px 10px;z-index:2">
+    <div style="display:flex;justify-content:space-between;font-family:'Gochi Hand';font-size:17px"><span>Batter</span><span>R</span><span>B</span><span>4s</span><span>6s</span><span>SR</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:17px"><b>You*</b><b>18</b><span>4</span><span>1</span><span>1</span><span>450</span></div>
+    <div style="display:flex;gap:6px;margin-top:4px;align-items:center;font-size:14px">This over:
+      <span class="ob">4</span><span class="ob">6</span><span class="ob">3</span><span class="ob y">5</span><span class="ob e"></span><span class="ob e"></span></div>
+  </div>
+  <style>.ob{width:26px;height:26px;border:2px solid var(--ink);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:'Gochi Hand';font-size:16px;background:#fff}.ob.y{background:var(--hy)}.ob.e{border-style:dashed;opacity:.5}</style>
+  <!-- hands in ink -->
+  <svg style="position:absolute;left:0;top:270px" width="390" height="220" viewBox="0 0 390 220" filter="url(#wob)">
+    <g stroke="#1d3a9a" stroke-width="2.4" fill="#fff" stroke-linejoin="round">
+      <g transform="translate(64 10)"><rect x="0" y="66" width="72" height="66" rx="20"/><rect x="8" y="12" width="14" height="62" rx="7"/><rect x="26" y="2" width="14" height="70" rx="7"/><path d="M44 70 q10 -6 20 0"/></g>
+      <g transform="translate(236 10)"><rect x="0" y="66" width="78" height="66" rx="20" fill="#fff8d0"/><rect x="4" y="16" width="13" height="58" rx="6" fill="#fff8d0"/><rect x="20" y="4" width="13" height="68" rx="6" fill="#fff8d0"/><rect x="36" y="2" width="13" height="70" rx="6" fill="#fff8d0"/><rect x="52" y="10" width="13" height="62" rx="6" fill="#fff8d0"/><rect x="66" y="64" width="26" height="13" rx="6" fill="#fff8d0" transform="rotate(-32 66 64)"/></g>
+    </g>
+    <text x="62" y="176" font-family="Gochi Hand" font-size="18" fill="#1d3a9a">Bowler (CPU) · 2</text>
+    <text x="236" y="176" font-family="Gochi Hand" font-size="18" fill="#1d3a9a">You · 5</text>
+    <text x="164" y="96" font-family="Gochi Hand" font-size="40" fill="#d23a2f">+5</text>
+  </svg>
+  <div style="position:absolute;left:20px;right:20px;top:500px;display:grid;grid-template-columns:repeat(6,1fr);gap:8px">
+    <span class="nb">1</span><span class="nb">2</span><span class="nb">3</span><span class="nb">4</span><span class="nb on">5</span><span class="nb">6</span></div>
+  <style>.nb{height:50px;border:2.4px solid var(--ink);border-radius:255px 14px 225px 12px/12px 225px 14px 255px;background:#fff;font-family:'Gochi Hand';font-size:26px;display:flex;align-items:center;justify-content:center}.nb.on{background:var(--hy)}</style>
+  <div class="heat" style="position:absolute;left:20px;right:20px;top:562px"><span>shot clock</span><div class="t"><i style="width:62%;background:repeating-linear-gradient(-45deg,#d23a2f 0 5px,#f06a60 5px 9px)"></i></div></div>
+  <div style="position:absolute;left:20px;right:20px;top:596px;display:flex;gap:8px">
+    <span class="hbox" style="flex:1;text-align:center;font-family:'Gochi Hand';font-size:16px;padding:2px 0;background:var(--hg)">Powerplay ×2</span>
+    <span class="hbox" style="flex:1;text-align:center;font-family:'Gochi Hand';font-size:16px;padding:2px 0;background:var(--hp)">Review ×1</span></div>
+  <div class="chit" style="left:20px;right:20px;top:650px;transform:rotate(-1deg);background:#fff69a"><span style="font-size:16px;line-height:1.15;display:block"><b>Commentary:</b> "Third 5 in a row! The bowler's eyes say he's spotted it."</span></div>
+</div><div class="frame-label">Odd or Even: a real cricket match</div></div>
+
+<!-- 7 X·O in the margin -->
+<div><div class="phone">
+  <div class="paper"></div>
+  <div class="hdr"><span>MATHS · ROUGH WORK</span><span>PAGE NO. <b>24</b></span></div>
+  <div class="content">
+    <div class="h" style="font-size:32px"><span class="hl p">X · O</span> vs the Topper</div>
+    <div style="display:flex;gap:6px;margin-top:6px"><span class="hbox btn" style="font-size:16px;padding:0 10px">Easy</span><span class="hbox btn" style="font-size:16px;padding:0 10px">Medium</span><span class="btn f" style="font-size:16px;padding:0 10px">Hard</span></div>
+    <div style="margin-top:8px;font-size:17px">You <b>3</b> · Draws <b>5</b> · Topper <b class="red">0</b> <span class="pen" style="font-size:13px">(she never loses)</span></div>
+  </div>
+  <!-- leftover maths rough work -->
+  <div style="position:absolute;left:70px;top:230px;font-family:Caveat;font-size:20px;color:#77736b;opacity:.55;line-height:1.1">x² + 5x + 6 = 0<br>(x+2)(x+3)</div>
+  <svg style="position:absolute;left:60px;top:262px" width="300" height="300" viewBox="0 0 300 300" filter="url(#wob)">
+    <path d="M102 12 q-3 140 2 276 M198 10 q4 140 -2 278 M12 100 q140 -4 276 2 M10 198 q140 5 278 -2" stroke="#1d3a9a" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    <path d="M28 26 l52 52 m0 -52 l-52 52" stroke="#1d3a9a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M124 124 l52 52 m0 -52 l-52 52" stroke="#1d3a9a" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="250" cy="52" r="28" fill="none" stroke="#d23a2f" stroke-width="5"/>
+    <circle cx="52" cy="250" r="28" fill="none" stroke="#d23a2f" stroke-width="5"/>
+    <rect x="210" y="210" width="76" height="76" fill="#fff04d" opacity=".45"/>
+  </svg>
+  <div style="position:absolute;left:66px;right:16px;top:584px;display:flex;gap:8px"><span class="btn f" style="flex:1;font-size:17px">Classic</span><span class="hbox btn" style="flex:1;font-size:17px">Vanish ★10</span><span class="hbox btn" style="flex:1;font-size:17px">9-board ★20</span></div>
+  <div class="chit" style="left:66px;right:16px;top:646px;transform:rotate(-1deg);background:#fff69a"><span style="font-size:16px;line-height:1.15;display:block">Hold a draw on Hard: <b>+50 notoriety</b>. Beat Medium in 4 moves: <b>₹20</b>.</span></div>
+  <nav class="tabs"><div class="on">Index</div><div>Black-<br>list</div><div>Pencil<br>box</div><div>Shops</div></nav>
+</div><div class="frame-label">X · O: rough-work page</div></div>
+
+<!-- 8 PAPER TOSS: doodled classroom -->
+<div><div class="phone">
+  <div class="paper" style="background:repeating-linear-gradient(180deg,transparent 0 29px,var(--line) 29px 30px),var(--paper)"></div>
+  <div style="position:absolute;left:16px;right:16px;top:48px;z-index:2">
+    <div style="display:flex;justify-content:space-between;font-size:15px"><span>Throws <b>||||</b> <s>|</s> 6/10</span><span>Score <b class="h" style="font-size:20px">140</b></span><span>Fan <b>3</b> ← wind</span></div>
+    <div class="heat" style="margin-top:4px"><svg width="26" height="26"><use href="#maam" width="26" height="26"/></svg><span>Ma'am: writing…</span><div class="t"><i style="width:74%"></i></div><span class="red h">2s!</span></div>
+  </div>
+  <svg style="position:absolute;left:0;top:120px" width="390" height="700" viewBox="0 0 390 700" filter="url(#wob)">
+    <!-- board -->
+    <rect x="50" y="20" width="290" height="120" fill="#e6efe6" stroke="#1d3a9a" stroke-width="2.6"/>
+    <text x="70" y="62" font-family="Caveat" font-size="22" fill="#1d3a9a">Ch. 4 — Photosynthesis</text>
+    <text x="70" y="92" font-family="Caveat" font-size="18" fill="#1d3a9a" opacity=".7">6CO₂ + 6H₂O → …</text>
+    <!-- fan -->
+    <g transform="translate(60 10)"><circle r="6" fill="#1d3a9a"/><path d="M0 0 L-46 -6 L-44 6 Z M0 0 L40 14 L34 22 Z" fill="#fff" stroke="#1d3a9a" stroke-width="2"/></g>
+    <!-- teacher, back turned -->
+    <g transform="translate(262 60)" stroke="#1d3a9a" stroke-width="2.4"><path d="M-26 170 L-20 60 Q0 44 20 60 L26 170 Z" fill="#ff8cc3"/><path d="M-20 60 L22 130" stroke="#fff04d" stroke-width="6"/><circle cx="0" cy="40" r="18" fill="#1d3a9a"/><circle cx="0" cy="18" r="8" fill="#1d3a9a"/><path d="M16 72 L36 16" stroke-width="7" stroke-linecap="round"/></g>
+    <!-- benches -->
+    <path d="M40 260 H350 L360 292 H30 Z" fill="#fff" stroke="#1d3a9a" stroke-width="2.4"/><path d="M40 260 H350 L360 292 H30 Z" fill="url(#hatch)"/>
+    <path d="M14 390 H376 L392 436 H-2 Z" fill="#fff" stroke="#1d3a9a" stroke-width="2.4"/><path d="M14 390 H376 L392 436 H-2 Z" fill="url(#hatch)"/>
+    <!-- kids -->
+    <g fill="#fff" stroke="#1d3a9a" stroke-width="2.4"><circle cx="120" cy="240" r="18"/><circle cx="262" cy="238" r="18"/><circle cx="190" cy="364" r="24"/></g>
+    <path d="M178 362 h8 m8 0 h8" stroke="#1d3a9a" stroke-width="2"/><text x="218" y="344" font-family="Caveat" font-size="22" fill="#77736b">zzz</text>
+    <circle cx="190" cy="362" r="44" fill="none" stroke="#d23a2f" stroke-width="2.6" stroke-dasharray="7 6"/>
+    <text x="242" y="404" font-family="Gochi Hand" font-size="20" fill="#d23a2f">+50</text>
+    <path d="M318 320 h40 l-6 50 h-28 z" fill="#9df27a" stroke="#1d3a9a" stroke-width="2.4"/>
+    <text x="316" y="312" font-family="Gochi Hand" font-size="15" fill="#1d3a9a">bin +10</text>
+    <!-- throw -->
+    <path d="M196 640 Q204 450 190 370" fill="none" stroke="#d23a2f" stroke-width="2.6" stroke-dasharray="2 8" stroke-linecap="round"/>
+    <circle cx="196" cy="644" r="20" fill="#fff" stroke="#1d3a9a" stroke-width="2.4"/><path d="M184 636 l12 6 l-4 -12 l14 4 m-20 12 l18 -2" stroke="#1d3a9a" stroke-width="1.6" fill="none"/>
+  </svg>
+  <div style="position:absolute;left:16px;top:112px;display:flex;gap:6px;z-index:3">
+    <span class="hbox h red" style="font-size:13px;padding:0 6px">detention</span><span class="hbox h pen" style="font-size:13px;padding:0 6px;opacity:.5">detention</span><span class="hbox h pen" style="font-size:13px;padding:0 6px;opacity:.5">detention</span></div>
+  <div style="position:absolute;left:0;right:0;bottom:30px;text-align:center;font-size:16px">Swipe up to throw · paper plane unlocks at 300</div>
+</div><div class="frame-label">Paper Toss: beat the heat</div></div>
+
+</div>
+<!-- single-screen view --><script>(function(){var m=location.hash.match(/^#s(\d+)$/);if(!m)return;var n=+m[1];var h=document.querySelector('.page-head');if(h)h.style.display='none';document.querySelectorAll('.frames > div').forEach(function(d,i){if(i!==n-1)d.style.display='none'});document.body.style.padding='4px 0 0';document.body.style.background='transparent';})();</script>
+</body>
+</html>

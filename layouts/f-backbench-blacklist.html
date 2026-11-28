@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Bencher · F · Backbench Blacklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Kalam:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root{--dark:#1c130c;--lid:#5a3a22;--lid2:#3e2715;--chit:#fbf6e8;--red:#d8312a;--blue:#1f45b5;--heat:#ff5a1f;--yel:#ffd23a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#120d09;font-family:Kalam,cursive;color:#f3e7d3;padding:28px 16px 60px}
+  .page-head{max-width:1100px;margin:0 auto 22px}
+  .page-head h1{font-family:"Permanent Marker";font-size:38px;color:var(--red)} .page-head p{font-size:18px;line-height:1.3}
+  .page-head a{color:var(--yel)}
+  .frames{display:flex;gap:34px;justify-content:center;flex-wrap:wrap;max-width:1400px;margin:0 auto}
+  .frame-label{font-family:"Permanent Marker";font-size:20px;text-align:center;margin-top:10px}
+  .phone{width:390px;height:844px;border-radius:46px;overflow:hidden;position:relative;box-shadow:0 0 0 10px #000,0 24px 50px rgba(0,0,0,.6);background:var(--dark);color:#2b1d12}
+  .wood{background:
+      repeating-linear-gradient(91deg,rgba(0,0,0,.14) 0 2px,transparent 2px 10px),
+      repeating-linear-gradient(89deg,rgba(255,220,170,.06) 0 1px,transparent 1px 29px),
+      linear-gradient(180deg,var(--lid),var(--lid2))}
+  .chit{background:var(--chit);box-shadow:0 4px 10px rgba(0,0,0,.5);position:absolute}
+  .tape{position:absolute;width:60px;height:20px;background:rgba(240,228,180,.75)}
+  .marker{font-family:"Permanent Marker"}
+  .reg{font-family:"Special Elite"}
+  /* heat meter = teacher suspicion */
+  .heat{position:absolute;left:14px;right:14px;top:44px;height:46px;background:rgba(0,0,0,.55);border-radius:12px;display:flex;align-items:center;gap:10px;padding:0 12px;color:#f3e7d3;font-size:14px}
+  .heat .bar{flex:1;height:12px;border-radius:6px;background:#3a2a1e;overflow:hidden}
+  .heat .bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd23a,var(--heat),#d8312a)}
+  .eye{width:30px;height:20px}
+  .navd{position:absolute;left:0;right:0;bottom:0;height:78px;background:#0e0906;display:flex;justify-content:space-around;align-items:center;color:#bba98f;font-family:"Permanent Marker";font-size:15px}
+  .navd .on{color:var(--yel)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="cylW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd2d6"/><stop offset=".3" stop-color="#fff"/><stop offset=".75" stop-color="#e4e6ea"/><stop offset="1" stop-color="#9aa0a8"/></linearGradient>
+  <linearGradient id="cylB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173a9e"/><stop offset=".3" stop-color="#4d7cf0"/><stop offset=".75" stop-color="#2148b8"/><stop offset="1" stop-color="#0e2266"/></linearGradient>
+  <linearGradient id="cylR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e0f1c"/><stop offset=".3" stop-color="#e2384a"/><stop offset=".75" stop-color="#b51b2c"/><stop offset="1" stop-color="#5c0a12"/></linearGradient>
+  <linearGradient id="woodTip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9925a"/><stop offset=".4" stop-color="#f1cf9f"/><stop offset="1" stop-color="#b47a43"/></linearGradient>
+  <symbol id="r045" viewBox="0 0 220 26"><path d="M1 13 L16 9.5 L16 16.5 Z" fill="#b9bdc3"/><rect x="15" y="7" width="138" height="12" rx="3" fill="url(#cylW)"/><rect x="150" y="5" width="64" height="16" rx="5" fill="url(#cylB)"/><rect x="160" y="2" width="44" height="4" rx="2" fill="#2148b8"/><rect x="212" y="7" width="6" height="12" rx="2" fill="#0e2266"/></symbol>
+  <symbol id="rnat" viewBox="0 0 220 26"><path d="M1 13 L22 5 L22 21 Z" fill="url(#woodTip)"/><path d="M1 13 L7 10.7 L7 15.3 Z" fill="#2b2b2b"/><rect x="22" y="5" width="192" height="16" fill="url(#cylR)"/><rect x="22" y="9" width="192" height="2.6" fill="#111"/><rect x="22" y="15" width="192" height="2.6" fill="#111"/><rect x="212" y="5" width="6" height="16" fill="#111"/></symbol>
+  <symbol id="eye" viewBox="0 0 30 20"><path d="M1 10 Q15 -4 29 10 Q15 24 1 10Z" fill="#f3e7d3"/><circle cx="15" cy="10" r="5" fill="#d8312a"/><circle cx="15" cy="10" r="2" fill="#111"/></symbol>
+  <pattern id="grain" width="390" height="40" patternUnits="userSpaceOnUse"><path d="M0 8 q100 -6 200 2 t190 -2 M0 22 q120 6 220 -2 t170 3 M0 34 q90 -4 190 2 t200 -1" stroke="#7a4f2a" stroke-width="1.3" fill="none" opacity=".6"/></pattern>
+</defs></svg>
+
+<div class="page-head">
+  <h1>F · The Backbench Blacklist</h1>
+  <p><b>Built like NFS Most Wanted.</b> Fantasy: become the most notorious backbencher in school. The spine is a Blacklist of 30 rivals scrawled inside your desk lid;
+  your "rap sheet" is the teacher's complaint register. The pressure is <b>teacher heat</b>: noise raises her suspicion, and if it maxes out she walks down the aisle.
+  Every game is played <i>under her nose</i>. <a href="index.html">← all directions</a></p>
+</div>
+
+<div class="frames">
+
+<!-- 1 HOME: inside the desk lid -->
+<div><div class="phone">
+  <div class="wood" style="position:absolute;inset:0"></div>
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,transparent 30%,rgba(0,0,0,.55))"></div>
+  <!-- blacklist chit taped inside lid -->
+  <div class="chit" style="left:28px;right:28px;top:56px;height:410px;transform:rotate(-1.5deg);padding:14px 16px;
+     background:repeating-linear-gradient(180deg,transparent 0 25px,#d9cfb5 25px 26px),var(--chit)">
+    <span class="tape" style="left:-14px;top:-8px;transform:rotate(-30deg)"></span><span class="tape" style="right:-14px;top:-8px;transform:rotate(26deg)"></span>
+    <div class="marker" style="font-size:30px;color:var(--red);line-height:1;transform:rotate(-2deg)">THE BLACKLIST</div>
+    <div style="font-size:14px;color:#6b5a44;margin-bottom:6px">Beat them all. Become #1. — Last Bencher, 6B</div>
+    <div style="font-size:19px;line-height:26px;color:var(--blue)">
+      <div><s style="color:#8a7b66">#30 Chintu · use-and-throw</s> <span style="color:var(--red)">✓</span></div>
+      <div><s style="color:#8a7b66">#29 Pinky · glitter gel</s> <span style="color:var(--red)">✓</span></div>
+      <div style="background:rgba(255,210,58,.5);margin:0 -6px;padding:0 6px"><b>#28 The Twins · Natraj</b> ← next</div>
+      <div>#27 Raghu · Gripper</div>
+      <div>#26 Lab Assistant's son · ???</div>
+      <div style="color:#8a7b66">#25 ????</div>
+      <div style="color:#8a7b66">… </div>
+      <div class="marker" style="color:var(--red);font-size:20px">#1 THE PRINCIPAL'S PEN</div>
+    </div>
+  </div>
+  <!-- desk compartment -->
+  <div style="position:absolute;left:0;right:0;top:486px;height:280px;background:#120c08;border-top:6px solid #2a1b10">
+    <div style="position:absolute;left:18px;top:16px;width:170px;height:96px;background:#2148b8;border-radius:10px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.25);padding:8px 10px;color:#fff">
+      <div class="marker" style="font-size:18px">PENCIL BOX</div><div style="font-size:13px">7 pens · 3 tuned</div>
+      <svg width="150" height="24" style="margin-top:6px"><use href="#r045" width="150" height="18"/></svg></div>
+    <div style="position:absolute;right:18px;top:16px;width:160px;height:96px;background:#c7c9cc;border-radius:12px;padding:8px 10px;color:#2b1d12;box-shadow:inset 0 -6px 0 rgba(0,0,0,.2)">
+      <div class="marker" style="font-size:18px">TIFFIN BOX</div><div style="font-size:13px">Pocket money</div><div class="marker" style="font-size:26px">₹240</div></div>
+    <div class="chit" style="left:18px;right:18px;top:126px;padding:8px 12px;transform:rotate(.8deg)">
+      <div class="marker" style="font-size:17px;color:var(--red)">SIDE HUSTLES (earn ₹)</div>
+      <div style="display:flex;justify-content:space-between;font-size:17px;color:var(--blue);font-weight:700"><span>Odd or Even</span><span>X · O</span><span>Paper Toss</span></div></div>
+  </div>
+  <div class="heat" style="top:auto;bottom:88px;background:rgba(0,0,0,.75)"><svg class="eye"><use href="#eye" width="30" height="20"/></svg><span>Teacher heat</span><div class="bar"><i style="width:22%"></i></div><span>calm</span></div>
+  <nav class="navd"><span class="on">DESK</span><span>REGISTER</span><span>TRAVEL</span><span>PEN HOSPITAL</span></nav>
+</div><div class="frame-label">Home: inside the desk lid</div></div>
+
+<!-- 2 PEN FIGHT -->
+<div><div class="phone">
+  <svg style="position:absolute;inset:0" width="390" height="844" viewBox="0 0 390 844">
+    <rect width="390" height="844" fill="#1a110a"/>
+    <rect x="30" y="150" width="330" height="620" rx="6" fill="rgba(0,0,0,.5)"/>
+    <rect x="24" y="142" width="330" height="620" rx="6" fill="#b47a45"/>
+    <rect x="24" y="142" width="330" height="620" rx="6" fill="url(#grain)"/>
+    <rect x="24" y="142" width="330" height="620" rx="6" fill="none" stroke="#6d4321" stroke-width="4"/>
+    <text x="56" y="730" font-family="Permanent Marker" font-size="22" fill="#6d4321" opacity=".8" transform="rotate(-8 56 730)">R + S</text>
+    <g transform="translate(176 340) rotate(-12)"><rect x="2" y="4" width="40" height="24" rx="4" fill="rgba(0,0,0,.3)"/><rect width="40" height="24" rx="4" fill="#f7f4ee"/><rect y="8" width="40" height="9" fill="#2148b8"/></g>
+    <g transform="translate(276 222) rotate(58) translate(-46 -6)"><use href="#rnat" x="3" y="4" width="92" height="12" opacity=".35"/><use href="#rnat" width="92" height="12"/></g>
+    <g transform="translate(130 626) rotate(-30) translate(-47 -6)"><use href="#r045" x="3" y="4" width="94" height="12" opacity=".35"/><use href="#r045" width="94" height="12"/></g>
+    <path d="M130 626 Q190 430 266 242" fill="none" stroke="#fff3d0" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round"/>
+    <path d="M256 246 L268 236 L272 250" fill="none" stroke="#fff3d0" stroke-width="3" stroke-linecap="round"/>
+    <path d="M130 626 L96 706" stroke="#fff3d0" stroke-width="2" stroke-dasharray="7 5"/>
+    <circle cx="92" cy="712" r="17" fill="rgba(255,210,58,.4)" stroke="#ffd23a" stroke-width="3"/>
+  </svg>
+  <div class="heat"><svg class="eye"><use href="#eye" width="30" height="20"/></svg><span>Ma'am: writing</span><div class="bar"><i style="width:58%"></i></div><span style="color:#ff8a5a">rising</span></div>
+  <div class="chit" style="left:14px;top:98px;padding:2px 10px;transform:rotate(-2deg)"><span class="marker" style="color:var(--red);font-size:16px">BLACKLIST #28 · THE TWINS</span></div>
+  <div style="position:absolute;right:16px;top:100px;display:flex;gap:5px"><i style="width:14px;height:14px;border-radius:50%;background:#ffd23a"></i><i style="width:14px;height:14px;border-radius:50%;border:2px solid #ffd23a"></i><i style="width:14px;height:14px;border-radius:50%;border:2px solid #ffd23a"></i></div>
+  <div class="chit" style="left:16px;right:108px;bottom:96px;padding:8px 12px;transform:rotate(-2deg)"><span style="font-size:17px;line-height:1.1;color:var(--blue);font-weight:700;display:block">psst — Natraj is on the edge. Flick it before Ma'am turns!</span></div>
+  <div style="position:absolute;right:16px;bottom:92px;width:80px;height:80px;border-radius:50%;background:var(--red);border:3px dashed #fff;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff" class="marker"><span style="font-size:14px;line-height:1">CLICK<br>BOOST</span></div>
+  <div style="position:absolute;left:0;right:0;bottom:44px;text-align:center;color:#f3e7d3;font-size:16px">Loud flicks raise heat · soft flicks stay hidden</div>
+</div><div class="frame-label">Pen Fight: under her nose</div></div>
+
+<!-- 3 ODD OR EVEN under the desk -->
+<div><div class="phone">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,#3a2616,#0c0805 70%)"></div>
+  <div style="position:absolute;left:0;right:0;top:0;height:190px" class="wood"></div>
+  <div style="position:absolute;left:0;right:0;top:184px;height:12px;background:#2a1b10"></div>
+  <div class="heat"><svg class="eye"><use href="#eye" width="30" height="20"/></svg><span>Ma'am: checking copies</span><div class="bar"><i style="width:30%"></i></div></div>
+  <div class="chit" style="left:24px;right:24px;top:104px;padding:6px 12px;transform:rotate(-1deg);display:flex;justify-content:space-between;align-items:center">
+    <div><div style="font-size:13px;color:#6b5a44">Super Over · chasing 23</div><div class="marker" style="font-size:34px;line-height:1;color:var(--blue)">18/0</div></div>
+    <div style="text-align:right;font-size:15px;color:var(--blue)">ball 4 of 6<br><b style="color:var(--red)">need 5 off 2</b></div></div>
+  <div style="position:absolute;left:0;right:0;top:208px;text-align:center;color:#bba98f;font-size:14px">— under the desk —</div>
+  <svg style="position:absolute;left:0;top:236px" width="390" height="290" viewBox="0 0 390 290">
+    <g stroke="#2b1d12" stroke-width="3" fill="#d79b6b">
+      <g transform="translate(58 40)"><rect x="0" y="70" width="78" height="74" rx="22"/><rect x="8" y="14" width="16" height="66" rx="8"/><rect x="28" y="4" width="16" height="74" rx="8"/></g>
+      <g transform="translate(236 40)"><rect x="0" y="70" width="84" height="74" rx="22" fill="#e6ac7c"/><rect x="4" y="18" width="15" height="62" rx="7" fill="#e6ac7c"/><rect x="21" y="6" width="15" height="72" rx="7" fill="#e6ac7c"/><rect x="38" y="4" width="15" height="74" rx="7" fill="#e6ac7c"/><rect x="55" y="12" width="15" height="66" rx="7" fill="#e6ac7c"/><rect x="70" y="70" width="28" height="15" rx="7" fill="#e6ac7c" transform="rotate(-32 70 70)"/></g>
+    </g>
+    <text x="64" y="218" font-family="Permanent Marker" font-size="17" fill="#f3e7d3">Raghu: 2</text>
+    <text x="250" y="218" font-family="Permanent Marker" font-size="17" fill="#ffd23a">You: 5</text>
+    <text x="168" y="130" font-family="Permanent Marker" font-size="38" fill="#ffd23a">+5</text>
+  </svg>
+  <div style="position:absolute;left:24px;right:24px;top:548px;display:grid;grid-template-columns:repeat(6,1fr);gap:8px">
+    <span class="fb">1</span><span class="fb">2</span><span class="fb">3</span><span class="fb">4</span><span class="fb on">5</span><span class="fb">6</span></div>
+  <style>.fb{height:52px;border-radius:12px;background:#2a1b10;border:2px solid #5a3a22;color:#f3e7d3;font-family:"Permanent Marker";font-size:24px;text-align:center;line-height:48px}.fb.on{background:#ffd23a;color:#2b1d12;border-color:#ffd23a}</style>
+  <div style="position:absolute;left:24px;right:24px;top:616px;height:8px;border-radius:4px;background:#2a1b10"><div style="width:62%;height:100%;border-radius:4px;background:var(--red)"></div></div>
+  <div class="chit" style="left:30px;right:30px;top:650px;padding:8px 12px;transform:rotate(1deg)"><span style="font-size:17px;color:var(--blue);font-weight:700;line-height:1.1;display:block">Raghu's figured out you love 5. Mix it up.</span></div>
+</div><div class="frame-label">Odd or Even: under the desk</div></div>
+
+<!-- 4 TIC TAC TOE carved into the desk -->
+<div><div class="phone">
+  <div class="wood" style="position:absolute;inset:0;background:repeating-linear-gradient(91deg,rgba(0,0,0,.12) 0 2px,transparent 2px 10px),linear-gradient(180deg,#b47a45,#9e6635)"></div>
+  <div class="heat"><svg class="eye"><use href="#eye" width="30" height="20"/></svg><span>Ma'am: reading aloud</span><div class="bar"><i style="width:15%"></i></div></div>
+  <div class="chit" style="left:16px;right:16px;top:104px;padding:6px 12px;display:flex;justify-content:space-between;align-items:center;transform:rotate(-.6deg)">
+    <span class="marker" style="font-size:20px;color:var(--red)">X · O vs Topper</span><span style="color:var(--blue);font-weight:700">You 3 · Draw 5 · Her 0</span></div>
+  <svg style="position:absolute;left:25px;top:190px" width="340" height="340" viewBox="0 0 340 340">
+    <g stroke="#5a3214" stroke-width="7" stroke-linecap="round" fill="none"><path d="M114 14 q-4 160 2 312 M226 12 q4 160 -2 314 M14 112 q160 -4 312 2 M12 226 q160 5 314 -2"/></g>
+    <g stroke="rgba(255,220,180,.35)" stroke-width="2" fill="none"><path d="M117 14 q-4 160 2 312 M229 12 q4 160 -2 314 M14 115 q160 -4 312 2 M12 229 q160 5 314 -2"/></g>
+    <path d="M30 30 l58 58 m0 -58 l-58 58" stroke="#1f45b5" stroke-width="9" stroke-linecap="round"/>
+    <path d="M142 142 l56 56 m0 -56 l-56 56" stroke="#1f45b5" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="283" cy="57" r="32" fill="none" stroke="#d8312a" stroke-width="9"/>
+    <circle cx="57" cy="283" r="32" fill="none" stroke="#d8312a" stroke-width="9"/>
+  </svg>
+  <div style="position:absolute;left:0;right:0;top:546px;text-align:center" class="marker"><span style="font-size:22px;color:#fff3d0">your turn · X</span></div>
+  <div style="position:absolute;left:16px;right:16px;top:600px;display:flex;gap:8px">
+    <span class="fb on" style="flex:1;font-size:16px">CLASSIC</span><span class="fb" style="flex:1;font-size:16px">VANISH</span><span class="fb" style="flex:1;font-size:16px">9-BOARD</span></div>
+  <div class="chit" style="left:30px;right:30px;top:676px;padding:8px 12px;transform:rotate(-1deg)"><span style="font-size:17px;color:var(--blue);font-weight:700">Carved with a compass. Draw = ₹5, win = ₹20.</span></div>
+</div><div class="frame-label">X · O: carved into the desk</div></div>
+
+<!-- 5 PAPER TOSS -->
+<div><div class="phone">
+  <svg style="position:absolute;inset:0" width="390" height="844" viewBox="0 0 390 844">
+    <rect width="390" height="844" fill="#2a3a30"/>
+    <rect width="390" height="330" fill="#6f8a7a"/>
+    <rect x="50" y="110" width="290" height="130" fill="#1f3329" stroke="#0f1a14" stroke-width="5"/>
+    <text x="70" y="150" font-family="Kalam" font-size="19" fill="#e9efe6">Ch. 4 — Photosynthesis</text>
+    <g transform="translate(262 160)"><path d="M-30 178 L-22 62 Q0 44 22 62 L30 178 Z" fill="#c23b6a"/><path d="M-22 62 L26 140" stroke="#ffd23a" stroke-width="6"/><circle cx="0" cy="40" r="20" fill="#120c08"/><circle cx="0" cy="58" r="8" fill="#120c08"/><path d="M18 74 L40 14" stroke-width="9" stroke="#b97a4f" stroke-linecap="round"/></g>
+    <rect y="330" width="390" height="514" fill="#3b2b1e"/>
+    <path d="M40 380 H350 L360 414 H30 Z" fill="#8a5a30"/><path d="M14 510 H376 L392 560 H-2 Z" fill="#9b6838"/>
+    <circle cx="120" cy="362" r="20" fill="#120c08"/><circle cx="262" cy="360" r="20" fill="#120c08"/><circle cx="190" cy="484" r="26" fill="#120c08"/>
+    <text x="222" y="462" font-family="Permanent Marker" font-size="20" fill="#ffd23a">zzz</text>
+    <circle cx="190" cy="482" r="46" fill="none" stroke="#ffd23a" stroke-width="3" stroke-dasharray="7 6"/>
+    <text x="244" y="524" font-family="Permanent Marker" font-size="18" fill="#ffd23a">+50</text>
+    <path d="M318 440 h40 l-6 52 h-28 z" fill="#5a6b62" stroke="#120c08" stroke-width="3"/>
+    <path d="M196 772 Q204 570 190 490" fill="none" stroke="#fff3d0" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round"/>
+    <circle cx="196" cy="774" r="22" fill="#fbf6e8"/><path d="M183 766 l12 6 l-4 -12 l14 4 m-20 12 l18 -2" stroke="#6b5a44" stroke-width="2" fill="none"/>
+  </svg>
+  <div class="heat"><svg class="eye"><use href="#eye" width="30" height="20"/></svg><span>Ma'am: writing… for now</span><div class="bar"><i style="width:72%"></i></div><span style="color:#ff5a1f">HOT</span></div>
+  <div class="chit" style="left:14px;top:100px;padding:4px 10px;transform:rotate(-1.5deg);font-size:15px;color:var(--blue);font-weight:700">Throws 6/10 · Score 140 · Fan 3 ←</div>
+  <div class="marker" style="position:absolute;right:16px;top:290px;color:#ffd23a;font-size:18px;transform:rotate(6deg)">She turns in 2…</div>
+  <div style="position:absolute;left:0;right:0;bottom:26px;text-align:center;color:#f3e7d3">Swipe up to throw · caught = detention</div>
+</div><div class="frame-label">Paper Toss: beat the heat</div></div>
+
+</div>
+<!-- single-screen view --><script>(function(){var m=location.hash.match(/^#s(\d+)$/);if(!m)return;var n=+m[1];var h=document.querySelector('.page-head');if(h)h.style.display='none';document.querySelectorAll('.frames > div').forEach(function(d,i){if(i!==n-1)d.style.display='none'});document.body.style.padding='4px 0 0';document.body.style.background='transparent';})();</script>
+</body>
+</html>

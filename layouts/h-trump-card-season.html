@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Bencher · H · Trump Card Season</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--k:#161616;--red:#d9282f;--blue:#1d4fd1;--gold:#f5b700;--green:#11935a;--purple:#6b2fb3;--cream:#fff7e6;--bench:#7b4a26}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#2b1b10;font-family:Kalam,cursive;color:#f6ead4;padding:28px 16px 60px}
+  .page-head{max-width:1100px;margin:0 auto 22px}
+  .page-head h1{font-family:"Bebas Neue";font-size:46px;letter-spacing:1px;color:var(--gold)} .page-head p{font-size:18px;line-height:1.3}
+  .page-head a{color:var(--gold)}
+  .frames{display:flex;gap:34px;justify-content:center;flex-wrap:wrap;max-width:1400px;margin:0 auto}
+  .frame-label{font-family:"Bebas Neue";font-size:24px;letter-spacing:1px;text-align:center;margin-top:10px}
+  .phone{width:390px;height:844px;border-radius:46px;overflow:hidden;position:relative;box-shadow:0 0 0 10px #000,0 24px 50px rgba(0,0,0,.6);color:var(--k)}
+  .bench{position:absolute;inset:0;background:
+      repeating-linear-gradient(91deg,rgba(0,0,0,.13) 0 2px,transparent 2px 10px),
+      repeating-linear-gradient(89deg,rgba(255,220,170,.06) 0 1px,transparent 1px 29px),
+      linear-gradient(180deg,#8a5530,#6e4122)}
+  .bb{font-family:"Bebas Neue";letter-spacing:.5px}
+  /* the trump card */
+  .card{position:absolute;width:150px;border-radius:12px;background:var(--cream);border:5px solid var(--red);box-shadow:0 6px 10px rgba(0,0,0,.45);overflow:hidden}
+  .card .top{background:var(--red);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:2px 6px}
+  .card .top b{font-family:"Bebas Neue";font-size:20px;line-height:1}
+  .card .top span{font-family:"Bebas Neue";font-size:14px;background:#fff;color:var(--red);border-radius:50%;width:22px;height:22px;text-align:center;line-height:23px}
+  .card .art{height:84px;background:radial-gradient(circle at 50% 50%,#fff 0 30%,#ffe7b0 70%);display:flex;align-items:center;justify-content:center;border-bottom:3px solid var(--red)}
+  .card .stats{font-size:13px;padding:3px 6px;line-height:1.35}
+  .card .stats div{display:flex;justify-content:space-between;border-bottom:1px dashed #d8c7a5}
+  .card .stats div b{font-family:"Bebas Neue";font-size:16px;letter-spacing:.5px}
+  .card.blue{border-color:var(--blue)} .card.blue .top{background:var(--blue)} .card.blue .art{border-color:var(--blue)} .card.blue .top span{color:var(--blue)}
+  .card.gold{border-color:var(--gold)} .card.gold .top{background:repeating-linear-gradient(115deg,#f5b700 0 10px,#ffd85a 10px 14px,#f5b700 14px 26px);color:var(--k)}
+  .card.gold .art{border-color:var(--gold);background:repeating-linear-gradient(115deg,#fff3c4 0 12px,#ffe08a 12px 16px)}
+  .card.back{background:repeating-linear-gradient(45deg,var(--red) 0 8px,#b81f26 8px 16px);border-color:#fff}
+  .band{position:absolute;height:12px;background:#c2a07a;border-radius:6px;opacity:.95}
+  .pill{display:inline-block;font-family:"Bebas Neue";font-size:20px;letter-spacing:1px;padding:4px 14px;border-radius:10px;border:3px solid var(--k);box-shadow:0 4px 0 var(--k)}
+  .pill.y{background:var(--gold)} .pill.r{background:var(--red);color:#fff} .pill.w{background:#fff}
+  .navh{position:absolute;left:0;right:0;bottom:0;height:80px;background:#1a0f08;display:flex;justify-content:space-around;align-items:center;color:#cbb79a;font-family:"Bebas Neue";font-size:18px;letter-spacing:1px}
+  .navh .on{color:var(--gold)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="cylW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd2d6"/><stop offset=".3" stop-color="#fff"/><stop offset=".75" stop-color="#e4e6ea"/><stop offset="1" stop-color="#9aa0a8"/></linearGradient>
+  <linearGradient id="cylB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173a9e"/><stop offset=".3" stop-color="#4d7cf0"/><stop offset=".75" stop-color="#2148b8"/><stop offset="1" stop-color="#0e2266"/></linearGradient>
+  <linearGradient id="cylR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e0f1c"/><stop offset=".3" stop-color="#e2384a"/><stop offset=".75" stop-color="#b51b2c"/><stop offset="1" stop-color="#5c0a12"/></linearGradient>
+  <linearGradient id="cylK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#111"/><stop offset=".35" stop-color="#555"/><stop offset=".75" stop-color="#222"/><stop offset="1" stop-color="#000"/></linearGradient>
+  <linearGradient id="woodTip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9925a"/><stop offset=".4" stop-color="#f1cf9f"/><stop offset="1" stop-color="#b47a43"/></linearGradient>
+  <symbol id="r045" viewBox="0 0 220 26"><path d="M1 13 L16 9.5 L16 16.5 Z" fill="#b9bdc3"/><rect x="15" y="7" width="138" height="12" rx="3" fill="url(#cylW)"/><rect x="150" y="5" width="64" height="16" rx="5" fill="url(#cylB)"/><rect x="160" y="2" width="44" height="4" rx="2" fill="#2148b8"/><rect x="212" y="7" width="6" height="12" rx="2" fill="#0e2266"/></symbol>
+  <symbol id="rnat" viewBox="0 0 220 26"><path d="M1 13 L22 5 L22 21 Z" fill="url(#woodTip)"/><path d="M1 13 L7 10.7 L7 15.3 Z" fill="#2b2b2b"/><rect x="22" y="5" width="192" height="16" fill="url(#cylR)"/><rect x="22" y="9" width="192" height="2.6" fill="#111"/><rect x="22" y="15" width="192" height="2.6" fill="#111"/><rect x="212" y="5" width="6" height="16" fill="#111"/></symbol>
+  <symbol id="rfp" viewBox="0 0 220 30"><path d="M1 15 L20 9 L20 21 Z" fill="#e8c36a"/><path d="M4 15 L20 15" stroke="#7a5a10" stroke-width="1"/><rect x="20" y="7" width="120" height="16" rx="6" fill="url(#cylK)"/><rect x="136" y="5" width="80" height="20" rx="8" fill="url(#cylK)"/><rect x="136" y="11" width="80" height="3" fill="#e8c36a"/><rect x="150" y="1" width="50" height="5" rx="2" fill="#e8c36a"/></symbol>
+  <pattern id="grain" width="390" height="40" patternUnits="userSpaceOnUse"><path d="M0 8 q100 -6 200 2 t190 -2 M0 22 q120 6 220 -2 t170 3 M0 34 q90 -4 190 2 t200 -1" stroke="#9a6a3c" stroke-width="1.3" fill="none" opacity=".55"/></pattern>
+</defs></svg>
+
+<div class="page-head">
+  <h1>H · Trump Card Season</h1>
+  <p><b>Built like FIFA Ultimate Team, rooted in the trump cards we played on the bench.</b> Fantasy: own the rarest deck in class.
+  Every pen is a trump card with real stats (weight, length, grip, barrel). Packs come from the stationery shop, the album holds all 66,
+  each rival is a rare card, and the pink slip is a 5-card face-down draw. <a href="index.html">← all directions</a></p>
+</div>
+
+<div class="frames">
+
+<!-- 1 HOME: your deck -->
+<div><div class="phone">
+  <div class="bench"></div>
+  <div style="position:absolute;left:18px;right:18px;top:48px;display:flex;justify-content:space-between;align-items:center">
+    <div class="bb" style="font-size:44px;line-height:.85;color:#fff;text-shadow:3px 3px 0 #000">LAST<br><span style="color:var(--gold)">BENCHER</span></div>
+    <div style="text-align:right"><div class="pill y">₹240</div><div style="font-size:14px;margin-top:6px;color:#f6ead4">Album <b>9 / 66</b></div></div>
+  </div>
+  <!-- fanned deck -->
+  <div class="card blue" style="left:30px;top:170px;transform:rotate(-12deg)">
+    <div class="top"><b>BLUE 045</b><span>12</span></div><div class="art"><svg width="130" height="18"><use href="#r045" width="130" height="16"/></svg></div>
+    <div class="stats"><div>Weight<b>6 g</b></div><div>Length<b>14 cm</b></div><div>Grip<b>42</b></div><div>Barrel<b>Round</b></div></div></div>
+  <div class="card gold" style="left:200px;top:166px;transform:rotate(10deg)">
+    <div class="top"><b>PRINCIPAL'S</b><span style="color:#a37400">★</span></div><div class="art"><svg width="130" height="22"><use href="#rfp" width="130" height="20"/></svg></div>
+    <div class="stats"><div>Weight<b>38 g</b></div><div>Length<b>15 cm</b></div><div>Grip<b>80</b></div><div>Barrel<b>Round</b></div></div></div>
+  <div class="card" style="left:118px;top:150px;transform:rotate(-1deg);z-index:2">
+    <div class="top"><b>GRIP KING</b><span>27</span></div><div class="art"><svg width="130" height="18"><use href="#r045" width="130" height="16"/></svg></div>
+    <div class="stats"><div>Weight<b>7 g</b></div><div>Length<b>14 cm</b></div><div>Grip<b>71</b></div><div>Barrel<b>Rubber</b></div></div></div>
+  <div class="band" style="left:110px;top:250px;width:170px;transform:rotate(-1deg);z-index:3"></div>
+  <!-- next opponent -->
+  <div style="position:absolute;left:18px;right:18px;top:410px;background:var(--cream);border-radius:14px;border:3px solid var(--k);box-shadow:0 5px 0 var(--k);padding:10px 12px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><span class="bb" style="font-size:26px">PEN FIGHT · LEVEL 3/30</span><span class="bb" style="font-size:18px;color:var(--red)">★★☆</span></div>
+    <div style="font-size:15px;line-height:1.15">Next challenger: <b>The Twins</b> holding a <b style="color:var(--red)">Natraj 621</b> card</div>
+    <div style="display:flex;gap:10px;margin-top:8px"><span class="pill r" style="flex:1;text-align:center">CHALLENGE</span><span class="pill w" style="flex:1;text-align:center">FREE PLAY</span></div>
+  </div>
+  <div style="position:absolute;left:18px;right:18px;top:574px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+    <div class="mini" style="background:var(--green)">ODD OR EVEN<small>earn packs</small></div>
+    <div class="mini" style="background:var(--purple)">X · O<small>earn ₹</small></div>
+    <div class="mini" style="background:var(--blue)">PAPER TOSS<small>earn ₹</small></div></div>
+  <style>.mini{border:3px solid var(--k);box-shadow:0 4px 0 var(--k);border-radius:12px;color:#fff;font-family:"Bebas Neue";font-size:20px;line-height:1;text-align:center;padding:12px 4px}.mini small{display:block;font-family:Kalam;font-size:13px;margin-top:4px}</style>
+  <div style="position:absolute;left:18px;right:18px;top:668px;background:var(--gold);border:3px solid var(--k);border-radius:12px;padding:6px 12px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 0 var(--k)">
+    <span class="bb" style="font-size:20px">GATE SHOP · PACK OF 3 · ₹50</span><span class="pill r" style="font-size:16px;padding:2px 10px">BUY</span></div>
+  <nav class="navh"><span class="on">DECK</span><span>ALBUM</span><span>SHOPS</span><span>PEN HOSPITAL</span></nav>
+</div><div class="frame-label">Home: your deck</div></div>
+
+<!-- 2 PEN FIGHT: card vs card -->
+<div><div class="phone">
+  <svg style="position:absolute;inset:0" width="390" height="844" viewBox="0 0 390 844">
+    <rect width="390" height="844" fill="#24160c"/>
+    <rect x="28" y="196" width="334" height="580" rx="6" fill="rgba(0,0,0,.5)"/>
+    <rect x="22" y="190" width="334" height="580" rx="6" fill="#c08a55"/><rect x="22" y="190" width="334" height="580" rx="6" fill="url(#grain)"/>
+    <rect x="22" y="190" width="334" height="580" rx="6" fill="none" stroke="#6d4321" stroke-width="4"/>
+    <g transform="translate(176 380) rotate(-12)"><rect x="2" y="4" width="40" height="24" rx="4" fill="rgba(0,0,0,.3)"/><rect width="40" height="24" rx="4" fill="#f7f4ee"/><rect y="8" width="40" height="9" fill="#2148b8"/></g>
+    <g transform="translate(276 262) rotate(58) translate(-46 -6)"><use href="#rnat" x="3" y="4" width="92" height="12" opacity=".35"/><use href="#rnat" width="92" height="12"/></g>
+    <g transform="translate(130 636) rotate(-30) translate(-47 -6)"><use href="#r045" x="3" y="4" width="94" height="12" opacity=".35"/><use href="#r045" width="94" height="12"/></g>
+    <path d="M130 636 Q190 450 266 282" fill="none" stroke="#fff3d0" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round"/>
+    <path d="M256 286 L268 276 L272 290" fill="none" stroke="#fff3d0" stroke-width="3" stroke-linecap="round"/>
+    <path d="M130 636 L96 716" stroke="#fff3d0" stroke-width="2" stroke-dasharray="7 5"/>
+    <circle cx="92" cy="722" r="17" fill="rgba(245,183,0,.4)" stroke="#f5b700" stroke-width="3"/>
+  </svg>
+  <!-- card face-off strip -->
+  <div style="position:absolute;left:12px;right:12px;top:46px;display:flex;gap:8px;align-items:stretch">
+    <div class="vsc blue"><b>YOU · BLUE 045</b><div>Wt <i>6 g</i> · Len <i>14</i> · Grip <i>42</i></div></div>
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center" class="bb"><span style="font-size:28px;color:var(--gold);line-height:1">1–0</span><span style="font-size:13px;color:#cbb79a">BEST OF 3</span></div>
+    <div class="vsc"><b>TWINS · NATRAJ 621</b><div>Wt <i class="up">4 g</i> · Len <i>18</i> · Grip <i>55</i></div></div>
+  </div>
+  <style>.vsc{flex:1;background:var(--cream);border:4px solid var(--red);border-radius:10px;padding:4px 6px;font-size:12px;line-height:1.2}.vsc b{font-family:"Bebas Neue";font-size:16px;letter-spacing:.5px;display:block}.vsc.blue{border-color:var(--blue)}.vsc i{font-style:normal;font-weight:700}.vsc i.up{color:var(--green)}</style>
+  <div style="position:absolute;left:12px;right:12px;top:124px;background:rgba(0,0,0,.55);border-radius:10px;padding:6px 10px;font-size:14px;line-height:1.2;color:#f6ead4">
+    <b style="color:var(--gold)">Card tip:</b> Natraj is lighter (4 g vs 6 g), so a clean hit sends it far, but it's long (18 cm) and harder to push off.</div>
+  <div style="position:absolute;left:16px;right:110px;bottom:96px;background:var(--cream);border:3px solid var(--k);border-radius:12px;padding:8px 10px;font-size:16px;font-weight:700;line-height:1.15;box-shadow:0 4px 0 var(--k)">Natraj on the edge. Win this and draw for their card!</div>
+  <div style="position:absolute;right:14px;bottom:92px" class="pill y">BOOST</div>
+  <div style="position:absolute;left:0;right:0;bottom:44px;text-align:center;color:#f6ead4">Drag back from your pen · let go to flick</div>
+</div><div class="frame-label">Pen Fight: card vs card</div></div>
+
+<!-- 3 PINK SLIP DRAW -->
+<div><div class="phone">
+  <div class="bench"></div>
+  <div style="position:absolute;left:0;right:0;top:56px;text-align:center"><div class="bb" style="font-size:40px;color:var(--gold);text-shadow:3px 3px 0 #000">BOSS BEATEN!</div>
+    <div style="font-size:17px">Class Monitor is out. Pick one card.<br>One of these is <b style="color:var(--gold)">his pen</b>.</div></div>
+  <div class="card back" style="left:22px;top:200px;width:104px;height:150px;transform:rotate(-8deg)"></div>
+  <div class="card back" style="left:143px;top:186px;width:104px;height:150px"></div>
+  <div class="card back" style="left:264px;top:200px;width:104px;height:150px;transform:rotate(8deg)"></div>
+  <div class="card back" style="left:80px;top:376px;width:104px;height:150px;transform:rotate(-4deg)"></div>
+  <div class="card gold" style="left:206px;top:366px;width:120px;transform:rotate(5deg) scale(1.06);z-index:3">
+    <div class="top"><b>MONITOR'S</b><span style="color:#a37400">★</span></div><div class="art" style="height:70px"><svg width="100" height="20"><use href="#rfp" width="100" height="18"/></svg></div>
+    <div class="stats" style="font-size:12px"><div>Weight<b>22 g</b></div><div>Grip<b>66</b></div></div></div>
+  <div class="bb" style="position:absolute;left:190px;top:540px;font-size:28px;color:var(--gold);transform:rotate(-4deg)">PINK SLIP!</div>
+  <div style="position:absolute;left:24px;right:24px;top:600px;background:var(--cream);border:3px solid var(--k);border-radius:12px;padding:8px 12px;font-size:15px;line-height:1.3;box-shadow:0 4px 0 var(--k)">
+    The other four flip after your pick: <b>₹120</b> · <b>Tape grip ×2</b> · <b>Sticker pack</b> · <b>Lucky dip token</b>. Missed it? Rematch for a new draw.</div>
+  <div style="position:absolute;left:24px;right:24px;top:720px;display:flex;gap:10px"><span class="pill y" style="flex:1;text-align:center">ADD TO DECK</span><span class="pill w" style="flex:1;text-align:center">CONTINUE</span></div>
+</div><div class="frame-label">Pink slip: the 5-card draw</div></div>
+
+<!-- 4 ODD OR EVEN -->
+<div><div class="phone">
+  <div class="bench"></div>
+  <div style="position:absolute;left:18px;right:18px;top:48px;background:var(--cream);border:5px solid var(--green);border-radius:14px;overflow:hidden">
+    <div style="background:var(--green);color:#fff;display:flex;justify-content:space-between;padding:2px 10px" class="bb"><span style="font-size:22px">ODD OR EVEN · SUPER OVER</span><span style="font-size:18px">CHASE 23</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 12px"><span class="bb" style="font-size:58px;line-height:1">18/0</span>
+      <span style="text-align:right;font-size:15px;line-height:1.2">Ball 4 of 6<br><b style="color:var(--red)">Need 5 off 2</b></span></div>
+    <div style="display:flex;gap:6px;padding:0 12px 8px"><span class="ball">4</span><span class="ball">6</span><span class="ball">3</span><span class="ball y">5</span><span class="ball e">·</span><span class="ball e">·</span></div>
+  </div>
+  <style>.ball{width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-family:"Bebas Neue";font-size:20px;display:flex;align-items:center;justify-content:center;box-shadow:inset -3px -3px 0 rgba(0,0,0,.25)}.ball.y{background:var(--gold);color:var(--k)}.ball.e{background:#d8c7a5;color:#8a7b66}</style>
+  <svg style="position:absolute;left:0;top:236px" width="390" height="250" viewBox="0 0 390 250">
+    <g stroke="#161616" stroke-width="3" fill="#d79b6b">
+      <g transform="translate(58 20)"><rect x="0" y="70" width="78" height="74" rx="22"/><rect x="8" y="14" width="16" height="66" rx="8"/><rect x="28" y="4" width="16" height="74" rx="8"/></g>
+      <g transform="translate(236 20)"><rect x="0" y="70" width="84" height="74" rx="22" fill="#e6ac7c"/><rect x="4" y="18" width="15" height="62" rx="7" fill="#e6ac7c"/><rect x="21" y="6" width="15" height="72" rx="7" fill="#e6ac7c"/><rect x="38" y="4" width="15" height="74" rx="7" fill="#e6ac7c"/><rect x="55" y="12" width="15" height="66" rx="7" fill="#e6ac7c"/><rect x="70" y="70" width="28" height="15" rx="7" fill="#e6ac7c" transform="rotate(-32 70 70)"/></g>
+    </g>
+    <text x="70" y="200" font-family="Bebas Neue" font-size="22" fill="#f6ead4">CPU · 2</text>
+    <text x="258" y="200" font-family="Bebas Neue" font-size="22" fill="#f5b700">YOU · 5</text>
+    <text x="166" y="110" font-family="Bebas Neue" font-size="48" fill="#f5b700">+5</text>
+  </svg>
+  <div style="position:absolute;left:18px;right:18px;top:500px;display:grid;grid-template-columns:repeat(6,1fr);gap:8px">
+    <span class="pill w nb">1</span><span class="pill w nb">2</span><span class="pill w nb">3</span><span class="pill w nb">4</span><span class="pill y nb">5</span><span class="pill w nb">6</span></div>
+  <style>.nb{text-align:center;padding:6px 0;font-size:26px}</style>
+  <div style="position:absolute;left:18px;right:18px;top:568px;height:10px;border-radius:5px;background:#1a0f08"><div style="width:62%;height:100%;border-radius:5px;background:var(--red)"></div></div>
+  <div style="position:absolute;left:18px;right:18px;top:600px;background:var(--cream);border:3px solid var(--k);border-radius:12px;padding:8px 12px;font-size:16px;font-weight:700;box-shadow:0 4px 0 var(--k)">The bowler has clocked your love for 5. Mix it up!</div>
+  <div style="position:absolute;left:18px;right:18px;top:690px;background:var(--gold);border:3px solid var(--k);border-radius:12px;padding:6px 12px;box-shadow:0 4px 0 var(--k)" class="bb"><span style="font-size:19px">WIN THE SUPER OVER → 1 CARD PACK</span></div>
+</div><div class="frame-label">Odd or Even: plays for packs</div></div>
+
+<!-- 5 X·O with card tokens -->
+<div><div class="phone">
+  <div class="bench"></div>
+  <div style="position:absolute;left:18px;right:18px;top:48px;display:flex;justify-content:space-between;align-items:center">
+    <span class="bb" style="font-size:38px;color:#fff;text-shadow:3px 3px 0 #000">X · O</span>
+    <div style="display:flex;gap:6px"><span class="pill w" style="font-size:15px;padding:2px 8px">EASY</span><span class="pill w" style="font-size:15px;padding:2px 8px">MEDIUM</span><span class="pill r" style="font-size:15px;padding:2px 8px">HARD</span></div></div>
+  <div style="position:absolute;left:18px;right:18px;top:110px;display:flex;justify-content:space-around;background:rgba(0,0,0,.45);border-radius:10px;padding:4px" class="bb"><span style="font-size:22px;color:var(--gold)">YOU 3</span><span style="font-size:22px">DRAW 5</span><span style="font-size:22px;color:#ff8a8a">CPU 0</span></div>
+  <div style="position:absolute;left:30px;top:170px;width:330px;height:330px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+    <div class="xc x">X</div><div class="xc"></div><div class="xc o">O</div>
+    <div class="xc"></div><div class="xc x">X</div><div class="xc"></div>
+    <div class="xc o">O</div><div class="xc"></div><div class="xc e"></div></div>
+  <style>.xc{border-radius:12px;border:4px dashed rgba(255,247,230,.35);display:flex;align-items:center;justify-content:center;font-family:"Bebas Neue";font-size:66px}
+    .xc.x{background:var(--cream);border:5px solid var(--blue);border-style:solid;color:var(--blue);box-shadow:0 5px 0 rgba(0,0,0,.4)}
+    .xc.o{background:var(--cream);border:5px solid var(--red);border-style:solid;color:var(--red);box-shadow:0 5px 0 rgba(0,0,0,.4)}
+    .xc.e{border-color:var(--gold);border-style:solid;background:rgba(245,183,0,.15)}</style>
+  <div style="position:absolute;left:18px;right:18px;top:520px;text-align:center;color:#f6ead4;font-size:17px">Your turn: lay an X card</div>
+  <div style="position:absolute;left:18px;right:18px;top:560px;display:flex;gap:8px"><span class="pill y" style="flex:1;text-align:center;font-size:16px">CLASSIC</span><span class="pill w" style="flex:1;text-align:center;font-size:16px;opacity:.7">VANISH ★10</span><span class="pill w" style="flex:1;text-align:center;font-size:16px;opacity:.7">9-BOARD ★20</span></div>
+  <div style="position:absolute;left:18px;right:18px;top:640px;background:var(--cream);border:3px solid var(--k);border-radius:12px;padding:8px 12px;font-size:16px;font-weight:700;box-shadow:0 4px 0 var(--k)">Hard never loses. Draw = ₹5 · Win = ₹20 + a rare card chance.</div>
+</div><div class="frame-label">X · O: played with cards</div></div>
+
+<!-- 6 PAPER TOSS -->
+<div><div class="phone">
+  <svg style="position:absolute;inset:0" width="390" height="844" viewBox="0 0 390 844">
+    <rect width="390" height="844" fill="#e7dcc0"/><rect width="390" height="330" fill="#cfe3d6"/>
+    <rect x="50" y="110" width="290" height="130" fill="#2f4a3d" stroke="#161616" stroke-width="4"/>
+    <text x="70" y="150" font-family="Kalam" font-size="19" fill="#eef3ea">Ch. 4 — Photosynthesis</text>
+    <g transform="translate(262 160)" stroke="#161616" stroke-width="3"><path d="M-30 178 L-22 62 Q0 44 22 62 L30 178 Z" fill="#d9282f"/><path d="M-22 62 L26 140" stroke="#f5b700" stroke-width="6"/><circle cx="0" cy="40" r="20" fill="#161616"/><circle cx="0" cy="58" r="8" fill="#161616"/><path d="M18 74 L40 14" stroke-width="9" stroke="#b97a4f" stroke-linecap="round"/></g>
+    <path d="M40 380 H350 L360 414 H30 Z" fill="#8a5530" stroke="#161616" stroke-width="3"/><path d="M14 510 H376 L392 560 H-2 Z" fill="#8a5530" stroke="#161616" stroke-width="3"/>
+    <circle cx="120" cy="362" r="20" fill="#161616"/><circle cx="262" cy="360" r="20" fill="#161616"/><circle cx="190" cy="484" r="26" fill="#161616"/>
+    <circle cx="190" cy="482" r="46" fill="none" stroke="#d9282f" stroke-width="3" stroke-dasharray="7 6"/>
+    <path d="M318 440 h40 l-6 52 h-28 z" fill="#11935a" stroke="#161616" stroke-width="3"/>
+    <path d="M196 772 Q204 570 190 490" fill="none" stroke="#161616" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round"/>
+    <circle cx="196" cy="774" r="22" fill="#fff" stroke="#161616" stroke-width="3"/>
+  </svg>
+  <div style="position:absolute;left:14px;right:14px;top:46px;display:flex;justify-content:space-between">
+    <span class="pill w" style="font-size:16px;padding:2px 10px">THROW 6/10</span><span class="pill y" style="font-size:16px;padding:2px 10px">140 PTS</span><span class="pill w" style="font-size:16px;padding:2px 10px">FAN 3 ←</span></div>
+  <div style="position:absolute;left:14px;top:270px" class="pill r"><span style="font-size:15px">SLEEPER +50</span></div>
+  <div style="position:absolute;right:14px;top:600px;width:120px;transform:rotate(6deg)" class="card blue"><div class="top"><b>PAPER PLANE</b><span>3</span></div><div class="stats" style="font-size:12px"><div>Glide<b>80</b></div><div>Curve<b>60</b></div></div></div>
+  <div style="position:absolute;left:0;right:0;bottom:28px;text-align:center;color:var(--k);font-weight:700">Swipe up to throw · ammo is a card too</div>
+</div><div class="frame-label">Paper Toss: ammo cards</div></div>
+
+</div>
+<!-- single-screen view --><script>(function(){var m=location.hash.match(/^#s(\d+)$/);if(!m)return;var n=+m[1];var h=document.querySelector('.page-head');if(h)h.style.display='none';document.querySelectorAll('.frames > div').forEach(function(d,i){if(i!==n-1)d.style.display='none'});document.body.style.padding='4px 0 0';document.body.style.background='transparent';})();</script>
+</body>
+</html>

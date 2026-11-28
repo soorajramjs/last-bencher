@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Bencher · C · Chart Paper Pop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{--k:#151515;--pink:#ff3e8a;--green:#38d46a;--yellow:#ffe11a;--orange:#ff8a1f;--blue:#2d6bff;--paper:#fff8e7;--desk:#e7a24f;--desk-d:#c47f31}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#f1ead8;font-family:"Baloo 2",sans-serif;color:var(--k);padding:28px 16px 60px}
+  .page-head{max-width:860px;margin:0 auto 22px}
+  .page-head h1{font-size:34px;font-weight:800;line-height:1} .page-head p{font-size:17px;line-height:1.3;margin-top:4px}
+  .page-head a{color:var(--k)}
+  .frames{display:flex;gap:40px;justify-content:center;flex-wrap:wrap}
+  .frame-label{font-family:Caveat;font-size:24px;text-align:center;margin-top:10px}
+  .phone{width:390px;height:844px;border-radius:46px;overflow:hidden;position:relative;box-shadow:0 0 0 10px #151515,0 24px 50px rgba(0,0,0,.3)}
+
+  /* fluorescent chart paper with faint fibre */
+  .chart{position:absolute;inset:0;background:
+     radial-gradient(circle at 20% 30%,rgba(255,255,255,.18) 0 1px,transparent 2px) 0 0/9px 9px,
+     radial-gradient(circle at 70% 60%,rgba(0,0,0,.06) 0 1px,transparent 2px) 0 0/13px 13px,var(--pink)}
+  .sticker{background:#fff;border:3px solid var(--k);border-radius:18px;box-shadow:4px 5px 0 var(--k)}
+  .cut{border:3px solid var(--k);border-radius:18px;box-shadow:0 0 0 5px #fff,4px 6px 0 5px var(--k)}
+
+  /* HOME */
+  .home{position:absolute;inset:0;padding:52px 20px 0}
+  .bar{display:flex;justify-content:space-between;align-items:center}
+  .who{font-weight:700;font-size:16px;line-height:1.05;color:#fff;text-shadow:2px 2px 0 var(--k)}
+  .cash{background:var(--yellow);padding:2px 14px;font-weight:800;font-size:22px;border-radius:30px;border:3px solid var(--k);box-shadow:3px 3px 0 var(--k)}
+  .logo{margin:16px 0 14px;font-weight:800;font-size:52px;line-height:.8;color:var(--yellow);
+    -webkit-text-stroke:3px var(--k);paint-order:stroke fill;text-shadow:5px 5px 0 var(--k);transform:rotate(-3deg)}
+  .logo span{display:block;color:#fff;font-size:58px;margin-left:30px}
+  .hero{position:relative;background:var(--blue);padding:14px 16px 14px;color:#fff;margin-bottom:22px}
+  .hero h2{font-weight:800;font-size:38px;line-height:.9;-webkit-text-stroke:2px var(--k);paint-order:stroke fill;text-shadow:3px 3px 0 var(--k)}
+  .hero .badge{position:absolute;right:-10px;top:-16px;background:var(--yellow);color:var(--k);font-weight:800;font-size:15px;padding:6px 10px;border-radius:50%;
+    width:76px;height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;border:3px solid var(--k);transform:rotate(12deg)}
+  .hero .badge b{font-size:24px}
+  .hero svg{display:block;margin:6px 0 4px}
+  .hero .btns{display:flex;gap:12px}
+  .pill{flex:1;text-align:center;font-weight:800;font-size:22px;padding:4px 0;border-radius:40px;border:3px solid var(--k);box-shadow:3px 4px 0 var(--k);color:var(--k)}
+  .pill.y{background:var(--yellow)} .pill.w{background:#fff}
+  .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .t{padding:8px 6px;text-align:center;min-height:132px;display:flex;flex-direction:column;justify-content:space-between}
+  .t h3{font-weight:800;font-size:17px;line-height:1}
+  .t small{font-size:13px;font-weight:600}
+  .t.g{background:var(--green)} .t.o{background:var(--orange)} .t.yl{background:var(--yellow)}
+  .nav{position:absolute;left:12px;right:12px;bottom:18px;height:66px;display:flex;justify-content:space-around;align-items:center;background:var(--k);border-radius:22px;color:#fff;font-weight:700;font-size:15px;text-align:center;line-height:1}
+  .nav .on{background:var(--yellow);color:var(--k);padding:8px 12px;border-radius:14px}
+
+  /* MATCH */
+  .m-bg{position:absolute;inset:0;background:
+     radial-gradient(circle at 20% 30%,rgba(255,255,255,.18) 0 1px,transparent 2px) 0 0/9px 9px,var(--green)}
+  .mhud{position:absolute;top:50px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center}
+  .card{background:#fff;border:3px solid var(--k);border-radius:14px;box-shadow:3px 4px 0 var(--k);padding:4px 10px;font-weight:700;font-size:14px;line-height:1.05}
+  .card b{font-weight:800;font-size:19px;display:block}
+  .card.r{text-align:right}
+  .score{text-align:center;font-weight:800;color:#fff;-webkit-text-stroke:1.5px var(--k);paint-order:stroke fill;font-size:16px}
+  .score .dots{display:flex;gap:6px;justify-content:center;margin-top:4px}
+  .score .dots i{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--k)}
+  .score .dots i.won{background:var(--yellow)}
+  .bubble{position:absolute;left:16px;right:104px;bottom:104px;background:#fff;border:3px solid var(--k);border-radius:18px;box-shadow:4px 5px 0 var(--k);
+    padding:8px 12px;font-weight:700;font-size:16px;line-height:1.15}
+  .bubble::after{content:"";position:absolute;left:30px;top:-14px;width:22px;height:22px;background:#fff;border-left:3px solid var(--k);border-top:3px solid var(--k);transform:rotate(45deg)}
+  .sp{position:absolute;right:16px;bottom:96px;width:78px;height:78px;border-radius:50%;background:var(--pink);border:3px solid var(--k);box-shadow:3px 4px 0 var(--k);
+    color:#fff;font-weight:800;font-size:13px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-8deg)}
+  .sp b{font-size:20px;-webkit-text-stroke:1.5px var(--k);paint-order:stroke fill}
+  .hint2{position:absolute;left:0;right:0;bottom:46px;text-align:center;font-weight:700;color:var(--k)}
+</style>
+</head>
+<body>
+<div class="page-head">
+  <h1>C · Chart Paper Pop</h1>
+  <p>Fluorescent chart paper from the school project days: neon pink, parrot green, lemon yellow. Thick black outlines,
+  sticker cut-outs, chunky type (Baloo, an Indian typeface). Pens are bold flat illustrations. <a href="index.html">← all directions</a></p>
+</div>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="f045" viewBox="0 0 224 30">
+      <path d="M3 15 L18 10.5 L18 19.5 Z" fill="#c9ccd2" stroke="#151515" stroke-width="2.5" stroke-linejoin="round"/>
+      <rect x="18" y="8" width="136" height="14" rx="3" fill="#fff" stroke="#151515" stroke-width="2.5"/>
+      <rect x="22" y="11" width="128" height="3" rx="1.5" fill="#e3e6ec"/>
+      <rect x="150" y="5.5" width="68" height="19" rx="6" fill="#2d6bff" stroke="#151515" stroke-width="2.5"/>
+      <rect x="160" y="1.5" width="46" height="6" rx="3" fill="#2d6bff" stroke="#151515" stroke-width="2.5"/>
+      <rect x="156" y="9" width="56" height="3" rx="1.5" fill="#8fb0ff"/>
+    </symbol>
+    <symbol id="fnat" viewBox="0 0 224 30">
+      <path d="M3 15 L24 6 L24 24 Z" fill="#f3c98f" stroke="#151515" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M3 15 L10 12 L10 18 Z" fill="#151515"/>
+      <rect x="24" y="6" width="192" height="18" fill="#ff3b3b" stroke="#151515" stroke-width="2.5"/>
+      <rect x="24" y="10.5" width="192" height="3" fill="#151515"/>
+      <rect x="24" y="17" width="192" height="3" fill="#151515"/>
+      <rect x="212" y="6" width="8" height="18" fill="#151515"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="frames">
+  <div>
+    <div class="phone">
+      <div class="chart"></div>
+      <div class="home">
+        <div class="bar"><div class="who">Class 6 · Sec B<br>Roll no. 41</div><div class="cash">₹ 240</div></div>
+        <div class="logo">LAST<span>BENCHER</span></div>
+        <div class="hero cut">
+          <div class="badge">Lvl<b>3</b>of 30</div>
+          <h2>PEN<br>FIGHT</h2>
+          <svg width="300" height="70" viewBox="0 0 300 70">
+            <g transform="translate(80 30) rotate(-10) translate(-80 -11) scale(.72)"><use href="#f045" width="224" height="30"/></g>
+            <g transform="translate(220 44) rotate(14) translate(-80 -11) scale(.72)"><use href="#fnat" width="224" height="30"/></g>
+            <path d="M150 14 l8 -10 m4 14 l12 -4 m-12 12 l10 6" stroke="#ffe11a" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <div class="btns"><div class="pill y">Career</div><div class="pill w">Free Play</div></div>
+        </div>
+        <div class="grid">
+          <div class="t g cut"><h3>ODD OR EVEN</h3>
+            <svg width="70" height="48" viewBox="0 0 70 48"><circle cx="20" cy="24" r="16" fill="#fff" stroke="#151515" stroke-width="3"/><text x="13" y="32" font-family="Baloo 2" font-weight="800" font-size="22">4</text><circle cx="50" cy="24" r="16" fill="#ffe11a" stroke="#151515" stroke-width="3"/><text x="43" y="32" font-family="Baloo 2" font-weight="800" font-size="22">6</text></svg>
+            <small>Best 87</small></div>
+          <div class="t yl cut"><h3>X · O</h3>
+            <svg width="60" height="54" viewBox="0 0 60 54"><path d="M21 4 V50 M39 4 V50 M4 19 H56 M4 35 H56" stroke="#151515" stroke-width="3.5" stroke-linecap="round"/><path d="M7 6 l9 9 m0 -9 l-9 9" stroke="#2d6bff" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="27" r="5.5" fill="none" stroke="#ff3e8a" stroke-width="4"/></svg>
+            <small>0 losses</small></div>
+          <div class="t o cut"><h3>PAPER TOSS</h3>
+            <svg width="70" height="50" viewBox="0 0 70 50"><path d="M10 40 Q34 -6 58 22" fill="none" stroke="#151515" stroke-width="2.5" stroke-dasharray="4 5"/><circle cx="10" cy="40" r="7" fill="#fff" stroke="#151515" stroke-width="2.5"/><path d="M50 22 h16 l-3 22 h-10 z" fill="#fff" stroke="#151515" stroke-width="2.5"/></svg>
+            <small>Room 2/3</small></div>
+        </div>
+      </div>
+      <nav class="nav"><div class="on">Bench</div><div>Pencil<br>box</div><div>Travel</div><div>Pen<br>hospital</div></nav>
+    </div>
+    <div class="frame-label">Home: the bench</div>
+  </div>
+
+  <div>
+    <div class="phone">
+      <div class="m-bg"></div>
+      <svg width="390" height="844" viewBox="0 0 390 844" style="position:absolute;inset:0">
+        <!-- flat desk with chunky edge -->
+        <rect x="22" y="160" width="354" height="560" rx="18" fill="#151515"/>
+        <rect x="16" y="150" width="354" height="556" rx="18" fill="var(--desk)" stroke="#151515" stroke-width="3.5"/>
+        <path d="M40 220 q90 -10 180 4 t130 -2 M40 330 q70 8 150 -2 t160 6 M40 470 q100 -8 190 6 t120 -4 M40 600 q80 10 170 -4 t140 4" stroke="var(--desk-d)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <text x="46" y="680" font-family="Baloo 2" font-weight="800" font-size="24" fill="var(--desk-d)" transform="rotate(-6 46 680)">R + S</text>
+        <!-- eraser -->
+        <g transform="translate(150 360) rotate(-10)">
+          <rect x="0" y="0" width="66" height="38" rx="8" fill="#fff" stroke="#151515" stroke-width="3"/>
+          <rect x="0" y="12" width="66" height="14" fill="#2d6bff" stroke="#151515" stroke-width="3"/>
+        </g>
+        <!-- opponent -->
+        <g transform="translate(300 272) rotate(66) translate(-105 -14)"><use href="#fnat" width="210" height="28"/></g>
+        <!-- you -->
+        <g transform="translate(140 528) rotate(-34) translate(-110 -15)"><use href="#f045" width="220" height="30"/></g>
+        <!-- aim -->
+        <path d="M140 528 Q200 440 264 340" fill="none" stroke="#151515" stroke-width="4" stroke-dasharray="1 11" stroke-linecap="round"/>
+        <path d="M252 342 L266 334 L268 350" fill="none" stroke="#151515" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M140 528 L92 612" stroke="#151515" stroke-width="3" stroke-dasharray="8 6"/>
+        <circle cx="88" cy="618" r="20" fill="#ffe11a" stroke="#151515" stroke-width="3.5"/>
+        <!-- power bar -->
+        <g transform="translate(336 420)">
+          <rect x="0" y="0" width="22" height="170" rx="11" fill="#fff" stroke="#151515" stroke-width="3"/>
+          <rect x="4" y="72" width="14" height="94" rx="7" fill="#ff3e8a"/>
+        </g>
+        <!-- edge warning -->
+        <g transform="translate(318 186)"><rect x="-6" y="-16" width="52" height="24" rx="12" fill="#ff3e8a" stroke="#151515" stroke-width="3"/><text x="2" y="1" font-family="Baloo 2" font-weight="800" font-size="13" fill="#fff">EDGE!</text></g>
+      </svg>
+      <div class="mhud">
+        <div class="card"><b>YOU</b>045 · Light</div>
+        <div class="score">CLASS 6 · LVL 3<div class="dots"><i class="won"></i><i></i><i></i></div></div>
+        <div class="card r"><b>TWINS</b>621 · Feather</div>
+      </div>
+      <div class="bubble">“Pencil is on the edge. Ek flick and it's gone!”</div>
+      <div class="sp">CLICK<b>BOOST</b>×1</div>
+      <div class="hint2">Drag back from your pen · let go to flick</div>
+    </div>
+    <div class="frame-label">Pen Fight: a match</div>
+  </div>
+</div>
+<!-- single-screen view --><script>(function(){var m=location.hash.match(/^#s(\d+)$/);if(!m)return;var n=+m[1];var h=document.querySelector('.page-head');if(h)h.style.display='none';document.querySelectorAll('.frames > div').forEach(function(d,i){if(i!==n-1)d.style.display='none'});document.body.style.padding='4px 0 0';document.body.style.background='transparent';})();</script>
+</body>
+</html>

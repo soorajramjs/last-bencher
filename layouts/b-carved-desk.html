@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Bencher · B · Carved Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Permanent+Marker&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--wood:#a8693a;--wood-d:#7b4824;--kraft:#c79a66;--kraft-d:#a97d4b;--label-blue:#2a56c6;--ink:#1d2f7a;--sticker-red:#e2423a;--sticker-yel:#ffd23f}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#2e2620;font-family:"Patrick Hand",cursive;color:#2b2016;padding:28px 16px 60px}
+  .page-head{max-width:860px;margin:0 auto 22px;color:#efe3cf}
+  .page-head h1{font-family:Caveat;font-size:36px} .page-head p{font-size:19px;line-height:1.25;opacity:.9}
+  .page-head a{color:#ffd23f}
+  .frames{display:flex;gap:40px;justify-content:center;flex-wrap:wrap}
+  .frame-label{font-family:Caveat;font-size:22px;text-align:center;margin-top:10px;color:#efe3cf}
+  .phone{width:390px;height:844px;border-radius:46px;overflow:hidden;position:relative;box-shadow:0 0 0 10px #111,0 24px 50px rgba(0,0,0,.5)}
+
+  .wood{position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse 30px 12px at 300px 520px,rgba(60,30,10,.45),transparent 70%),
+      radial-gradient(ellipse 22px 9px at 70px 180px,rgba(60,30,10,.4),transparent 70%),
+      repeating-linear-gradient(91deg,rgba(60,30,10,.10) 0 2px,transparent 2px 11px),
+      repeating-linear-gradient(89deg,rgba(255,220,170,.07) 0 1px,transparent 1px 27px),
+      repeating-linear-gradient(90.5deg,rgba(60,30,10,.08) 0 5px,transparent 5px 61px),
+      linear-gradient(180deg,#b5763f,#9e6233 55%,#a86a39)}
+  .wood::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 80px rgba(40,18,4,.55)}
+  .carve{font-family:"Permanent Marker";color:#6a3a19;text-shadow:0 1px 0 rgba(255,220,180,.35),0 -1px 0 rgba(30,12,2,.55)}
+  .scratch{position:absolute;height:1.5px;background:rgba(255,225,190,.35);border-radius:2px}
+
+  /* name label sticker: the classic notebook label */
+  .label{background:#fff;border-radius:10px;padding:8px 12px 7px;border:2px solid var(--label-blue);
+    box-shadow:0 0 0 4px #fff,0 3px 6px rgba(0,0,0,.35)}
+  .label .row{display:flex;gap:6px;font-size:14px;color:var(--label-blue);border-bottom:1.5px solid #9db3ea;line-height:1.35}
+  .label .row b{font-family:Caveat;font-size:21px;color:var(--ink);font-weight:700;line-height:1}
+  .label .head{font-size:12px;letter-spacing:2px;color:var(--label-blue);text-align:center;border-bottom:2px solid var(--label-blue);margin-bottom:3px}
+
+  .kraft{background:
+      repeating-linear-gradient(45deg,rgba(0,0,0,.025) 0 2px,transparent 2px 5px),
+      linear-gradient(160deg,#d2a571,#c29360);border-radius:6px 10px 10px 6px;
+      box-shadow:inset 8px 0 0 rgba(0,0,0,.12),0 6px 0 #e9e0cc,0 7px 0 #cfc5ae,0 12px 16px rgba(30,12,2,.45)}
+
+  /* HOME */
+  .home{position:absolute;inset:0;padding:50px 18px 0}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .top .label{flex:1;transform:rotate(-1.5deg)}
+  .coins{background:var(--sticker-yel);border-radius:50%;width:84px;height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    border:3px dashed #b8860b;font-size:13px;color:#5a3a00;box-shadow:0 0 0 4px var(--sticker-yel),0 4px 8px rgba(0,0,0,.35);transform:rotate(8deg)}
+  .coins b{font-size:24px;line-height:1}
+  .title{font-size:44px;line-height:.95;margin:14px 0 12px 4px;transform:rotate(-2deg)}
+  .hero{position:relative;padding:14px 14px 12px;margin-bottom:22px}
+  .hero .label{width:220px;margin:0 auto 6px}
+  .hero .pen{position:absolute;right:-16px;top:58px;transform:rotate(-14deg);filter:drop-shadow(3px 6px 3px rgba(0,0,0,.45))}
+  .prog{display:flex;justify-content:space-between;color:#4a2c12;font-size:17px;margin-top:74px}
+  .prog .stars{color:#fff3b0;text-shadow:0 1px 0 #6a3a19;font-size:20px;letter-spacing:2px}
+  .stickers{display:flex;gap:12px;margin-top:10px}
+  .stk{flex:1;text-align:center;font-size:22px;padding:6px 0;border-radius:24px;color:#fff;box-shadow:0 0 0 3px #fff,0 4px 6px rgba(0,0,0,.35)}
+  .stk.red{background:var(--sticker-red)} .stk.blue{background:var(--label-blue)}
+  .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .book{padding:10px 7px 10px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+  .book .label{padding:4px 5px;border-radius:7px;box-shadow:0 0 0 3px #fff,0 2px 4px rgba(0,0,0,.3)}
+  .book .label .head{font-size:10px;letter-spacing:1px}
+  .book .label b{font-family:Caveat;font-size:19px;color:var(--ink);display:block;text-align:center;line-height:1}
+  .book small{font-size:13px;color:#4a2c12;text-align:center}
+  .tin{position:absolute;left:0;right:0;bottom:0;height:88px;display:flex;justify-content:space-around;padding-top:14px;
+    background:linear-gradient(180deg,#2c4fa8,#1c3577);border-top:3px solid #8fa8e6;color:#dfe7ff;font-size:16px;text-align:center;line-height:1.05}
+  .tin .on{color:#ffd23f}
+  .tin .on::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:#ffd23f;margin:0 auto 4px}
+
+  /* MATCH */
+  .match{position:absolute;inset:0}
+  .hud{position:absolute;left:14px;right:14px;top:48px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .hud .label{width:128px}
+  .hud .label .row{font-size:13px}
+  .hud .label .row b{font-size:19px}
+  .hud .mid{text-align:center;color:#fff3d8;padding-top:6px;white-space:nowrap}
+  .hud .mid .lvl{font-size:16px}
+  .pips{display:flex;gap:6px;justify-content:center;margin-top:6px}
+  .pips i{width:16px;height:16px;border-radius:50%;background:rgba(0,0,0,.25);box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+  .pips i.won{background:var(--sticker-yel);box-shadow:0 0 0 2px #fff}
+  .chit{position:absolute;left:18px;right:104px;bottom:100px;background:#fffdf4;padding:10px 12px 9px;font-size:18px;line-height:1.15;color:var(--ink);
+    clip-path:polygon(0 4%,8% 0,22% 3%,40% 0,58% 4%,76% 1%,92% 4%,100% 0,99% 96%,86% 100%,70% 97%,50% 100%,32% 96%,14% 100%,0 97%);
+    transform:rotate(-1.4deg);filter:drop-shadow(0 4px 4px rgba(0,0,0,.35))}
+  .boost{position:absolute;right:18px;bottom:92px;width:76px;height:76px;border-radius:50%;background:var(--sticker-red);color:#fff;
+    box-shadow:0 0 0 4px #fff,0 5px 8px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;line-height:1;transform:rotate(-8deg)}
+  .boost b{font-size:20px}
+  .hint{position:absolute;left:0;right:0;bottom:44px;text-align:center;color:#ffe9c8;font-size:17px;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+</style>
+</head>
+<body>
+<div class="page-head">
+  <h1>B · Carved Desk</h1>
+  <p>The real wooden bench: carved initials, compass scratches, brown-paper covered notebooks with the white name label, stickers.
+  Pens are drawn as real objects with shading and shadows. <a href="index.html">← all directions</a></p>
+</div>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="cylW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd2d6"/><stop offset=".3" stop-color="#ffffff"/><stop offset=".75" stop-color="#e4e6ea"/><stop offset="1" stop-color="#9aa0a8"/></linearGradient>
+    <linearGradient id="cylB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173a9e"/><stop offset=".3" stop-color="#4d7cf0"/><stop offset=".75" stop-color="#2148b8"/><stop offset="1" stop-color="#0e2266"/></linearGradient>
+    <linearGradient id="cylR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e0f1c"/><stop offset=".3" stop-color="#e2384a"/><stop offset=".75" stop-color="#b51b2c"/><stop offset="1" stop-color="#5c0a12"/></linearGradient>
+    <linearGradient id="cylK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#111"/><stop offset=".3" stop-color="#4a4a4a"/><stop offset=".75" stop-color="#222"/><stop offset="1" stop-color="#000"/></linearGradient>
+    <linearGradient id="woodTip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9925a"/><stop offset=".4" stop-color="#f1cf9f"/><stop offset="1" stop-color="#b47a43"/></linearGradient>
+    <!-- realistic 045-style pen -->
+    <symbol id="r045" viewBox="0 0 220 26">
+      <path d="M1 13 L16 9.5 L16 16.5 Z" fill="#b9bdc3"/>
+      <rect x="15" y="7" width="138" height="12" rx="3" fill="url(#cylW)"/>
+      <rect x="150" y="5" width="64" height="16" rx="5" fill="url(#cylB)"/>
+      <rect x="160" y="2" width="44" height="4" rx="2" fill="#2148b8"/>
+      <rect x="212" y="7" width="6" height="12" rx="2" fill="#0e2266"/>
+      <text x="60" y="16.5" font-family="Arial" font-size="7" fill="#2148b8" font-weight="700">045 · FINE</text>
+    </symbol>
+    <!-- realistic Natraj-style pencil -->
+    <symbol id="rnat" viewBox="0 0 220 26">
+      <path d="M1 13 L22 5 L22 21 Z" fill="url(#woodTip)"/>
+      <path d="M1 13 L7 10.7 L7 15.3 Z" fill="#2b2b2b"/>
+      <rect x="22" y="5" width="192" height="16" fill="url(#cylR)"/>
+      <rect x="22" y="9" width="192" height="2.6" fill="#111"/>
+      <rect x="22" y="15" width="192" height="2.6" fill="#111"/>
+      <rect x="212" y="5" width="6" height="16" fill="#111"/>
+      <text x="96" y="14.4" font-family="Arial" font-size="6" fill="#ffd23f" font-weight="700">621 · HB</text>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="frames">
+  <div>
+    <div class="phone">
+      <div class="wood"></div>
+      <div class="scratch" style="left:220px;top:210px;width:120px;transform:rotate(-14deg)"></div>
+      <div class="scratch" style="left:30px;top:640px;width:80px;transform:rotate(8deg)"></div>
+      <div class="home">
+        <div class="top">
+          <div class="label">
+            <div class="head">NOTE BOOK</div>
+            <div class="row">Name: <b>Last Bencher</b></div>
+            <div class="row">Class: <b>6</b>&nbsp; Sec: <b>B</b>&nbsp; Roll: <b>41</b></div>
+          </div>
+          <div class="coins">Pocket<b>₹240</b>money</div>
+        </div>
+        <div class="title carve">LAST BENCHER</div>
+
+        <div class="hero kraft">
+          <div class="label">
+            <div class="head">SUBJECT</div>
+            <div class="row" style="justify-content:center"><b style="font-size:30px">Pen Fight</b></div>
+          </div>
+          <svg class="pen" width="230" height="28"><use href="#r045" width="230" height="28"/></svg>
+          <div class="prog"><span>Class 6 · Level 3 / 30</span><span class="stars">★★☆</span></div>
+          <div class="stickers"><div class="stk red">Career</div><div class="stk blue">Free Play</div></div>
+        </div>
+
+        <div class="row3">
+          <div class="book kraft">
+            <div class="label"><div class="head">SUBJECT</div><b>Odd or Even</b></div>
+            <small>Best 87 runs</small>
+          </div>
+          <div class="book kraft">
+            <div class="label"><div class="head">SUBJECT</div><b>X · O</b></div>
+            <small>Hard: 0 losses</small>
+          </div>
+          <div class="book kraft">
+            <div class="label"><div class="head">SUBJECT</div><b>Paper Toss</b></div>
+            <small>Room 2 of 3</small>
+          </div>
+        </div>
+      </div>
+      <nav class="tin"><div class="on">Bench</div><div>Pencil<br>box</div><div>Travel</div><div>Pen<br>hospital</div></nav>
+    </div>
+    <div class="frame-label">Home: the bench</div>
+  </div>
+
+  <div>
+    <div class="phone">
+      <div class="wood"></div>
+      <div class="match">
+        <svg width="390" height="844" viewBox="0 0 390 844" style="position:absolute;inset:0">
+          <!-- carvings and scratches -->
+          <text x="40" y="640" font-family="Permanent Marker" font-size="26" fill="#6a3a19" opacity=".55" transform="rotate(-6 40 640)">R + S</text>
+          <text x="250" y="300" font-family="Permanent Marker" font-size="16" fill="#6a3a19" opacity=".45" transform="rotate(12 250 300)">2009 B</text>
+          <path d="M60 230 q40 -6 80 4" stroke="rgba(255,225,190,.4)" stroke-width="1.5" fill="none"/>
+          <circle cx="300" cy="560" r="3" fill="#4a2510" opacity=".7"/>
+          <!-- desk edge danger zone (subtle darker band at edges) -->
+          <path fill-rule="evenodd" fill="rgba(25,10,2,.78)" d="M0 0 H390 V844 H0 Z M18 160 H372 V700 H18 Z"/>
+          <rect x="18" y="160" width="354" height="540" fill="none" stroke="#d9a06a" stroke-width="3" opacity=".7"/>
+          <rect x="21" y="163" width="348" height="534" fill="none" stroke="rgba(30,10,0,.5)" stroke-width="3"/>
+          <!-- eraser -->
+          <g transform="translate(150 360) rotate(-10)" filter="url(#none)">
+            <rect x="3" y="6" width="66" height="36" rx="5" fill="rgba(0,0,0,.3)"/>
+            <rect x="0" y="0" width="66" height="36" rx="5" fill="#f7f4ee"/>
+            <rect x="0" y="11" width="66" height="14" fill="#2a56c6"/>
+            <text x="9" y="22" font-family="Arial" font-size="9" fill="#fff" font-weight="700">ERASER</text>
+          </g>
+          <!-- opponent pencil near edge, with shadow -->
+          <g transform="translate(292 262) rotate(66) translate(-105 -13)">
+            <use href="#rnat" x="4" y="7" width="210" height="26" opacity=".35" style="filter:blur(2px)"/>
+            <use href="#rnat" width="210" height="26"/>
+          </g>
+          <!-- your pen -->
+          <g transform="translate(140 520) rotate(-34) translate(-110 -13)">
+            <use href="#r045" x="4" y="8" width="220" height="26" opacity=".35" style="filter:blur(2px)"/>
+            <use href="#r045" width="220" height="26"/>
+          </g>
+          <!-- aim -->
+          <path d="M140 520 Q200 430 262 330" fill="none" stroke="#fff3d0" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+          <path d="M252 334 L264 327 L265 341" fill="none" stroke="#fff3d0" stroke-width="3" stroke-linecap="round"/>
+          <path d="M140 520 L90 604" stroke="rgba(255,243,208,.8)" stroke-width="2" stroke-dasharray="7 6"/>
+          <circle cx="86" cy="611" r="20" fill="rgba(255,210,63,.35)" stroke="#ffd23f" stroke-width="3"/>
+          <!-- power arc -->
+          <path d="M44 668 A 60 60 0 0 1 104 610" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="9" stroke-linecap="round"/>
+          <path d="M44 668 A 60 60 0 0 1 72 620" fill="none" stroke="#ffd23f" stroke-width="9" stroke-linecap="round"/>
+        </svg>
+
+        <div class="hud">
+          <div class="label"><div class="row">You: <b>045</b></div><div class="row">Light · 6 g</div></div>
+          <div class="mid"><div class="lvl">Class 6 · Lvl 3</div><div class="pips"><i class="won"></i><i></i><i></i></div></div>
+          <div class="label"><div class="row">Twins: <b>621</b></div><div class="row">Feather · 4 g</div></div>
+        </div>
+        <div class="chit">“The pencil's hanging off the edge. Ek aur flick, done!”</div>
+        <div class="boost">Click<b>Boost</b>×1</div>
+        <div class="hint">Drag back from your pen · let go to flick</div>
+      </div>
+    </div>
+    <div class="frame-label">Pen Fight: a match</div>
+  </div>
+</div>
+<!-- single-screen view --><script>(function(){var m=location.hash.match(/^#s(\d+)$/);if(!m)return;var n=+m[1];var h=document.querySelector('.page-head');if(h)h.style.display='none';document.querySelectorAll('.frames > div').forEach(function(d,i){if(i!==n-1)d.style.display='none'});document.body.style.padding='4px 0 0';document.body.style.background='transparent';})();</script>
+</body>
+</html>
