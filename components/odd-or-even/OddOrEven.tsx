@@ -5,7 +5,7 @@ import { useSave, updateSave, addMoney } from '@/lib/save';
 import { TossView, Match, Break, End, VP } from './Views';
 import { OE_CSS } from './styles';
 import {
-  G, Fmt, Diff, Inn, Result, FORMATS, DIFFS, newGame, playBall, advance, favourite, rnd,
+  G, Fmt, Diff, Inn, Result, FORMATS, DIFFS, newGame, playBall, advance, rnd,
 } from './engine';
 
 const REVEAL_MS = 1100;
@@ -49,31 +49,23 @@ export default function OddOrEven({ fontClass = '' }: { fontClass?: string }) {
   const youBat = I?.bat === 'you';
   const f = FORMATS[g.fmt];
   const rec = save.records.oddEven;
-  const fav = favourite(g.picks);
-  const ticker = [
-    `Highest innings ${rec.best}`, `Matches ${rec.matches}`, `Wins ${rec.wins}`,
-    fav ? `Your favourite number: ${fav.n} (${fav.pct}%)` : 'The bowler is watching your hand',
-    `${f.name} · ${DIFFS[g.diff].name}`, 'Pocket money buys and tunes pens for Pen Fight',
-  ].join('  ·  ');
-
-  const tv = (body: React.ReactNode, chan = 'Star Bench · Hand Cricket') => (
-    <div className={`oe-tv ${fontClass}`}>
-      <div className="oe-chan">{chan}</div>
-      <div className="oe-bug"><span className="lg">LBTV</span><span className="lv"><i>●</i> LIVE</span></div>
+  const tv = (body: React.ReactNode, chan?: string, calm = false) => (
+    <div className={`oe-tv ${calm ? 'calm' : ''} ${fontClass}`}>
+      {chan && <div className="oe-chan">{chan}</div>}
+      {chan && <div className="oe-bug"><span className="lg">LBTV</span><span className="lv"><i>●</i> LIVE</span></div>}
       {body}
-      <div className="oe-sub">&ldquo;{g.line}&rdquo;</div>
-      <div className="oe-ticker"><span className="tag">Stats</span><span className="run"><span>{ticker}</span></span></div>
+      {!calm && <div className="oe-sub">&ldquo;{g.line}&rdquo;</div>}
     </div>
   );
 
   return (
     <Shell back="/" title="Odd or Even" paper={false} wide style={{ background: '#16391a' }}>
       <style>{OE_CSS}</style>
-      {g.phase === 'start' && tv(<Start g={g} setG={commit} rec={rec} />)}
+      {g.phase === 'start' && tv(<Start g={g} setG={commit} rec={rec} />, 'Star Bench · Hand Cricket')}
       {(g.phase === 'call' || g.phase === 'tpick' || g.phase === 'tres') && tv(<TossView g={g} setG={commit} />, 'The Toss · Live')}
-      {g.phase === 'ready' && I && tv(<Break g={g} setG={commit} />, `LBTV · ${f.name} · Innings break`)}
+      {g.phase === 'ready' && I && tv(<Break g={g} setG={commit} />, 'Innings break')}
       {(g.phase === 'live' || g.phase === 'reveal' || g.phase === 'review') && I &&
-        tv(<Match g={g} I={I} youBat={youBat} act={(n) => act.current(n)} setG={commit} />, `LBTV · ${f.name} · Innings ${g.cur + 1}`)}
+        tv(<Match g={g} I={I} youBat={youBat} act={(n) => act.current(n)} setG={commit} />, undefined, true)}
       {g.phase === 'end' && tv(<End g={g} setG={commit} />, 'Match Summary')}
     </Shell>
   );

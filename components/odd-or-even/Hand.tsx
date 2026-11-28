@@ -1,24 +1,40 @@
-// A fist with N fingers up (1–4 fingers, 5 = four fingers and thumb, 6 = thumb only, 0 = closed).
+// Hand-cricket hands. 1–4 = that many fingers up (index first), 5 = open palm with thumb out to the side,
+// 6 = thumbs-up (curled fist, fat thumb pointing up and out), 0 = closed fist (toss only).
 const FINGERS = [
-  { x: 55, y: 12, h: 68 }, // index
-  { x: 38, y: 4, h: 76 },  // middle
-  { x: 21, y: 6, h: 74 },  // ring
-  { x: 4, y: 18, h: 62 },  // little
+  { x: 68, y: 12, h: 70 }, // index (next to the thumb)
+  { x: 50, y: 4, h: 78 },  // middle
+  { x: 32, y: 6, h: 76 },  // ring
+  { x: 14, y: 18, h: 64 }, // little
 ];
 
-export default function Hand({ n, mirror, skin = '#d79b6b', size = 104 }: { n: number; mirror?: boolean; skin?: string; size?: number }) {
+type Props = { n: number; mirror?: boolean; skin?: string; size?: number; mini?: boolean };
+
+export default function Hand({ n, mirror, skin = '#d79b6b', size = 96, mini }: Props) {
+  const sw = mini ? 9 : 3.5;
   const up = n >= 1 && n <= 5 ? Math.min(n, 4) : 0;
   return (
-    <svg width={size} height={size * 1.4} viewBox="-4 0 112 152" style={{ transform: mirror ? 'scaleX(-1)' : undefined, display: 'block' }} aria-label={`${n || 'closed'} fingers`}>
-      <g stroke="#1b1b1b" strokeWidth="3" fill={skin} strokeLinejoin="round">
-        {FINGERS.map((f, i) => (i < up
-          ? <rect key={i} x={f.x} y={f.y} width="15" height={f.h} rx="7" />
-          : <rect key={i} x={f.x} y="56" width="15" height="26" rx="7" />))}
-        <rect x="0" y="70" width="84" height="76" rx="22" />
-        {n === 5 && <rect x="70" y="72" width="30" height="15" rx="7" transform="rotate(-32 70 72)" />}
-        {n === 6 && <rect x="70" y="14" width="16" height="66" rx="8" />}
-        {n !== 5 && n !== 6 && <rect x="50" y="84" width="34" height="14" rx="7" />}
-        <path d="M22 110 q12 6 24 0" fill="none" strokeWidth="2" opacity=".5" />
+    <svg width={size} height={size * 1.2} viewBox="0 0 125 150" aria-hidden="true"
+      style={{ transform: mirror ? 'scaleX(-1)' : undefined, display: 'block', overflow: 'visible' }}>
+      <g stroke="#1b1b1b" strokeWidth={sw} fill={skin} strokeLinejoin="round">
+        {n === 6 ? (
+          <>
+            {/* thumbs-up: a fat thumb rising from the top-right of a curled fist */}
+            <rect x="64" y="4" width="30" height="72" rx="15" transform="rotate(16 79 72)" />
+            <rect x="28" y="62" width="70" height="82" rx="20" />
+            {[62, 83, 104, 125].map((y) => <rect key={y} x="8" y={y} width="54" height="21" rx="10.5" />)}
+          </>
+        ) : (
+          <>
+            {FINGERS.map((f, i) => (i < up
+              ? <rect key={i} x={f.x} y={f.y} width="16" height={f.h} rx="8" />
+              : <rect key={i} x={f.x} y="56" width="16" height="28" rx="8" />))}
+            <rect x="10" y="70" width="86" height="74" rx="22" />
+            {n === 5
+              ? <rect x="88" y="80" width="38" height="19" rx="9.5" transform="rotate(-35 88 89)" />
+              : <rect x="44" y="86" width="44" height="16" rx="8" />}
+            {!mini && <path d="M30 120 q14 7 28 0" fill="none" strokeWidth="2" opacity=".45" />}
+          </>
+        )}
       </g>
     </svg>
   );

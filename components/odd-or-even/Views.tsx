@@ -18,13 +18,10 @@ export function TossView({ g, setG }: VP) {
   const youBat = t ? (t.won ? t.choice === 'bat' : t.cpuChoice === 'bowl') : false;
   return (
     <>
-      <div className="oe-hands">
-        <Hand n={shown ? t.you : 0} />
-        <Hand n={shown ? t.cpu : 0} mirror skin="#e6ac7c" />
-      </div>
-      <div className="oe-names">
-        <span className="oe-strip"><span className="oe-g">You</span>{shown && <span className="oe-w">{t.you}</span>}</span>
-        <span className="oe-strip"><span className="oe-n">CPU</span>{shown && <span className="oe-w">{t.cpu}</span>}</span>
+      <div className="oe-duel">
+        <HandBadge n={shown ? t.you : 0} who="you" />
+        <span className="vs">vs</span>
+        <HandBadge n={shown ? t.cpu : 0} who="cpu" />
       </div>
 
       {g.phase === 'call' && (
@@ -41,7 +38,7 @@ export function TossView({ g, setG }: VP) {
       {g.phase === 'tpick' && (
         <>
           <div className="oe-res">You called {g.call.toUpperCase()}. Now show 1 to 6 fingers.</div>
-          <div className="oe-nums">{NUMS.map((n) => <button key={n} className="oe-btn oe-w" onClick={() => setG(doToss(g, n))}>{n}</button>)}</div>
+          <div className="oe-nums">{NUMS.map((n) => <NumBtn key={n} n={n} on={false} disabled={false} act={(v) => setG(doToss(g, v))} />)}</div>
         </>
       )}
       {shown && (
@@ -79,110 +76,112 @@ function thisOver(I: Inn): (Ball | null)[] {
   return b;
 }
 
-function Status({ g, I, youBat }: { g: G; I: Inn; youBat: boolean }) {
-  const f = FORMATS[g.fmt];
-  const need = target(g) - I.runs;
-  const left = f.balls ? f.balls - I.balls : 0;
-  const wl = f.wkts - I.wkts;
-  let sit: string;
-  if (g.cur === 0) sit = youBat ? 'Set a target for the CPU. Score as many as you can.' : 'The CPU bats first. Get it out cheaply.';
-  else if (need <= 0) sit = youBat ? 'You have reached the target!' : 'The CPU has reached the target.';
-  else sit = `${youBat ? 'You need' : 'CPU needs'} ${runsWord(need)}${f.balls ? ` from ${ballsWord(left)}` : ''}${youBat ? '' : ' – stop them!'}`;
-  const extra = [
-    f.balls ? `${ballsWord(Math.max(0, left))} left` : 'no ball limit',
-    `${wl} wicket${wl === 1 ? '' : 's'} left`,
-    g.cur === 1 && need > 0 && f.balls && left > 0 ? `req. rate ${((need * 6) / left).toFixed(1)}` : '',
-  ].filter(Boolean).join(' · ');
+// a hand with a big numeral badge under it, so nobody has to count fingers
+export function HandBadge({ n, who, size = 84 }: { n: number; who: 'you' | 'cpu'; size?: number }) {
   return (
-    <div className={`oe-status ${youBat ? 'bat' : 'bowl'}`}>
-      <div className="big">{youBat ? 'You are batting' : 'You are bowling'}</div>
-      <div className="sit">{sit}</div>
-      <div className="ex">{extra}</div>
+    <div className="oe-hb">
+      <Hand n={n} size={size} mirror={who === 'cpu'} skin={who === 'cpu' ? '#e6ac7c' : '#d79b6b'} />
+      <div className={`badge ${who}`}>{n || '?'}</div>
+      <div className="who">{who === 'you' ? 'You' : 'CPU'}</div>
     </div>
   );
 }
 
-function Teams({ g }: { g: G }) {
+function Status({ g, I, youBat }: { g: G; I: Inn; youBat: boolean }) {
+  const need = target(g) - I.runs;
+  const f = FORMATS[g.fmt];
+  const left = f.balls ? f.balls - I.balls : 0;
+  let sit: string;
+  if (g.cur === 0) sit = youBat ? 'Set a target for the CPU.' : 'CPU bats first. Get it out cheaply.';
+  else if (need <= 0) sit = youBat ? 'Target reached!' : 'CPU has reached the target.';
+  else sit = `${youBat ? 'You need' : 'CPU needs'} ${runsWord(need)}${f.balls ? ` from ${ballsWord(left)}` : ''}${youBat ? '' : '. Stop them!'}`;
+  return (
+    <div className={`oe-status ${youBat ? 'bat' : 'bowl'}`}>
+      <div className="big">{youBat ? 'You are batting' : 'You are bowling'}</div>
+      <div className="sit">{sit}</div>
+    </div>
+  );
+}
+
+function Score({ g }: { g: G }) {
+  const f = FORMATS[g.fmt];
+  const cur = g.inns[g.cur];
   const row = (side: 'you' | 'cpu') => {
     const inn = g.inns.find((i) => i.bat === side);
-    const batting = g.inns[g.cur]?.bat === side && g.phase !== 'ready';
+    const batting = cur?.bat === side && g.phase !== 'ready';
+    const played = inn && (inn.balls || batting);
     return (
-      <div className={`tr ${batting ? 'on' : ''}`}>
+      <div className={`tr ${side} ${batting ? 'on' : ''}`}>
         <span className="nm">{side === 'you' ? 'You' : 'CPU'}</span>
-        <span className="st">{batting ? 'batting' : inn && inn.balls ? 'innings done' : 'yet to bat'}</span>
-        <span className="rs">{inn && (inn.balls || batting) ? <>{inn.runs}/{inn.wkts}<small>{ov(inn.balls)} ov</small></> : '–'}</span>
+        <span className="rs">{played ? inn.runs : ''}</span>
+        <span className="bl">{played ? `${inn.balls}${f.balls ? ` of ${f.balls}` : ''} balls${inn.wkts ? ` · ${inn.wkts} out` : ''}` : 'yet to bat'}</span>
+        {batting && (
+          <span className="dots">{thisOver(inn).map((b, i) => (
+            <i key={i} className={!b ? '' : b.out ? 'w' : 'r'}>{b ? (b.out ? 'W' : b.runs) : ''}</i>
+          ))}</span>
+        )}
       </div>
     );
   };
-  return <div className="oe-teams">{row('you')}{row('cpu')}</div>;
+  return (
+    <div className="oe-score">
+      <div className="hd"><span>{f.name}</span>{g.cur === 1 && <span>Target {target(g)}</span>}</div>
+      {row('you')}{row('cpu')}
+    </div>
+  );
+}
+
+function NumBtn({ n, on, disabled, act }: { n: number; on: boolean; disabled: boolean; act: (n: number) => void }) {
+  return (
+    <button className={`oe-btn oe-num ${on ? 'oe-g' : 'oe-w'}`} disabled={disabled} aria-label={String(n)}
+      onPointerDown={(e) => { e.preventDefault(); act(n); }}
+      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(n); } }}>
+      <span className="v">{n}</span>
+      <Hand n={n} size={17} mini />
+    </button>
+  );
 }
 
 export function Match({ g, I, youBat, act, setG }: VP & { I: Inn; youBat: boolean; act: (n: number) => void }) {
-  const f = FORMATS[g.fmt];
   const last = g.phase === 'reveal' || g.phase === 'review' ? g.last : undefined;
-  const good = !last ? '' : g.popKind === 'out' ? (youBat ? 'bad' : 'good') : g.popKind === 'safe' ? 'good' : youBat ? 'good' : 'bad';
+  const tone = !last ? '' : g.popKind === 'out' ? (youBat ? 'bad' : 'good') : g.popKind === 'safe' ? 'good' : youBat ? 'good' : '';
+  const hint = I.balls < 2 ? (youBat ? 'Pick a number. Same as CPU = you are out.' : 'Pick a number. Same as CPU = CPU is out.') : 'Pick your number!';
+  const showPP = youBat && !I.ppUsed && (g.phase === 'live' || g.phase === 'reveal');
 
   return (
     <>
       <Status g={g} I={I} youBat={youBat} />
-      <div className="oe-hands" style={{ height: 126 }}>
-        <Hand n={last?.you || 0} size={86} />
-        <Hand n={last?.cpu || 0} size={86} mirror skin="#e6ac7c" />
-        {last && g.pop && (
-          <div key={g.key} className={`oe-pop ${g.phase === 'review' ? 'stay' : ''}`}>
-            <span className={g.popKind === 'out' ? 'oe-r' : g.popKind === 'safe' ? 'oe-w' : 'oe-g'}>{g.pop}</span>
-          </div>
-        )}
+      <Score g={g} />
+      <div className="oe-duel">
+        <HandBadge n={last?.you || 0} who="you" />
+        <span className="vs">vs</span>
+        <HandBadge n={last?.cpu || 0} who="cpu" />
       </div>
-      <div className="oe-names">
-        <span className="oe-strip"><span className={youBat ? 'oe-g' : 'oe-n'}>You {youBat ? 'bat' : 'bowl'}</span><span className="oe-w">{last ? last.you : '–'}</span></span>
-        <span className="oe-strip"><span className={youBat ? 'oe-n' : 'oe-g'}>CPU {youBat ? 'bowls' : 'bats'}</span><span className="oe-w">{last ? last.cpu : '–'}</span></span>
-      </div>
-      <div className={`oe-res ${good}`}>
-        {last && g.plain ? g.plain : g.phase === 'live' ? 'Pick your number now!' : ' '}
+      <div key={last ? g.key : 'wait'} className={`oe-res ${tone} ${last ? 'pop' : 'wait'}`}>
+        {last && g.plain ? g.plain : g.phase === 'live' ? hint : '\u00a0'}
       </div>
 
       {g.phase === 'review' ? (
-        <>
-          <p className="oe-hint" style={{ textAlign: 'center', color: '#fff' }}>You have one review: a 50/50 chance to stay in.</p>
-          <div className="oe-row">
-            <button className="oe-btn oe-g" style={{ padding: '14px 0' }} onClick={() => setG(review(g, true))}>Review it</button>
-            <button className="oe-btn oe-r" style={{ padding: '14px 0' }} onClick={() => setG(review(g, false))}>Accept out</button>
-          </div>
-        </>
+        <div className="oe-row">
+          <button className="oe-btn oe-g" style={{ padding: '14px 0' }} onClick={() => setG(review(g, true))}>Review it (50/50)</button>
+          <button className="oe-btn oe-w" style={{ padding: '14px 0' }} onClick={() => setG(review(g, false))}>Accept out</button>
+        </div>
       ) : (
         <>
-          <div className="oe-nums">
-            {NUMS.map((n) => (
-              <button key={n} className={`oe-btn ${last && last.you === n ? 'oe-g' : 'oe-w'}`} disabled={g.phase !== 'live'}
-                onPointerDown={(e) => { e.preventDefault(); act(n); }}
-                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(n); } }}>{n}</button>
-            ))}
-          </div>
           <div className="oe-clock"><i key={g.key} className={g.phase === 'live' ? 'run' : 'idle'} /></div>
-          <p className="oe-hint" style={{ color: '#e4f0df', margin: '5px 0 0' }}>{youBat ? HOW_BAT : HOW_BOWL}</p>
+          <div className="oe-nums">
+            {NUMS.map((n) => <NumBtn key={n} n={n} on={!!last && last.you === n} disabled={g.phase !== 'live'} act={act} />)}
+          </div>
         </>
       )}
 
-      <div className="oe-twists">
-        {youBat && !I.ppUsed && g.phase !== 'review' && (
-          <button className="oe-btn oe-r" onClick={() => setG(powerplay(g))}>Powerplay: double runs</button>
-        )}
-        {I.ppLeft > 0 && <span className="oe-tag oe-r">Double runs · {ballsWord(I.ppLeft)} left</span>}
-        {I.freeNext && <span className="oe-tag oe-g blink">Free hit: can&apos;t be out</span>}
-        {youBat && <span className="oe-tag oe-n">Reviews left: {I.reviewUsed ? 0 : 1}</span>}
-      </div>
-
-      <div className="oe-card">
-        <div className="hd oe-n"><span>Scoreboard · {f.name}</span><span style={{ color: 'var(--tv-gold)' }}>{g.cur === 1 ? `Target ${target(g)}` : 'First innings'}</span></div>
-        <Teams g={g} />
-        <div className="oe-over oe-n">
-          <span>This over</span>
-          {thisOver(I).map((b, i) => b
-            ? <span key={i} className={`oe-chip ${b.out ? 'oe-r' : b.free || b.pp ? 'oe-g' : 'oe-w'}`}>{b.out ? 'W' : b.runs}</span>
-            : <span key={i} className="oe-chip dim">·</span>)}
+      {(showPP || I.ppLeft > 0 || I.freeNext) && (
+        <div className="oe-twists">
+          {showPP && <button className="oe-btn oe-w" onClick={() => setG(powerplay(g))}>Powerplay: double runs for 6 balls</button>}
+          {I.ppLeft > 0 && <span className="oe-tag oe-g">Double runs · {ballsWord(I.ppLeft)} left</span>}
+          {I.freeNext && <span className="oe-tag oe-g blink">Free hit: you can&apos;t be out</span>}
         </div>
-      </div>
+      )}
     </>
   );
 }
@@ -201,7 +200,7 @@ export function Break({ g, setG }: VP) {
           {youChase ? `You need ${tgt} to win.` : `CPU needs ${tgt} to win. Stop them!`}
         </p>
         <p className="oe-hint">{f.balls ? `${ballsWord(f.balls)}, ` : 'No ball limit, '}{f.wkts} wicket{f.wkts > 1 ? 's' : ''}. {youChase ? HOW_BAT : HOW_BOWL}</p>
-        <Teams g={g} />
+        <Score g={g} />
         <button className="oe-btn oe-g" style={{ width: '100%', fontSize: 24, padding: '16px 0', marginTop: 12 }}
           onClick={() => setG({ ...g, phase: 'live', key: g.key + 1 })}>{youChase ? 'Start the chase' : 'Start bowling'}</button>
       </div>
