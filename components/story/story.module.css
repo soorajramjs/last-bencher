@@ -1,0 +1,36 @@
+/* Chapter 1 comic page: panel pop-in, sound-effect stamps, the climb strip */
+.wrap { max-width: 480px; margin: 0 auto; padding: 8px 0 22px; background: #fffdf6; min-height: 100dvh; }
+.head { display: flex; align-items: baseline; justify-content: space-between; padding: 0 12px 2px; }
+.title { font-family: var(--font-head); font-size: 24px; line-height: 1; color: var(--ink); }
+.title em { font-style: normal; color: var(--red); }
+.back { font-family: var(--font-hand); font-size: 14px; color: var(--ink2); }
+.svg { display: block; width: 100%; height: auto; }
+
+.panel { opacity: 0; animation: pop .46s cubic-bezier(.2, .9, .3, 1.25) forwards; transform-box: fill-box; transform-origin: 50% 50%; }
+.sfx { opacity: 0; animation: stamp .38s ease-out forwards; transform-box: fill-box; transform-origin: 50% 50%; }
+@keyframes pop { from { opacity: 0; transform: scale(.9) rotate(-1.2deg); } to { opacity: 1; transform: none; } }
+@keyframes stamp { 0% { opacity: 0; transform: scale(1.9); } 70% { opacity: 1; transform: scale(.94); } 100% { opacity: 1; transform: scale(1); } }
+
+.climb { position: relative; margin: 0 8px; padding: 16px 14px 12px; color: var(--ink); }
+.climb > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 0; }
+.climb > *:not(svg) { position: relative; z-index: 1; }
+.climbHead { font-family: var(--font-head); font-size: 22px; line-height: 1; display: flex; align-items: baseline; gap: 8px; }
+.climbHead small { font-family: var(--font-scrawl); font-size: 17px; color: var(--red); font-weight: 700; }
+.next { font-family: var(--font-hand); font-size: 15px; line-height: 1.3; margin: 6px 0 4px; }
+.next b { font-weight: 700; }
+.bar { height: 12px; border: 2px solid var(--ink); border-radius: 8px 4px 9px 5px; background: #fff; overflow: hidden; }
+.bar i { display: block; height: 100%; background: repeating-linear-gradient(-45deg, var(--hy) 0 6px, #ffe24a 6px 10px); border-right: 2px solid var(--ink); transition: width .6s; }
+.barRow { display: flex; align-items: center; gap: 8px; font-family: var(--font-scrawl); font-weight: 700; font-size: 16px; }
+.barRow .bar { flex: 1; }
+.rows { margin-top: 8px; display: grid; gap: 4px; }
+.r { display: flex; gap: 8px; align-items: baseline; font-family: var(--font-hand); font-size: 14px; line-height: 1.25; }
+.tag { flex: none; width: 102px; white-space: nowrap; font-family: var(--font-head); font-size: 15px; padding: 0 5px; border-radius: 5px 2px 7px 3px; text-align: center; }
+.r span:last-child { flex: 1; }
+.go { color: var(--red); font-family: var(--font-head); }
+
+.cta { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 12px; }
+.again { background: none; border: 0; padding: 4px; font-family: var(--font-hand); font-size: 15px; color: var(--ink2); text-decoration: underline; text-decoration-style: wavy; text-decoration-color: var(--red); text-underline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .panel, .sfx { animation: none; opacity: 1; }
+}

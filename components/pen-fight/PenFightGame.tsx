@@ -2,18 +2,24 @@
 import { useEffect, useRef, useState } from 'react';
 import LB from '@/lib/physics';
 import { twistSetup } from './twists';
-import { drawFloor, drawDesk, drawZones, drawBody, drawAim, drawGhost, View } from './draw';
+import { drawFloor, drawDesk, drawZones, drawBody, drawAim, drawGhost, drawBits, spawnBits, View, Bit } from './draw';
+import { useSave, updateSave } from '@/lib/save';
+import MaamEye from '@/components/MaamEye';
 
 const P: any = LB;
 export type MatchResult = { won: boolean; score: [number, number]; flicks: number; heatVoids: number };
 type Props = {
   me: any; them: any; meName: string; themName: string; twist: string; cpu: 'easy' | 'medium' | 'hard' | 'topper';
   bestOf?: number; onEnd: (r: MatchResult) => void;
+  cpuPower?: number;   // <1 makes the computer flick softer (first-run Chintu)
+  W?: number; H?: number;
 };
 
-const W = 60, H = 120, MAX_DRAG = 9;
+const MAX_DRAG = 9;
 
-export default function PenFightGame({ me, them, meName, themName, twist, cpu, bestOf = 3, onEnd }: Props) {
+export default function PenFightGame({ me, them, meName, themName, twist, cpu, bestOf = 3, onEnd, cpuPower = 1, W = 60, H = 120 }: Props) {
+  const save = useSave();
+  const assistRef = useRef(save.settings.assist); assistRef.current = save.settings.assist;
   const cvRef = useRef<HTMLCanvasElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const [hud, setHud] = useState({ score: [0, 0] as [number, number], round: 1, heat: 0, msg: '', turn: 'A', flicks: 0 });
@@ -22,6 +28,7 @@ export default function PenFightGame({ me, them, meName, themName, twist, cpu, b
   useEffect(() => {
     const cv = cvRef.current!, ctx = cv.getContext('2d')!;
     let CW = 360, CH = 600, dpr = 1, raf = 0, alive = true;
+    const bits: Bit[] = [];
     const g: any = { world: null, turn: 'A', score: [0, 0], round: 1, flicks: 0, totalFlicks: 0, heat: 0, phase: 'aim', drag: null, ghost: null, cpuAim: null, banner: null, t: 0, voids: 0, label: '' };
     const cam = { x: 30, y: 60, z: 6 }, camT = { x: 30, y: 60, z: 6 };
     let userZoom = 1;
@@ -135,7 +142,7 @@ export default function PenFightGame({ me, them, meName, themName, twist, cpu, b
           const k = Math.min(1, (performance.now() - t0) / 600);
           g.cpuAim.power = plan.power * k; g.cpuAim.fx = plan.px - dx * d * k; g.cpuAim.fy = plan.py - dy * d * k;
           if (k < 1) requestAnimationFrame(pull);
-          else { g.cpuAim = null; doFlick('B', plan.px, plan.py, dx, dy, plan.power); push(`${themName} flicked.`); }
+          else { g.cpuAim = null; doFlick('B', plan.px, plan.py, dx, dy, plan.power * cpuPower); push(`${themName} flicked.`); }
         };
         pull();
       }, 300);
@@ -186,14 +193,18 @@ export default function PenFightGame({ me, them, meName, themName, twist, cpu, b
       if (g.cpuAim) drawAim(v, g.cpuAim, '#1d3a9a');
       if (g.drag) { drawAim(v, g.drag, '#d23a2f'); if (g.ghost) drawGhost(v, g.ghost, 'A');
         ctx.fillStyle = '#1d3a9a'; ctx.font = `${16 * dpr}px Kalam, cursive`; ctx.fillText(Math.round(g.drag.power * 100) + '%', X(g.drag.fx) + S(2), Y(g.drag.fy)); }
-      drawOffscreen(); drawBanner();
+      drawBits(v, bits, 1 / 60); drawOffscreen(); drawBanner();
     }
 
     let acc = 0, last = performance.now();
     const loop = (now: number) => {
       if (!alive) return;
       const dt = Math.min(0.05, (now - last) / 1000); last = now; g.t += dt;
-      if (g.phase === 'moving') { acc += dt; while (acc >= P.DT) { P.step(g.world); acc -= P.DT; } if (!P.moving(g.world)) finishTurn(); }
+      if (g.phase === 'moving') {
+        acc += dt; while (acc >= P.DT) { P.step(g.world); acc -= P.DT; }
+        if (g.world.events.length) { g.world.events.forEach((ev: any) => { if (ev.type === 'hit' && ev.j > 120 && ev.x !== undefined) spawnBits(bits, ev.x, ev.y, Math.min(14, 4 + Math.round(ev.j / 60))); }); g.world.events.length = 0; }
+        if (!P.moving(g.world)) finishTurn();
+      }
       g.world.bodies.forEach((b: any) => { if (b.fall) b.fall = Math.min(1, b.fall + dt * 2.5); });
       if (g.banner) g.banner.t -= dt;
       updateCamera(dt);
@@ -216,7 +227,7 @@ export default function PenFightGame({ me, them, meName, themName, twist, cpu, b
       const vx = g.drag.px - p.x, vy = g.drag.py - p.y, d = Math.hypot(vx, vy);
       if (d < 0.3) { g.drag.power = 0; g.ghost = null; return; }
       g.drag.dx = vx / d; g.drag.dy = vy / d; g.drag.power = Math.min(1, d / MAX_DRAG);
-      const now = performance.now(); if (now - lastPredict > 40) { g.ghost = predict(g.drag); lastPredict = now; }
+      const now = performance.now(); if (!assistRef.current) g.ghost = null; else if (now - lastPredict > 40) { g.ghost = predict(g.drag); lastPredict = now; }
     };
     const up = () => { if (!g.drag) return; const d = g.drag; g.drag = null; g.ghost = null; if (d.power >= 0.03) doFlick('A', d.px, d.py, d.dx, d.dy, d.power); };
     const cancel = () => { g.drag = null; g.ghost = null; };
@@ -243,8 +254,10 @@ export default function PenFightGame({ me, them, meName, themName, twist, cpu, b
         <div style={{ lineHeight: 1, textAlign: 'right' }}><b className="h" style={{ fontSize: 18 }}>{themName}</b><br />{them.name}</div>
       </div>
       <div className="row" style={{ padding: '0 12px 6px', fontSize: 13, gap: 8 }}>
-        <span>Ma&apos;am</span><div className="heatbar"><i style={{ width: `${hud.heat}%` }} /></div>
+        <MaamEye heat={hud.heat} label={false} size={30} /><div className="heatbar"><i style={{ width: `${hud.heat}%` }} /></div>
         <span>Flicks {hud.flicks}</span>
+        <button className="btn" title="Shows where the pens will go after your flick" style={{ fontSize: 13, padding: '0 8px', background: save.settings.assist ? 'var(--hg)' : '#fff' }}
+          onClick={() => updateSave((d) => { d.settings.assist = !d.settings.assist; })}>Assist {save.settings.assist ? 'on' : 'off'}</button>
         <button className="btn" style={{ fontSize: 14, padding: '0 8px' }} onClick={() => (window as any).__lbZoom?.(1.15)}>+</button>
         <button className="btn" style={{ fontSize: 14, padding: '0 8px' }} onClick={() => (window as any).__lbZoom?.(1 / 1.15)}>−</button>
       </div>

@@ -31,7 +31,7 @@ export default function Shell({ children, back, title, tabs = true, paper = true
       <div className={`page ${wide ? 'wide' : ''}`}>{children}</div>
       {tabs && (
         <nav className="tabs">
-          <Link href="/" className={path === '/' ? 'on' : ''}>Index</Link>
+          <Link href="/" className={path === '/' ? 'on' : ''}>Home</Link>
           <Link href="/blacklist" className={path?.startsWith('/blacklist') ? 'on' : ''}>Black-<br />list</Link>
           <Link href="/pencil-box" className={path?.startsWith('/pencil-box') ? 'on' : ''}>Pencil<br />box</Link>
           <Link href="/shops" className={path?.startsWith('/shops') ? 'on' : ''}>Shops</Link>

@@ -15,7 +15,9 @@ export type Save = {
   beaten: number[];       // Blacklist levels beaten (1–30)
   stars: Record<number, number>;
   places: string[];       // shops travelled to / unlocked
-  bossDraws: Record<number, boolean>; // pink slip already won for this boss level
+  bossDraws: Record<number, boolean>; // pink slip already won for this level
+  onboarded: boolean;     // finished the first run (pick pen → Chintu → chit → comic)
+  settings: { assist: boolean };
   records: {
     oddEven: { best: number; matches: number; wins: number };
     xo: { w: number; d: number; l: number };
@@ -36,6 +38,8 @@ export const freshSave = (): Save => ({
   stars: {},
   places: ['gate'],
   bossDraws: {},
+  onboarded: false,
+  settings: { assist: true },
   records: { oddEven: { best: 0, matches: 0, wins: 0 }, xo: { w: 0, d: 0, l: 0 }, toss: { best: 0, detentions: 0 } },
 });
 
@@ -88,3 +92,16 @@ export const addParts = (p: Partial<Parts>) => updateSave((s) => {
 });
 export const givePen = (id: string) => updateSave((s) => { if (!s.owned[id]) s.owned[id] = blankTune(); });
 export const resetSave = () => { cache = freshSave(); try { window.localStorage.removeItem(KEY); } catch {} subs.forEach((f) => f()); };
+
+// Reputation: the character arc. Grows with Blacklist wins.
+export const REPUTATION = [
+  { at: 0, title: 'New Kid', gossip: 'Heard about the new kid in 6B?' },
+  { at: 3, title: 'Bench Champ', gossip: "6B's last bench hasn't lost all week." },
+  { at: 7, title: 'Class Legend', gossip: 'Even the Monitor talks about the last bencher now.' },
+  { at: 13, title: 'Senior Slayer', gossip: 'Class 9 is nervous. Nobody says it out loud.' },
+  { at: 22, title: 'School Legend', gossip: 'The Principal has heard your name. Twice.' },
+];
+export function reputation(beaten: number) {
+  let i = 0; REPUTATION.forEach((r, k) => { if (beaten >= r.at) i = k; });
+  return { ...REPUTATION[i], idx: i, next: REPUTATION[i + 1] || null };
+}

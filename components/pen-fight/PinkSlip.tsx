@@ -7,7 +7,7 @@ import { updateSave } from '@/lib/save';
 type Prize = { kind: 'pen' | 'money' | 'parts' | 'notoriety' | 'lucky'; label: string; apply: () => void };
 
 // NFS-style pink slip: 5 folded chits, one hides the boss's pen. The other four flip after your pick.
-export default function PinkSlip({ penId, lvl = 6, onDone }: { penId: string; lvl?: number; onDone: (gotPen: boolean) => void }) {
+export default function PinkSlip({ penId, lvl = 6, rig = false, onDone }: { penId: string; lvl?: number; rig?: boolean; onDone: (gotPen: boolean) => void }) {
   const cash = 30 + lvl * 8, noto = 40 + lvl * 6, parts = lvl >= 12 ? 2 : 1;
   const pen = PEN[penId];
   const prizes = useMemo<Prize[]>(() => {
@@ -22,7 +22,11 @@ export default function PinkSlip({ penId, lvl = 6, onDone }: { penId: string; lv
   }, [pen.name, penId, cash, noto, parts]);
   const [pick, setPick] = useState<number | null>(null);
 
-  const choose = (i: number) => { if (pick !== null) return; setPick(i); prizes[i].apply(); };
+  const choose = (i: number) => {
+    if (pick !== null) return;
+    if (rig) { const k = prizes.findIndex((x) => x.kind === 'pen'); if (k !== i) { const t = prizes[i]; prizes[i] = prizes[k]; prizes[k] = t; } } // first run: always lucky
+    setPick(i); prizes[i].apply();
+  };
   const got = pick !== null && prizes[pick].kind === 'pen';
 
   return (

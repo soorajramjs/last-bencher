@@ -10,6 +10,7 @@ import { useSave, updateSave, getSave } from '@/lib/save';
 import { PEN, tunedDef } from '@/lib/pens';
 import { level as getLevel } from '@/lib/levels';
 import type { MatchResult } from '@/components/pen-fight/PenFightGame';
+import ShareWin from '@/components/ShareWin';
 
 const PenFightGame = dynamic(() => import('@/components/pen-fight/PenFightGame'), { ssr: false });
 
@@ -28,6 +29,7 @@ function PenFight() {
   const themId = free ? (q.get('them') || 'natraj') : L!.pen;
   const twist = free ? (q.get('twist') || 'plain') : L!.twist;
   const cpu = (free ? (q.get('cpu') || 'medium') : L!.cpu) as any;
+  const target = Number(q.get('beat') || 0); // a friend's flick count to beat
 
   const [stage, setStage] = useState<'intro' | 'play' | 'result' | 'slip'>('intro');
   const [res, setRes] = useState<{ r: MatchResult; money: number; noto: number; stars: number; first: boolean } | null>(null);
@@ -37,7 +39,7 @@ function PenFight() {
   const myPen = PEN[myId] || PEN['use-and-throw'];
   const me = tunedDef(myPen, s.owned[myPen.id]);
   const them = tunedDef(PEN[themId]);
-  const themName = free ? 'Computer' : L!.name;
+  const themName = free ? (q.get('name') || 'Computer') : L!.name;
   const locked = !free && s.notoriety < L!.need && !s.beaten.includes(L!.n);
 
   const finish = (r: MatchResult) => {
@@ -80,12 +82,16 @@ function PenFight() {
         <div className={`h ${res.r.won ? '' : 'red'}`} style={{ fontSize: 40, lineHeight: 1, transform: 'rotate(-2deg)' }}>{res.r.won ? `${themName} crossed out!` : 'Lost this one.'}</div>
         <div style={{ fontSize: 18, marginTop: 6 }}>Final score <b>{res.r.score[0]} – {res.r.score[1]}</b> in {res.r.flicks} flicks{res.r.heatVoids ? ` · ${res.r.heatVoids} round(s) voided by Ma'am` : ''}</div>
         {res.r.won && L && <div className="red" style={{ fontSize: 28 }}>{'★'.repeat(res.stars)}{'☆'.repeat(3 - res.stars)}</div>}
+        {target > 0 && <div className="hbox h" style={{ padding: '6px 12px', marginTop: 8, fontSize: 20, background: res.r.won && res.r.flicks < target ? 'var(--hg)' : '#fff' }}>
+          {res.r.won && res.r.flicks < target ? `You beat your friend's ${target} flicks!` : res.r.won ? `Your friend did it in ${target}. So close: try again.` : `Your friend did it in ${target} flicks. Try again.`}</div>}
         <div className="chit yellow" style={{ marginTop: 12 }}>
           <span className="tape" />
           <div>+₹{res.money} pocket money{res.noto ? ` · +★${res.noto} notoriety` : ''}</div>
           {!res.r.won && <div className="small">Tip: tune your pen with parts from Paper Toss, or buy a heavier one with Odd or Even money.</div>}
           {res.r.won && L && !res.first && <div className="small">Rematch rewards are smaller. The next name is waiting.</div>}
         </div>
+        {res.r.won && <ShareWin rival={themName} flicks={res.r.flicks} myPen={myPen.name}
+          challenge={`/pen-fight?me=${myPen.id}&them=${themId}&twist=${twist}&cpu=${cpu}&name=${encodeURIComponent(themName)}&beat=${res.r.flicks}`} />}
         <div className="row" style={{ marginTop: 16, flexWrap: 'wrap' }}>
           <button className="btn solid" onClick={() => { setKey((k) => k + 1); setStage('play'); }}>Play again</button>
           <button className="btn" onClick={() => router.push(free ? '/free-play' : '/blacklist')}>{free ? 'Change pens' : 'Back to the Blacklist'}</button>
@@ -104,7 +110,8 @@ function PenFight() {
   })();
   return (
     <Shell back={free ? '/free-play' : '/blacklist'} title={free ? 'Free play' : 'Blacklist'}>
-      <div className="h" style={{ fontSize: 30, lineHeight: 1 }}>{free ? 'Free play' : `#${31 - L!.n} ${L!.name}`}</div>
+      {target > 0 && <div className="chit yellow" style={{ marginBottom: 10, transform: 'rotate(-1deg)' }}><span className="tape" /><b>A friend challenged you!</b> They knocked {themName}&apos;s pen off in <b>{target}</b> flicks with the {myPen.name}. Same desk, same pens. Do it in fewer.</div>}
+      <div className="h" style={{ fontSize: 30, lineHeight: 1 }}>{target > 0 ? 'Challenge' : free ? 'Free play' : `#${31 - L!.n} ${L!.name}`}</div>
       {!free && <div className="small pencil">Class {L!.cls} · {L!.style}{L!.boss ? ' · BOSS' : ''}{s.owned[L!.pen] ? '' : ` · win → 5-chit draw for their ${PEN[L!.pen].name}`}</div>}
       {!free && <div className="chit yellow small" style={{ marginTop: 8, display: 'inline-block', transform: 'rotate(-2deg)' }}>“{L!.taunt}”</div>}
       <div className="row" style={{ marginTop: 14, alignItems: 'flex-start', gap: 10 }}>

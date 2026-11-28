@@ -24,7 +24,8 @@ export default function Blacklist() {
             <div className="small" style={{ marginTop: 6 }}>Needs <b>★{nx.need}</b> notoriety · you have <b className={s.notoriety >= nx.need ? '' : 'red'}>★{s.notoriety}</b></div>
             {s.notoriety >= nx.need
               ? <Link className="btn solid" style={{ marginTop: 8 }} href={`/pen-fight?level=${nx.n}`}>Challenge</Link>
-              : <div className="small red" style={{ marginTop: 6 }}>Earn ★ in X · O (and Odd or Even wins) to unlock.</div>}
+              : <div className="small" style={{ marginTop: 6, lineHeight: 1.3 }}><b className="red">Need ★{nx.need - s.notoriety} more.</b> X · O: Hard draw +★40, Medium win +★25 · Odd or Even win +★10 · rematch a beaten name +★10.
+                  <div className="row" style={{ marginTop: 6 }}><Link className="btn yellow" style={{ fontSize: 16, padding: '2px 10px' }} href="/xo">Play X · O</Link><Link className="btn" style={{ fontSize: 16, padding: '2px 10px' }} href="/odd-or-even">Odd or Even</Link></div></div>}
           </div>
         </div>
       )}

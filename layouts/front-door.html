@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Last Bencher · Front Door Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Gochi+Hand&family=Caveat:wght@700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1d3a9a;--red:#d23a2f;--paper:#fcf9f0;--line:#bfd1ec;--hy:#fff04d;--hp:#ff8cc3;--hg:#9df27a;--ho:#ffbe5c}
+  *{box-sizing:border-box}
+  body{margin:0;background:#d9d2c0;font-family:Kalam,cursive;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:18px 10px 40px}
+  .note{max-width:420px;font-size:15px;line-height:1.3;margin-bottom:12px;text-align:center}
+  .note a{color:var(--red)}
+  .phone{width:390px;height:844px;max-width:100%;border-radius:46px;overflow:hidden;position:relative;box-shadow:0 0 0 10px #1b1b1b,0 24px 50px rgba(0,0,0,.3);background:#e9dfc6}
+  canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+  .layer{position:absolute;inset:0;display:none}
+  .layer.on{display:block}
+  #match,#home{pointer-events:none}
+  #home .drawer,#home .top{pointer-events:auto}
+  .h{font-family:"Gochi Hand",cursive}
+  .scrawl{font-family:Caveat,cursive;font-weight:700}
+  .hl{background:linear-gradient(100deg,transparent 2%,var(--hy) 4%,var(--hy) 95%,transparent 98%);padding:0 6px;border-radius:5px 2px 7px 3px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font-family:"Gochi Hand",cursive;font-size:22px;padding:8px 20px;background:#fff;border:2.4px solid var(--ink);border-radius:255px 16px 225px 14px/14px 225px 16px 255px;color:var(--ink);cursor:pointer}
+  .btn.solid{background:var(--ink);color:#fff}
+  .btn.yellow{background:var(--hy)}
+  .chit{background:#fff69a;box-shadow:1px 3px 8px rgba(0,0,0,.18);padding:10px 14px;position:relative}
+  .tape{position:absolute;width:62px;height:20px;background:rgba(247,236,186,.85);top:-10px;left:40%;transform:rotate(-4deg)}
+  @keyframes pop{from{transform:scale(.6) rotate(-6deg);opacity:0}to{transform:scale(1) rotate(-2deg);opacity:1}}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  @keyframes swipe{from{background-size:0% 100%}to{background-size:100% 100%}}
+  .swipe{background:linear-gradient(var(--hy),var(--hy)) no-repeat left/0% 100%;animation:swipe .7s .3s ease-out forwards;padding:0 6px}
+
+  /* attract screen */
+  #attract .top{position:absolute;left:0;right:0;top:0;padding:52px 22px 18px;background:linear-gradient(#fcf9f0 70%,rgba(252,249,240,0))}
+  #attract .logo{font-size:50px;line-height:.88}
+  #attract .tag{font-size:21px;margin-top:6px;line-height:1.15}
+  #attract .bottom{position:absolute;left:0;right:0;bottom:0;padding:22px 22px 34px;text-align:center;background:linear-gradient(rgba(252,249,240,0),#fcf9f0 40%)}
+  #attract .tap{font-size:28px;animation:bob 1.6s ease-in-out infinite}
+  .eye{position:absolute;right:22px;top:58px;width:58px;text-align:center;font-size:12px;line-height:1.1}
+  .eye svg{display:block;margin:0 auto}
+
+  /* pick pen */
+  #pick{background:repeating-linear-gradient(180deg,transparent 0 29px,var(--line) 29px 30px),var(--paper);padding:56px 20px 20px}
+  .pens{display:flex;flex-direction:column;gap:11px;margin-top:12px}
+  .pc{display:flex;gap:12px;align-items:center;background:#fff;border:2.4px solid var(--ink);border-radius:14px 9px 16px 10px;padding:10px 12px;cursor:pointer;box-shadow:2px 4px 0 rgba(29,58,154,.15);transition:transform .15s}
+  .pc:active,.pc:hover{transform:rotate(-1deg) scale(1.02)}
+  .pc b{font-family:"Gochi Hand";font-size:22px;display:block;line-height:1}
+  .pc small{font-size:14px;line-height:1.2;display:block}
+
+  /* match HUD */
+  #match .hud{position:absolute;left:0;right:0;top:0;padding:50px 16px 8px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+  #match .msg{position:absolute;left:16px;right:16px;bottom:30px;text-align:center;font-size:18px;pointer-events:none}
+  .ghost{position:absolute;width:46px;height:46px;pointer-events:none;display:none}
+  .assist{position:absolute;right:16px;bottom:64px;pointer-events:auto;font-family:"Gochi Hand";font-size:15px;padding:2px 10px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer}
+  .assist.on{background:var(--hg)}
+
+  /* chit draw */
+  #draw{background:repeating-linear-gradient(180deg,transparent 0 29px,var(--line) 29px 30px),var(--paper);padding:60px 18px 20px;text-align:center}
+  .chits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+  .ch{height:112px;border:2.4px solid var(--ink);border-radius:6px;background:#fff;cursor:pointer;position:relative;transition:transform .3s,background .3s}
+  .ch svg{position:absolute;inset:0;width:100%;height:100%}
+  .ch.open{cursor:default}
+  .ch.mine{background:#fff69a;transform:scale(1.08) rotate(-3deg)!important}
+
+  /* comic */
+  #story{background:repeating-linear-gradient(180deg,transparent 0 29px,var(--line) 29px 30px),var(--paper);overflow-y:auto;padding:50px 14px 24px}
+  .panel{border:3px solid var(--ink);border-radius:6px 10px 4px 8px;background:#fff;position:relative;padding:10px;margin-bottom:12px;opacity:0;transform:translateY(14px) rotate(-.5deg);transition:all .45s}
+  .panel.in{opacity:1;transform:none}
+  .cap{display:inline-block;background:var(--hy);border:2px solid var(--ink);font-family:"Gochi Hand";font-size:15px;padding:1px 8px;margin-bottom:6px}
+  .bub{position:relative;display:inline-block;background:#fff;border:2.4px solid var(--ink);border-radius:18px;padding:6px 12px;font-size:15px;line-height:1.2;max-width:68%}
+  .bub::after{content:'';position:absolute;bottom:-10px;left:22px;border:8px solid transparent;border-top-color:var(--ink)}
+  .row2{display:flex;gap:10px;align-items:flex-end}
+  .sfx{font-family:"Permanent Marker";color:var(--red);font-size:26px;transform:rotate(-8deg);display:inline-block}
+  .ladder{display:flex;flex-direction:column-reverse;gap:4px;font-size:14px}
+  .ladder div{border-left:3px solid var(--ink);padding-left:8px}
+
+  /* share modal */
+  .modal{position:absolute;inset:0;background:rgba(20,25,60,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+  .modal.on{display:flex}
+  .card{background:#fff;padding:18px;width:100%;clip-path:polygon(0 3%,6% 0,20% 3%,36% 0,52% 3%,70% 0,86% 3%,100% 0,100% 97%,90% 100%,72% 97%,55% 100%,38% 97%,20% 100%,4% 97%,0 100%);text-align:center}
+
+  /* home with drawer */
+  #home .top{position:absolute;left:0;right:0;top:0;padding:50px 18px 10px;display:flex;justify-content:space-between;align-items:flex-start;background:linear-gradient(#fcf9f0 70%,rgba(252,249,240,0))}
+  .chips{display:flex;gap:6px}
+  .chipv{font-family:"Gochi Hand";font-size:15px;padding:0 8px;border:2px solid var(--ink);border-radius:10px;background:#fff8d0}
+  .drawer{position:absolute;left:0;right:0;bottom:0;height:640px;transform:translateY(470px);transition:transform .45s cubic-bezier(.2,.8,.2,1);background:repeating-linear-gradient(180deg,transparent 0 29px,var(--line) 29px 30px),var(--paper);border-top:3px solid var(--ink);border-radius:22px 22px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.18);padding:10px 18px 20px}
+  .drawer.up{transform:translateY(0)}
+  .grab{width:56px;height:6px;border-radius:3px;background:var(--ink);opacity:.4;margin:0 auto 8px;cursor:pointer}
+  .next{display:flex;gap:10px;align-items:center}
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .tile{border:2.4px solid var(--ink);border-radius:255px 16px 225px 14px/14px 225px 16px 255px;background:#fff;padding:12px 10px;cursor:pointer}
+  .tile b{font-family:"Gochi Hand";font-size:21px;display:block;line-height:1}
+  .tile small{font-size:13px;line-height:1.2;display:block;margin-top:3px}
+  .restart{position:absolute;left:12px;top:14px;font-size:12px;z-index:30;background:rgba(255,255,255,.8);border:1.5px solid var(--ink);border-radius:8px;padding:0 6px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="note">Prototype of the new front door. It's clickable, and the desk runs the real game physics.
+  Steps: live desk → pick your school pen → beat Chintu → open a chit → share → home with the notebook drawer.
+  <a href="index.html">← all layouts</a></div>
+
+<div class="phone" id="phone">
+  <canvas id="cv"></canvas>
+  <span class="restart" id="restart">↺ restart prototype</span>
+
+  <!-- 1. LIVE DESK (attract mode) -->
+  <div class="layer on" id="attract">
+    <div class="top">
+      <div class="h logo">Last<br><span style="color:var(--red)">Bencher</span></div>
+      <div class="tag"><span class="swipe">Your desk. Your pen.</span><br>Ma'am isn't looking.</div>
+      <div class="eye">
+        <svg width="46" height="30" viewBox="0 0 46 30"><path d="M2 15 Q23 -6 44 15 Q23 36 2 15Z" fill="#fff" stroke="#1d3a9a" stroke-width="2.4"/><circle id="pupil" cx="23" cy="15" r="7" fill="#d23a2f"/><circle cx="23" cy="15" r="3" fill="#1d3a9a"/><rect id="lid" x="0" y="0" width="46" height="0" fill="#fcf9f0"/></svg>
+        Ma'am is<br><b id="maam">writing…</b>
+      </div>
+    </div>
+    <div class="bottom">
+      <div class="h tap">Tap anywhere to play</div>
+      <div style="font-size:14px;margin-top:4px">No login. No download. Just flick.</div>
+      <div class="scrawl" style="font-size:18px;margin-top:6px">By Sooraj Ram</div>
+    </div>
+  </div>
+
+  <!-- 2. PICK YOUR SCHOOL PEN -->
+  <div class="layer" id="pick">
+    <div class="h" style="font-size:32px;line-height:1">Which pen was always<br>in your pencil box?</div>
+    <div style="font-size:15px;margin-top:6px">Pick the one you remember. It's your first fighter.</div>
+    <div class="pens" id="pens"></div>
+    <div style="font-size:13px;margin-top:14px;opacity:.75">You can collect all 66 later: shops, pink slips, the Diwali pen fair.</div>
+  </div>
+
+  <!-- 3. FIRST MATCH vs CHINTU -->
+  <div class="layer" id="match">
+    <div class="hud">
+      <div style="line-height:1"><b class="h" style="font-size:20px">You</b><br><span id="myname"></span></div>
+      <div class="chit" style="padding:2px 10px;transform:rotate(-2deg)"><span class="h" style="font-size:16px">vs Chintu · first pen off</span></div>
+      <div style="line-height:1;text-align:right"><b class="h" style="font-size:20px">Chintu</b><br>Use-and-Throw</div>
+    </div>
+    <svg class="ghost" id="ghost" viewBox="0 0 46 46"><circle cx="23" cy="23" r="18" fill="rgba(255,240,77,.75)" stroke="#1d3a9a" stroke-width="2.4"/><path d="M17 26 L23 14 L29 26" fill="none" stroke="#1d3a9a" stroke-width="2.4"/></svg>
+    <div class="msg h" id="mmsg"></div>
+    <button id="assist" class="assist on" title="Shows where the pens will go after your flick">Assist: ON</button>
+  </div>
+
+  <!-- 4. CHIT DRAW -->
+  <div class="layer" id="draw">
+    <div class="h" style="font-size:36px;line-height:1;color:var(--red);animation:pop .4s ease-out forwards">Chintu's pen is off!</div>
+    <div style="font-size:17px;margin-top:6px">You won in <b id="nflicks">3</b> flicks. Pick a chit. One of them is <span class="hl">his Pinpoint</span>.</div>
+    <div class="chits" id="chits"></div>
+    <div id="after" style="display:none;margin-top:22px">
+      <div class="chit" style="display:inline-block;transform:rotate(-1deg)" id="prize"></div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap">
+        <button class="btn yellow" id="shareBtn">Share this win</button>
+        <button class="btn solid" id="toHome">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4b. COMIC: chapter 1 of your story -->
+  <div class="layer" id="story"><div id="comic"></div></div>
+
+  <!-- 5. HOME: live desk + notebook drawer -->
+  <div class="layer" id="home">
+    <div class="top">
+      <div class="h" style="font-size:30px;line-height:.9">Last<br><span style="color:var(--red)">Bencher</span></div>
+      <div class="chips"><span class="chipv">₹150</span><span class="chipv" style="background:#ffe0ef">★20</span><span class="chipv" style="background:#e4fbd9">⚙0</span></div>
+    </div>
+    <div class="drawer" id="drawer">
+      <div class="grab" id="grab"></div>
+      <div class="next">
+        <div class="h" style="font-size:22px;line-height:1.05;flex:1">Next on the Blacklist:<br><span class="hl">#28 The Twins</span></div>
+        <button class="btn solid" style="font-size:18px;padding:6px 14px">Fight</button>
+      </div>
+      <div style="font-size:14px;margin-top:4px">“Our pencil never rolls off. Try.” · needs ★90. Earn it in X·O.</div>
+      <div class="chit" style="margin-top:10px;transform:rotate(-.8deg);font-size:14px"><b>Your reputation:</b> New Kid → <span style="opacity:.5">Bench Champ → Class Legend → Senior Slayer → School Legend</span><br><i>“Heard about the new kid in 6B?”</i>, whispered in 6A</div>
+      <div class="h" style="font-size:16px;margin-top:12px;opacity:.7">Pull up for all the games ↑</div>
+      <div class="tiles">
+        <div class="tile"><b><span class="hl" style="background:linear-gradient(100deg,transparent 2%,var(--hg) 4%,var(--hg) 95%,transparent 98%)">Odd or Even</span></b><small>Hand cricket → ₹ to buy pens</small></div>
+        <div class="tile"><b><span class="hl" style="background:linear-gradient(100deg,transparent 2%,var(--hp) 4%,var(--hp) 95%,transparent 98%)">X · O</span></b><small>Beat the Topper → ★ unlocks rivals</small></div>
+        <div class="tile"><b><span class="hl" style="background:linear-gradient(100deg,transparent 2%,var(--ho) 4%,var(--ho) 95%,transparent 98%)">Paper Toss</span></b><small>Hit the sleeper → ⚙ tuning parts</small></div>
+        <div class="tile"><b><span class="hl">Pencil box</span></b><small>Your pens · Pen Hospital</small></div>
+        <div class="tile"><b><span class="hl">Pen Showcase</span></b><small>Window-shop all 66</small></div>
+        <div class="tile"><b><span class="hl">The Science</span></b><small>8 experiments, with references</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- share card -->
+  <div class="modal" id="modal">
+    <div class="card">
+      <div class="h" style="font-size:15px;opacity:.7">LAST BENCHER · RESULT CHIT</div>
+      <div class="h" style="font-size:30px;line-height:1.05;margin-top:6px">Knocked Chintu's pen off in <span id="sf" style="color:var(--red)">3</span> flicks.</div>
+      <div style="font-size:18px;margin-top:6px">My pen: <b id="spen"></b></div>
+      <div class="scrawl" style="font-size:24px;color:var(--red);margin-top:8px">Your turn →</div>
+      <div style="font-size:15px">lastbencher.vercel.app</div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:14px"><button class="btn solid" id="closeShare">Send on WhatsApp</button></div>
+      <div style="font-size:12px;opacity:.7;margin-top:6px">(prototype: opens the phone's share sheet in the real app)</div>
+    </div>
+  </div>
+</div>
+
+<script src="../sandbox/physics.js"></script>
+<script>
+(function(){
+const P = window.LBPhysics;
+const W = 50, H = 90;
+const PENS = {
+  '045':    { name:'045 Fine', memory:'Lost one every week. There was always another in the pencil box.', play:'The classic all-rounder', mass:6.5, length:14.3, radius:0.45, mu:0.30, barrel:'round', com:0.05, clip:'cap', e:0.55, look:{body:'#ffffff', cap:'#2f5fe0', capFrac:0.32, tip:'#c9ccd2'} },
+  'addgel': { name:'Add-Jel', memory:'The gel pen that made your handwriting look neat for one whole week.', play:'Grippy, stops near the edge', mass:7, length:14.5, radius:0.48, mu:0.4, barrel:'round', com:0.04, clip:'cap', e:0.5, look:{body:'#f2f2f2', cap:'#151515', capFrac:0.3, tip:'#c9ccd2', grip:'#555'} },
+  'beta':   { name:'Arrow Beta', memory:"Dad's pen. You borrowed it for the exam and never gave it back.", play:'Heavier: hard to push off', mass:8, length:14.3, radius:0.45, mu:0.3, barrel:'round', com:0.05, clip:'cap', e:0.55, look:{body:'#1d3a9a', cap:'#c0c0c0', capFrac:0.3, tip:'#9aa0a8'} },
+  'natraj': { name:'621 HB pencil', mass:4.5, length:17.5, radius:0.36, mu:0.35, barrel:'hex', com:0.02, clip:'none', e:0.5, look:{body:'#d8283a', cap:'#151515', capFrac:0.03, tip:'#f1cf9f', stripes:'#151515'} },
+  'gripper':{ name:'Grip King', memory:'The rubber grip you chewed through every single exam.', play:'Sticky grip: rarely slides off', mass:8, length:14.8, radius:0.5, mu:0.45, barrel:'round', com:0.02, clip:'cap', e:0.4, look:{body:'#2b4fb8', cap:'#1d2f7a', capFrac:0.3, tip:'#c9ccd2', grip:'#333'} },
+  'chintu': { name:'Use-and-Throw', mass:5.8, length:14.7, radius:0.42, mu:0.30, barrel:'hex', com:0.03, clip:'none', e:0.6, look:{body:'#e6f0ff', cap:'#2f5fe0', capFrac:0.22, tip:'#c9ccd2'} },
+  'pinpoint':{ name:'Pinpoint', mass:5, length:14.7, radius:0.42, mu:0.30, barrel:'round', com:0.03, clip:'none', e:0.6, look:{body:'#f4f4f4', cap:'#1d2f7a', capFrac:0.25, tip:'#c9ccd2'} }
+};
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d'), phone = $('phone');
+let dpr = 1, CW = 390, CH = 844, z = 7, ox = 0, oy = 0;
+let assist = true, ghostPath = null, lastPred = 0;
+let world = null, mode = 'attract', myPen = '045', turn = 'A', phase = 'aim', drag = null, flicks = 0, t = 0, ghostT = 0, cpuTimer = 0, tilt = 0;
+
+function fit(){
+  const r = phone.getBoundingClientRect(); dpr = window.devicePixelRatio || 1; CW = r.width; CH = r.height;
+  cv.width = Math.round(CW * dpr); cv.height = Math.round(CH * dpr);
+  z = Math.min(CW / (W + 6), (CH - 120) / (H + 6)); ox = (CW - W * z) / 2; oy = (CH - H * z) / 2 + 20;
+}
+const X = x => (ox + x * z) * dpr, Y = y => (oy + y * z) * dpr, S = v => v * z * dpr;
+const toW = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left - ox) / z, y: (e.clientY - r.top - oy) / z }; };
+
+function setup(a, b){
+  world = P.makeWorld({ W, H, fingerMax: 220, fingerMass: 12 });
+  world.bodies.push(P.makeBody(Object.assign({ id:'A' }, PENS[a]), W*0.42, H*0.72, -Math.PI/2 + 0.4));
+  world.bodies.push(P.makeBody(Object.assign({ id:'B' }, PENS[b]), W*0.56, H*0.3, Math.PI/2 + 0.35));
+  turn = 'A'; phase = 'aim'; flicks = 0; drag = null;
+}
+const body = id => world.bodies.find(b => b.id === id);
+
+// ---- drawing (notebook ink) ----
+function rr(x, y, w, h, r){ r = Math.max(0, Math.min(r, Math.abs(w)/2, Math.abs(h)/2)); ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function drawDesk(){
+  ctx.fillStyle = '#e9dfc6'; ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.strokeStyle = 'rgba(120,100,60,.16)'; ctx.lineWidth = dpr;
+  for (let x = -60; x < W + 60; x += 30){ ctx.beginPath(); ctx.moveTo(X(x),0); ctx.lineTo(X(x),cv.height); ctx.stroke(); }
+  for (let y = -60; y < H + 60; y += 30){ ctx.beginPath(); ctx.moveTo(0,Y(y)); ctx.lineTo(cv.width,Y(y)); ctx.stroke(); }
+  ctx.fillStyle = 'rgba(60,40,20,.2)'; ctx.fillRect(X(1), Y(1.8), S(W), S(H));
+  ctx.fillStyle = '#fff6e2'; ctx.fillRect(X(0), Y(0), S(W), S(H));
+  ctx.strokeStyle = 'rgba(29,58,154,.13)'; ctx.lineWidth = S(.12);
+  for (let y = 4; y < H; y += 7){ ctx.beginPath(); ctx.moveTo(X(0),Y(y)); for (let x = 0; x <= W; x += 5) ctx.lineTo(X(x), Y(y + Math.sin((x+y)*.21)*.8)); ctx.stroke(); }
+  ctx.strokeStyle = 'rgba(255,140,195,.45)'; ctx.lineWidth = S(1.4); ctx.strokeRect(X(.7),Y(.7),S(W-1.4),S(H-1.4));
+  ctx.strokeStyle = '#1d3a9a'; ctx.lineWidth = S(.3); ctx.strokeRect(X(0),Y(0),S(W),S(H));
+  ctx.save(); ctx.translate(X(W*.12), Y(H*.94)); ctx.rotate(-.1); ctx.fillStyle = 'rgba(29,58,154,.3)'; ctx.font = `${S(3)}px "Gochi Hand"`; ctx.fillText('R + S', 0, 0); ctx.restore();
+  ctx.save(); ctx.translate(X(W*.62), Y(H*.08)); ctx.rotate(.06); ctx.fillStyle = 'rgba(29,58,154,.25)'; ctx.font = `${S(2.2)}px "Gochi Hand"`; ctx.fillText('6B rocks', 0, 0); ctx.restore();
+}
+function drawPen(b, active){
+  const d = b.def, lk = d.look, L = b.L, r = b.r, ux = Math.cos(b.a), uy = Math.sin(b.a), cx = b.x - ux*b.c, cy = b.y - uy*b.c;
+  ctx.save(); ctx.translate(X(cx), Y(cy)); ctx.rotate(b.a);
+  const s = b.fall ? Math.max(.05, 1 - b.fall) : 1; ctx.scale(s, s); ctx.globalAlpha = b.fall ? Math.max(0, 1 - b.fall) : 1;
+  const l = S(L), q = S(r);
+  if (active){ ctx.fillStyle = `rgba(255,240,77,${.45 + .2*Math.sin(t*5)})`; rr(-l/2 - S(1.2), -q - S(1.2), l + S(2.4), 2*q + S(2.4), S(1.4)); ctx.fill(); }
+  ctx.fillStyle = 'rgba(0,0,0,.18)'; rr(-l/2 + S(.25), -q + S(.35), l, 2*q, q); ctx.fill();
+  const tip = S(Math.min(1.6, L*.1)), cap = l * lk.capFrac;
+  ctx.fillStyle = lk.body; rr(-l/2 + tip*.6, -q, l - tip*.6, 2*q, q*.6); ctx.fill();
+  if (lk.grip){ ctx.fillStyle = lk.grip; ctx.fillRect(-l/2 + tip*.6, -q, l*.3, 2*q); }
+  if (lk.stripes){ ctx.fillStyle = lk.stripes; ctx.fillRect(-l/2 + tip, -q*.35, l - tip, q*.22); ctx.fillRect(-l/2 + tip, q*.2, l - tip, q*.22); }
+  ctx.fillStyle = lk.cap; rr(l/2 - cap, -q*1.08, cap, q*2.16, q*.6); ctx.fill();
+  ctx.fillStyle = lk.tip; ctx.beginPath(); ctx.moveTo(-l/2, 0); ctx.lineTo(-l/2 + tip, -q*.85); ctx.lineTo(-l/2 + tip, q*.85); ctx.closePath(); ctx.fill();
+  if (d.barrel === 'round'){ const hy = Math.sin(b.roll) * q * .55; ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = S(.1); ctx.beginPath(); ctx.moveTo(-l/2 + tip, hy); ctx.lineTo(l/2 - S(.3), hy); ctx.stroke(); }
+  if (d.clip === 'cap'){ ctx.strokeStyle = '#1d3a9a'; ctx.lineWidth = S(.16); ctx.beginPath(); ctx.moveTo(l/2 - cap*.85, -q*1.25); ctx.lineTo(l/2 - S(.4), -q*1.25); ctx.stroke(); }
+  ctx.strokeStyle = '#1d3a9a'; ctx.lineWidth = S(.12); rr(-l/2 + tip*.6, -q, l - tip*.6, 2*q, q*.6); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-l/2, 0); ctx.lineTo(-l/2 + tip, -q*.85); ctx.lineTo(-l/2 + tip, q*.85); ctx.closePath(); ctx.stroke();
+  ctx.restore();
+}
+function drawAim(a){
+  ctx.strokeStyle = '#1d3a9a'; ctx.setLineDash([S(.8), S(.6)]); ctx.lineWidth = S(.16);
+  ctx.beginPath(); ctx.moveTo(X(a.px), Y(a.py)); ctx.lineTo(X(a.fx), Y(a.fy)); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = 'rgba(255,240,77,.75)'; ctx.beginPath(); ctx.arc(X(a.fx), Y(a.fy), S(1.6), 0, 7); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = '#d23a2f'; ctx.lineWidth = S(.3); const ax = a.px + a.dx*(3 + a.power*8), ay = a.py + a.dy*(3 + a.power*8);
+  ctx.beginPath(); ctx.moveTo(X(a.px), Y(a.py)); ctx.lineTo(X(ax), Y(ay)); ctx.stroke();
+}
+
+// ---- graffiti carved and scribbled on the desk ----
+function carve(txt, x, y, size, rot, color, font, alpha){
+  ctx.save(); ctx.translate(X(x), Y(y)); ctx.rotate(rot); ctx.font = `${S(size)}px ${font || '"Permanent Marker"'}`;
+  ctx.globalAlpha = alpha ?? .55; ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fillText(txt, S(.12), S(.14));
+  ctx.fillStyle = color; ctx.fillText(txt, 0, 0); ctx.restore();
+}
+function strike(x1, y, x2, rot){ ctx.save(); ctx.translate(X(x1), Y(y)); ctx.rotate(rot); ctx.strokeStyle = 'rgba(210,58,47,.75)'; ctx.lineWidth = S(.35); ctx.beginPath(); ctx.moveTo(0, -S(.6)); ctx.lineTo(S(x2 - x1), -S(.9)); ctx.stroke(); ctx.restore(); }
+function drawGraffiti(){
+  const ink = '#1d3a9a', red = '#d23a2f';
+  carve('THE BLACKLIST', 3.5, 19, 3.6, -0.07, red, null, .7);
+  const names = [['#30 Chintu', true], ['#29 Pinky', true], ['#28 The Twins', false], ['#18 The Topper', false], ['#6 Class Monitor', false]];
+  names.forEach(([n, done], i) => { const y = 23.5 + i * 3.3; carve(n, 5, y, 2.2, -0.05, ink, '"Gochi Hand"', .6); if (done) strike(4.6, y, 4.6 + n.length * 1.05, -0.05); });
+  carve('#1 THE PRINCIPAL', 4.5, 41, 2.6, -0.05, red, null, .7);
+  ctx.save(); ctx.globalAlpha = .55; ctx.strokeStyle = ink; ctx.lineWidth = S(.35);
+  ctx.beginPath(); ctx.moveTo(X(40.5), Y(78)); ctx.lineTo(X(41.5), Y(20)); ctx.moveTo(X(46.5), Y(78)); ctx.lineTo(X(47.5), Y(20)); ctx.stroke();
+  ['6','7','8','9','10'].forEach((c, i) => { const y = 74 - i * 11.5; ctx.beginPath(); ctx.moveTo(X(40.6 + i * .2), Y(y)); ctx.lineTo(X(46.6 + i * .2), Y(y)); ctx.stroke(); });
+  ctx.restore();
+  ['6','7','8','9','10'].forEach((c, i) => carve(c, 37.4, 74.8 - i * 11.5, 2.2, 0, ink, '"Gochi Hand"', .6));
+  carve('\u2605', 42.6, 17.5, 3.4, 0, red, null, .8);
+  carve('climb \u2191', 30, 66, 2.6, -0.5, red, '"Caveat"', .7);
+  carve('CHINTU WAS HERE', 6, 72, 2.4, 0.05, ink, null, .45);
+  carve('6B > 6A', 22, 52, 3, -0.18, ink, null, .4);
+  carve('|||| ||', 8, 58, 2.6, 0, ink, '"Caveat"', .5);
+  carve('flick hard, aim true', 7, 79.5, 2, -0.02, red, '"Caveat"', .55);
+  ctx.save(); ctx.globalAlpha = .4; ctx.strokeStyle = ink; ctx.lineWidth = S(.25); ctx.beginPath();
+  const hx = 29, hy = 30; ctx.moveTo(X(hx), Y(hy + 2)); ctx.bezierCurveTo(X(hx - 4), Y(hy - 1), X(hx - 1.5), Y(hy - 4), X(hx), Y(hy - 1.5)); ctx.bezierCurveTo(X(hx + 1.5), Y(hy - 4), X(hx + 4), Y(hy - 1), X(hx), Y(hy + 2)); ctx.stroke(); ctx.restore();
+}
+
+// ---- attract mode: CPU vs CPU forever ----
+const DEMO = [['045','natraj'],['gripper','chintu'],['natraj','045'],['chintu','gripper']];
+let demoI = 0;
+function startDemo(){ const [a,b] = DEMO[demoI++ % DEMO.length]; setup(a, b); cpuTimer = 0.6; }
+function demoTick(dt){
+  if (phase === 'moving'){ if (!P.moving(world)) endTurnDemo(); return; }
+  cpuTimer -= dt;
+  if (cpuTimer <= 0 && phase === 'aim'){
+    const plan = P.cpuPlan(world, turn, turn === 'A' ? 'B' : 'A', 'medium');
+    world.noise = 0; P.flick(world, body(turn), plan.px, plan.py, Math.cos(plan.ang), Math.sin(plan.ang), plan.power); phase = 'moving';
+  }
+}
+function endTurnDemo(){
+  phase = 'aim';
+  if (!body('A').alive || !body('B').alive){ phase = 'over'; setTimeout(() => { if (mode === 'attract' || mode === 'home') startDemo(); }, 900); return; }
+  turn = turn === 'A' ? 'B' : 'A'; cpuTimer = 0.7;
+}
+
+// ---- first match vs Chintu ----
+function startMatch(){ setup(myPen, 'chintu'); $('myname').textContent = PENS[myPen].name; say('Drag back from your glowing pen, let go to flick.'); ghostT = 0; }
+function say(s){ $('mmsg').textContent = s; }
+function matchTick(dt){
+  if (phase === 'moving'){
+    if (!P.moving(world)){
+      phase = 'aim';
+      const A = body('A'), B = body('B');
+      if (!B.alive && A.alive){ phase = 'over'; say('Off the desk!'); setTimeout(() => go('draw'), 900); return; }
+      if (!A.alive){ phase = 'over'; say('Oops, your pen fell. Again!'); setTimeout(startMatch, 1200); return; }
+      turn = turn === 'A' ? 'B' : 'A';
+      if (turn === 'B'){ say('Chintu is thinking…'); cpuTimer = 0.8; } else say('Your turn.');
+    }
+    return;
+  }
+  if (turn === 'B' && phase === 'aim'){
+    cpuTimer -= dt;
+    if (cpuTimer <= 0){
+      // Chintu is a beginner: few tries, shaky hand, weak flicks (so the first match is winnable)
+      const plan = P.cpuPlan(world, 'B', 'A', 'easy');
+      world.noise = 0; P.flick(world, body('B'), plan.px, plan.py, Math.cos(plan.ang), Math.sin(plan.ang), plan.power * 0.55); phase = 'moving';
+    }
+  }
+}
+cv.addEventListener('pointerdown', e => {
+  if (mode === 'attract'){ go('pick'); return; }
+  if (mode !== 'match' || phase !== 'aim' || turn !== 'A') return;
+  const p = toW(e), b = body('A'), en = P.ends(b), c = P.closestOnSeg(p.x, p.y, en[0], en[1], en[2], en[3]);
+  if (Math.hypot(p.x - c.x, p.y - c.y) > Math.max(b.r + 3, 40 / z)) return;
+  drag = { px: c.x, py: c.y, fx: p.x, fy: p.y, dx: 0, dy: 0, power: 0 }; cv.setPointerCapture(e.pointerId); $('ghost').style.display = 'none';
+});
+cv.addEventListener('pointermove', e => {
+  if (!drag) return; const p = toW(e); drag.fx = p.x; drag.fy = p.y;
+  const vx = drag.px - p.x, vy = drag.py - p.y, d = Math.hypot(vx, vy); if (d < .3){ drag.power = 0; return; }
+  drag.dx = vx/d; drag.dy = vy/d; drag.power = Math.min(1, d / 9);
+  const now = performance.now(); if (assist && now - lastPred > 40){ ghostPath = predict(drag); lastPred = now; }
+});
+function predict(d){
+  const w = P.clone(world), b = w.bodies.find(x => x.id === 'A');
+  P.flick(w, b, d.px, d.py, d.dx, d.dy, d.power);
+  const tr = w.bodies.map(x => ({ id: x.id, pts: [[x.x, x.y]], ref: x }));
+  for (let i = 0; i < 240*6; i++){ P.step(w); if (i % 6 === 0) tr.forEach(t => { if (t.ref.alive) t.pts.push([t.ref.x, t.ref.y]); }); if (!P.moving(w)) break; }
+  return tr.map(t => ({ id: t.id, pts: t.pts, dead: !t.ref.alive })).filter(t => t.pts.length > 2);
+}
+function drawGhostPath(){
+  if (!ghostPath) return;
+  ghostPath.forEach(t => {
+    ctx.strokeStyle = t.id === 'A' ? 'rgba(210,58,47,.85)' : 'rgba(29,58,154,.6)'; ctx.setLineDash([S(.3), S(.7)]); ctx.lineWidth = S(.24);
+    ctx.beginPath(); t.pts.forEach((p, i) => i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1]))); ctx.stroke(); ctx.setLineDash([]);
+    const l = t.pts[t.pts.length - 1];
+    if (t.dead){ ctx.fillStyle = '#d23a2f'; ctx.font = `${S(2.4)}px "Gochi Hand"`; ctx.fillText(t.id === 'B' ? 'off!' : 'yours falls!', X(l[0]) + S(.6), Y(l[1])); }
+  });
+}
+$('assist').onclick = () => { assist = !assist; ghostPath = null; $('assist').classList.toggle('on', assist); $('assist').textContent = 'Assist: ' + (assist ? 'ON' : 'OFF'); };
+cv.addEventListener('pointerup', () => {
+  if (!drag) return; const d = drag; drag = null; ghostPath = null; if (d.power < .03) return;
+  world.noise = 0; P.flick(world, body('A'), d.px, d.py, d.dx, d.dy, d.power); flicks++; phase = 'moving'; say('');
+});
+document.querySelector('#attract').addEventListener('pointerdown', () => go('pick'));
+
+// ghost finger: shows the drag-back once, until the player touches their pen
+function ghostTick(dt){
+  const g = $('ghost');
+  if (mode !== 'match' || turn !== 'A' || phase !== 'aim' || flicks > 0 || drag){ g.style.display = 'none'; return; }
+  ghostT += dt; const b = body('A'); const k = (ghostT % 1.8) / 1.8;
+  const sx = ox + b.x*z, sy = oy + b.y*z, ex = sx - 30, ey = sy + 70;
+  g.style.display = 'block'; g.style.left = (sx + (ex - sx)*Math.min(1, k*1.4) - 23) + 'px'; g.style.top = (sy + (ey - sy)*Math.min(1, k*1.4) - 23) + 'px'; g.style.opacity = k > .85 ? 0 : 1;
+}
+
+// ---- screens ----
+function go(m){
+  mode = m;
+  ['attract','pick','match','draw','story','home'].forEach(id => $(id).classList.toggle('on', id === m));
+  cv.style.display = (m === 'pick' || m === 'draw' || m === 'story') ? 'none' : 'block';
+  if (m === 'story') buildStory();
+  if (m === 'match') startMatch();
+  if (m === 'home'){ startDemo(); setTimeout(() => $('drawer').classList.add('up'), 350); }
+  if (m === 'draw') buildChits();
+}
+// pick
+$('pens').innerHTML = ['045','gripper','addgel','beta'].map(k => {
+  const p = PENS[k];
+  return `<div class="pc" data-k="${k}"><div style="flex:none;transform:rotate(-12deg)">${penSvg(p, 104)}</div><div><b>${p.name}</b><small>“${p.memory}”</small><small style="opacity:.75;margin-top:2px">${p.play} · ${p.mass} g</small></div></div>`;
+}).join('');
+document.querySelectorAll('.pc').forEach(el => el.onclick = () => { myPen = el.dataset.k; go('match'); });
+function penSvg(p, w){
+  const lk = p.look, sc = w / 19, L = p.length*sc, r = Math.max(3, p.radius*sc*1.2), h = r*2 + 8, x0 = (w - L)/2, cy = h/2, tip = Math.min(1.6, p.length*.1)*sc, cap = L*lk.capFrac;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="flex:none"><path d="M${x0} ${cy} L${x0+tip} ${cy-r*.85} L${x0+tip} ${cy+r*.85} Z" fill="${lk.tip}" stroke="#1d3a9a" stroke-width="1.4"/><rect x="${x0+tip*.6}" y="${cy-r}" width="${L-tip*.6}" height="${r*2}" rx="${r*.6}" fill="${lk.body}" stroke="#1d3a9a" stroke-width="1.6"/>${lk.grip ? `<rect x="${x0+tip*.6}" y="${cy-r}" width="${L*.3}" height="${r*2}" fill="${lk.grip}"/>` : ''}${lk.stripes ? `<rect x="${x0+tip}" y="${cy-r*.38}" width="${L-tip}" height="${r*.24}" fill="${lk.stripes}"/><rect x="${x0+tip}" y="${cy+r*.18}" width="${L-tip}" height="${r*.24}" fill="${lk.stripes}"/>` : ''}<rect x="${x0+L-cap}" y="${cy-r*1.08}" width="${cap}" height="${r*2.16}" rx="${r*.6}" fill="${lk.cap}" stroke="#1d3a9a" stroke-width="1.6"/></svg>`;
+}
+// comic: the character arc starts here
+function kid(c, hair, mouth){ return `<svg width="54" height="58" viewBox="0 0 54 58" style="flex:none"><circle cx="27" cy="30" r="20" fill="#e8b48a" stroke="#1d3a9a" stroke-width="2.4"/><path d="M8 26 Q10 6 27 8 Q46 6 46 26 Q40 14 27 16 Q15 14 8 26Z" fill="${hair}"/><circle cx="20" cy="30" r="2.6" fill="#1d3a9a"/><circle cx="34" cy="30" r="2.6" fill="#1d3a9a"/><path d="${mouth}" fill="none" stroke="#1d3a9a" stroke-width="2.4" stroke-linecap="round"/><rect x="12" y="50" width="30" height="8" fill="${c}" stroke="#1d3a9a" stroke-width="2"/></svg>`; }
+const SMILE = 'M20 40 Q27 46 34 40', OH = 'M24 41 Q27 38 30 41 Q27 44 24 41', SMIRK = 'M21 41 Q29 44 34 38';
+function buildStory(){
+  const me = PENS[myPen].name;
+  $('comic').innerHTML = `
+    <div class="h" style="font-size:30px;line-height:1">Chapter 1: <span style="color:var(--red)">The New Kid</span></div>
+    <div style="font-size:14px;margin:2px 0 10px">Your story so far. Scroll down.</div>
+    <div class="panel"><span class="cap">Class 6B · last bench · Day 1</span>
+      <div class="row2">${kid('#2f5fe0', '#1d1d1d', SMIRK)}<div class="bub">Chintu said nobody beats him. My <b>${me}</b> said otherwise.</div><span class="sfx">FLICK!</span></div></div>
+    <div class="panel"><span class="cap">By lunch break…</span>
+      <div class="row2">${kid('#ff8cc3', '#5a2a10', OH)}<div class="bub">Did you SEE that? Chintu's pen just flew!</div>${kid('#9df27a', '#1d1d1d', SMILE)}</div>
+      <div style="font-size:14px;margin-top:6px">Word travels fast in 6B. The whole class is talking about you.</div></div>
+    <div class="panel"><span class="cap">The last page of every notebook</span>
+      <div class="row2" style="align-items:flex-start"><div class="ladder" style="flex:1">
+        <div>Class 6 · <s>Chintu</s>, Pinky, the Twins… the Monitor</div><div>Class 7 · the Sports Captain</div><div>Class 8 · the Topper</div><div>Class 9 · the Head Boy</div><div><b style="color:var(--red)">Class 10 · THE PRINCIPAL</b></div>
+      </div><div class="bub" style="max-width:40%">30 names. Beat them one by one. Climb to the top.</div></div></div>
+    <div class="panel"><span class="cap">How you climb</span>
+      <div style="font-size:15px;line-height:1.35">
+        <div><b style="background:var(--hg);padding:0 4px">Odd or Even</b> → win <b>₹ pocket money</b> → buy better pens, travel to bigger shops</div>
+        <div><b style="background:var(--hp);padding:0 4px">X · O</b> → earn <b>★ notoriety</b> → unlock the next name on the list</div>
+        <div><b style="background:var(--ho);padding:0 4px">Paper Toss</b> → collect <b>⚙ tuning parts</b> → tape, rubber bands, coins: customise your pen</div>
+        <div style="margin-top:4px">Beat a name → <b>draw a chit</b> → maybe win <b>their pen</b>.</div>
+      </div></div>
+    <div class="panel"><span class="cap">Meanwhile, in Class 10…</span>
+      <div class="row2">${kid('#151515', '#1d1d1d', SMIRK)}<div class="bub">A new kid in 6B beat Chintu? …Interesting. Let him come.</div></div>
+      <div style="font-size:14px;margin-top:6px">The seniors have heard. The more you win, the more they talk, and the bigger the names that come looking for you.</div></div>
+    <div style="text-align:center;margin-top:4px"><button class="btn solid" id="openNb">Open my notebook →</button></div>`;
+  document.querySelectorAll('#comic .panel').forEach((p, i) => setTimeout(() => p.classList.add('in'), 250 + i * 650));
+  $('openNb').onclick = () => go('home');
+  $('story').scrollTop = 0;
+}
+
+// chit draw: on the very first run the pen is always in the chit you pick (a guaranteed first win)
+function buildChits(){
+  $('nflicks').textContent = flicks; $('after').style.display = 'none';
+  const tilts = [-6, 3, 7, -3, 5];
+  $('chits').innerHTML = tilts.map((d, i) => `<div class="ch" data-i="${i}" style="transform:rotate(${d}deg)"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0 L50 45 L100 0" fill="none" stroke="#1d3a9a" stroke-width="2.4"/></svg></div>`).join('');
+  document.querySelectorAll('.ch').forEach(el => el.onclick = () => {
+    if (document.querySelector('.ch.open')) return;
+    const others = ['₹40', '★60', 'Tape grip', 'Lucky dip'];
+    document.querySelectorAll('.ch').forEach((c, j) => { c.classList.add('open'); c.innerHTML = c === el
+      ? `<div style="padding:6px"><div class="h" style="color:var(--red);font-size:17px">PINK SLIP!</div>${penSvg(PENS.pinpoint, 84)}<div style="font-size:12px">Pinpoint</div></div>`
+      : `<div class="h" style="font-size:17px;padding-top:40px;opacity:.75">${others.shift()}</div>`; });
+    el.classList.add('mine');
+    $('prize').innerHTML = `You won Chintu's <b>Pinpoint</b>! Two pens in your pencil box already.`;
+    $('after').style.display = 'block';
+  });
+}
+$('shareBtn').onclick = () => { $('sf').textContent = flicks; $('spen').textContent = PENS[myPen].name; $('modal').classList.add('on'); };
+$('closeShare').onclick = () => $('modal').classList.remove('on');
+$('toHome').onclick = () => go('story');
+$('grab').onclick = () => $('drawer').classList.toggle('up');
+let sy0 = null;
+$('drawer').addEventListener('pointerdown', e => { sy0 = e.clientY; });
+$('drawer').addEventListener('pointerup', e => { if (sy0 == null) return; const d = e.clientY - sy0; if (d < -30) $('drawer').classList.add('up'); if (d > 30) $('drawer').classList.remove('up'); sy0 = null; });
+$('restart').onclick = () => { $('modal').classList.remove('on'); go('attract'); startDemo(); };
+
+// Ma'am's eye blinks and glances
+const maamStates = ['writing…', 'writing…', 'checking copies', 'writing…'];
+setInterval(() => { const lid = $('lid'); lid.setAttribute('height', 30); setTimeout(() => lid.setAttribute('height', 0), 140); }, 3200);
+setInterval(() => { $('maam').textContent = maamStates[Math.floor(Math.random()*maamStates.length)]; $('pupil').setAttribute('cx', 18 + Math.random()*10); }, 2600);
+
+// ---- loop ----
+let last = performance.now(), acc = 0;
+function loop(now){
+  const dt = Math.min(.05, (now - last)/1000); last = now; t += dt;
+  if (world){
+    if (phase === 'moving'){ acc += dt; while (acc >= P.DT){ P.step(world); acc -= P.DT; } } else acc = 0;
+    world.bodies.forEach(b => { if (b.fall) b.fall = Math.min(1, b.fall + dt*2.5); });
+    if (mode === 'attract' || mode === 'home') demoTick(dt);
+    if (mode === 'match') matchTick(dt);
+  }
+  if (cv.style.display !== 'none' && world){
+    drawDesk(); if (mode === 'attract' || mode === 'home') drawGraffiti();
+    world.bodies.forEach(b => drawPen(b, mode === 'match' && b.id === 'A' && turn === 'A' && phase === 'aim' && !drag));
+    if (drag){ drawGhostPath(); drawAim(drag); }
+  }
+  ghostTick(dt);
+  requestAnimationFrame(loop);
+}
+window.addEventListener('resize', fit);
+window.__go = m => go(m);
+window.__fd = () => ({ mode, phase, turn, flicks, moving: world && P.moving(world), bodies: world && world.bodies.map(b => ({ id: b.id, x: +b.x.toFixed(1), y: +b.y.toFixed(1), v: +Math.hypot(b.vx, b.vy).toFixed(2), w: +b.w.toFixed(3), wr: +b.wr.toFixed(2), alive: b.alive })) });
+fit(); startDemo(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

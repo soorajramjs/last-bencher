@@ -123,3 +123,56 @@ export function drawGhost(v: View, ghost: any[], turn: string) {
     if (tr.dead) { ctx.fillStyle = '#d23a2f'; ctx.font = `${S(2.2)}px "Gochi Hand", cursive`; ctx.fillText('off!', X(last[0]) + S(0.5), Y(last[1])); }
   });
 }
+
+// Graffiti carved and scribbled on the desk: the Blacklist, the ladder, classic desk scrawl.
+export function drawGraffiti(v: View, W: number, H: number, marker = '"Permanent Marker", "Gochi Hand", cursive') {
+  const { ctx, X, Y, S } = v;
+  const ink = '#1d3a9a', red = '#d23a2f';
+  const fx = W / 50, fy = H / 90; // layout designed on a 50 × 90 desk
+  const carve = (txt: string, x: number, y: number, size: number, rot: number, color: string, font: string | null, alpha: number) => {
+    ctx.save(); ctx.translate(X(x * fx), Y(y * fy)); ctx.rotate(rot); ctx.font = `${S(size)}px ${font || marker}`;
+    ctx.globalAlpha = alpha; ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fillText(txt, S(0.12), S(0.14));
+    ctx.fillStyle = color; ctx.fillText(txt, 0, 0); ctx.restore();
+  };
+  const strike = (x1: number, y: number, len: number) => {
+    ctx.save(); ctx.translate(X(x1 * fx), Y(y * fy)); ctx.rotate(-0.05); ctx.strokeStyle = 'rgba(210,58,47,.75)'; ctx.lineWidth = S(0.35);
+    ctx.beginPath(); ctx.moveTo(0, -S(0.6)); ctx.lineTo(S(len), -S(0.9)); ctx.stroke(); ctx.restore();
+  };
+  carve('THE BLACKLIST', 3.5, 19, 3.6, -0.07, red, null, 0.7);
+  const names: [string, boolean][] = [['#30 Chintu', true], ['#29 Pinky', true], ['#28 The Twins', false], ['#18 The Topper', false], ['#6 Class Monitor', false]];
+  names.forEach(([n, done], i) => { const y = 23.5 + i * 3.3; carve(n, 5, y, 2.2, -0.05, ink, '"Gochi Hand", cursive', 0.6); if (done) strike(4.6, y, n.length * 1.05); });
+  carve('#1 THE PRINCIPAL', 4.5, 41, 2.6, -0.05, red, null, 0.7);
+  ctx.save(); ctx.globalAlpha = 0.55; ctx.strokeStyle = ink; ctx.lineWidth = S(0.35);
+  ctx.beginPath(); ctx.moveTo(X(40.5 * fx), Y(78 * fy)); ctx.lineTo(X(41.5 * fx), Y(20 * fy)); ctx.moveTo(X(46.5 * fx), Y(78 * fy)); ctx.lineTo(X(47.5 * fx), Y(20 * fy)); ctx.stroke();
+  for (let i = 0; i < 5; i++) { const y = (74 - i * 11.5) * fy; ctx.beginPath(); ctx.moveTo(X((40.6 + i * 0.2) * fx), Y(y)); ctx.lineTo(X((46.6 + i * 0.2) * fx), Y(y)); ctx.stroke(); }
+  ctx.restore();
+  ['6', '7', '8', '9', '10'].forEach((c, i) => carve(c, 37.4, 74.8 - i * 11.5, 2.2, 0, ink, '"Gochi Hand", cursive', 0.6));
+  carve('★', 42.6, 17.5, 3.4, 0, red, null, 0.8);
+  carve('climb ↑', 30, 66, 2.6, -0.5, red, '"Caveat", cursive', 0.7);
+  carve('CHINTU WAS HERE', 6, 72, 2.4, 0.05, ink, null, 0.45);
+  carve('6B > 6A', 22, 52, 3, -0.18, ink, null, 0.4);
+  carve('|||| ||', 8, 58, 2.6, 0, ink, '"Caveat", cursive', 0.5);
+  carve('flick hard, aim true', 7, 79.5, 2, -0.02, red, '"Caveat", cursive', 0.55);
+  ctx.save(); ctx.globalAlpha = 0.4; ctx.strokeStyle = ink; ctx.lineWidth = S(0.25); ctx.beginPath();
+  const hx = 29 * fx, hy = 30 * fy;
+  ctx.moveTo(X(hx), Y(hy + 2)); ctx.bezierCurveTo(X(hx - 4), Y(hy - 1), X(hx - 1.5), Y(hy - 4), X(hx), Y(hy - 1.5));
+  ctx.bezierCurveTo(X(hx + 1.5), Y(hy - 4), X(hx + 4), Y(hy - 1), X(hx), Y(hy + 2)); ctx.stroke(); ctx.restore();
+}
+
+// Pencil shavings / paper bits that fly on a hard hit.
+export type Bit = { x: number; y: number; vx: number; vy: number; life: number; rot: number; c: string };
+export function spawnBits(bits: Bit[], x: number, y: number, n: number) {
+  const cols = ['#f1cf9f', '#d8283a', '#ffffff', '#c9925a'];
+  for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, sp = 8 + Math.random() * 22; bits.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0.6 + Math.random() * 0.4, rot: Math.random() * 6, c: cols[i % cols.length] }); }
+}
+export function drawBits(v: View, bits: Bit[], dt: number) {
+  const { ctx, X, Y, S } = v;
+  for (let i = bits.length - 1; i >= 0; i--) {
+    const b = bits[i]; b.life -= dt; if (b.life <= 0) { bits.splice(i, 1); continue; }
+    b.x += b.vx * dt; b.y += b.vy * dt; b.vx *= 0.9; b.vy *= 0.9; b.rot += dt * 8;
+    ctx.save(); ctx.translate(X(b.x), Y(b.y)); ctx.rotate(b.rot); ctx.globalAlpha = Math.min(1, b.life * 2);
+    ctx.fillStyle = b.c; ctx.strokeStyle = '#1d3a9a'; ctx.lineWidth = S(0.06);
+    ctx.beginPath(); ctx.moveTo(-S(0.5), 0); ctx.quadraticCurveTo(0, -S(0.5), S(0.5), 0); ctx.quadraticCurveTo(0, S(0.2), -S(0.5), 0); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+}
