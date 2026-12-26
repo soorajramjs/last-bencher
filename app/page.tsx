@@ -36,7 +36,7 @@ export default function Home() {
           <div className="row" style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <div>
               <div className="h" style={{ fontSize: 48, lineHeight: 0.88 }}>Last<br /><span className="red">Bencher</span></div>
-              <div className="scrawl" style={{ fontSize: 20, marginTop: 2 }}>By Sooraj Ram</div>
+              <div className="scrawl" style={{ fontSize: 20, marginTop: 2 }}>By <a href="https://github.com/soorajramjs" target="_blank" rel="me noopener" onClick={(e) => e.stopPropagation()}>Sooraj Ram</a></div>
             </div>
             <MaamEye />
           </div>
